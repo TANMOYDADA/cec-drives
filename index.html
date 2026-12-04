@@ -1434,6 +1434,20 @@ button.nlink{background:none!important;border:0!important;padding:0!important;fo
 }
 @media (min-width:1000px) and (max-height:780px){#depot .fstage{height:max(340px,calc(100svh - 330px))!important}}
 @media (max-width:700px){.hero{min-height:min(640px,calc(100svh - 64px))}.hero h1{max-width:none}.hero .lede{font-size:14.5px!important}.hsh{background:linear-gradient(0deg,rgba(3,6,10,.96) 0%,rgba(3,6,10,.75) 45%,rgba(3,6,10,.25) 100%)}}
+/* ===== how it works: four pillars ===== */
+.pil4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.02)}
+.pil4 article{position:relative;padding:18px 20px 18px;border-left:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:8px}
+.pil4 article:first-child{border-left:0}
+.pil4 article::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--c);opacity:.85}
+.pk{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.pi{display:grid;place-items:center;width:26px;height:26px;border-radius:7px;background:color-mix(in srgb,var(--c) 14%,transparent)}
+.pi svg{width:15px;height:15px;fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pil4 h3{margin:2px 0 0;font-size:16px;font-weight:600;color:#fff;letter-spacing:-.01em}
+.pil4 p{margin:0;font-size:13px;line-height:1.55;color:#9AA7B6;flex:1}
+.pch{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:5px}
+.pch li{font-size:11.5px;padding:3px 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 35%,transparent);color:#D5DEEA;background:color-mix(in srgb,var(--c) 8%,transparent)}
+@media (max-width:1000px){.pil4{grid-template-columns:1fr 1fr}.pil4 article:nth-child(3){border-left:0}.pil4 article:nth-child(n+3){border-top:1px solid rgba(255,255,255,.07)}}
+@media (max-width:560px){.pil4{grid-template-columns:1fr}.pil4 article{border-left:0!important}.pil4 article+article{border-top:1px solid rgba(255,255,255,.07)}}
 </style>
 </head>
 <body>
@@ -1600,11 +1614,11 @@ button.nlink{background:none!important;border:0!important;padding:0!important;fo
 <section aria-labelledby="how-h">
 <div class="wrap">
 <div class="head"><div><p class="kicker">In plain language</p><h2 id="how-h">Connect, control, protect, validate</h2></div><p class="sub">Built on open, non-proprietary standards, so the design can be repeated at any depot, with any utility.</p></div>
-<div class="roles flow4">
-<article class="rc"><span class="ric" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4ZM2 22l3-3M7.5 13.5 10 11M10.5 16.5 13 14M18 3l-4 4h6l-4 4"/></svg></span><span class="k">Connect</span><h3>Open standards</h3><p>Buses, chargers and the utility speak open standards, so any compliant bus or charger can plug in without custom integration.</p><span class="who">OCPP · IEEE 2030.5 · ISO 15118-20</span></article>
-<article class="rc"><span class="ric" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8"/></svg></span><span class="k">Control</span><h3>Within the grid's limits</h3><p>A certified power control system holds the site inside PG&amp;E's dynamic import and export limits, while charging follows hourly prices.</p><span class="who">UL 3141 PCS · EVGateway CMS · Flex Connect</span></article>
-<article class="rc"><span class="ric" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="k">Protect</span><h3>Security built in</h3><p>Every message is authenticated, every charger is walled off, and the controls watch the power itself for signs of attack.</p><span class="who">SunSpec PKI · IEC 62443 · DERSec</span></article>
-<article class="rc"><span class="ric" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 2v7.5a2 2 0 0 1-.2.9L4.7 20.6a1 1 0 0 0 .9 1.4h12.8a1 1 0 0 0 .9-1.4l-5.1-10.2a2 2 0 0 1-.2-.9V2M8.5 2h7M7 16h10"/></svg></span><span class="k">Validate</span><h3>Digital twin first</h3><p>A digital twin of the depot tests limits, communications and contingencies before anything is built.</p><span class="who">DERSec DERStack · digital twin</span></article>
+<div class="pil4">
+<article style="--c:#4A99E5"><div class="pk"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4ZM2 22l3-3M7.5 13.5 10 11M10.5 16.5 13 14M18 3l-4 4h6l-4 4"/></svg></span><span>Connect</span></div><h3>Open standards</h3><p>Buses, chargers and the utility speak open standards, so any compliant bus or charger can plug in without custom integration.</p><ul class="pch"><li>OCPP</li><li>IEEE 2030.5</li><li>ISO 15118-20</li></ul></article>
+<article style="--c:#F2B23A"><div class="pk"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8"/></svg></span><span>Control</span></div><h3>Within the grid's limits</h3><p>A certified power control system holds the site inside PG&amp;E's dynamic import and export limits, while charging follows hourly prices.</p><ul class="pch"><li>UL 3141 PCS</li><li>EVGateway CMS</li><li>Flex Connect</li></ul></article>
+<article style="--c:#3DD68C"><div class="pk"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Protect</span></div><h3>Security built in</h3><p>Every message is authenticated, every charger is walled off, and the controls watch the power itself for signs of attack.</p><ul class="pch"><li>SunSpec PKI</li><li>IEC 62443</li><li>DERSec</li></ul></article>
+<article style="--c:#A98BF0"><div class="pk"><span class="pi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 2v7.5a2 2 0 0 1-.2.9L4.7 20.6a1 1 0 0 0 .9 1.4h12.8a1 1 0 0 0 .9-1.4l-5.1-10.2a2 2 0 0 1-.2-.9V2M8.5 2h7M7 16h10"/></svg></span><span>Validate</span></div><h3>Digital twin first</h3><p>A digital twin of the depot tests limits, communications and contingencies before anything is built.</p><ul class="pch"><li>DERSec DERStack</li><li>Digital twin</li></ul></article>
 </div>
 </div>
 </section>
