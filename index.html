@@ -1187,9 +1187,8 @@ section.archsec.aur::before,section.archsec.aur::after{display:none}
 @media (max-width:600px){.prc{grid-template-columns:90px minmax(0,1fr)}.prc .prl img{max-width:90px}}
 /* ===== launch film ===== */
 .film{padding:64px 0}
-.fmhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:end;margin-bottom:22px}
-.fmhead h2{margin:0}
-.fmsub{margin:0;font-size:14.5px;line-height:1.6;color:#AEB9C6}
+.fmhead{margin-bottom:22px}
+.fmsub{margin:0}
 .fmbox{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.1);background:#05080d;aspect-ratio:16/9;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
 .fmbox video{display:block;width:100%;height:100%;object-fit:cover}
 .fmplay{position:absolute;inset:0;border:0;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:16px;background:linear-gradient(180deg,rgba(5,8,13,.05),rgba(5,8,13,.55));color:#fff;font:inherit;transition:background .3s}
@@ -1199,7 +1198,7 @@ section.archsec.aur::before,section.archsec.aur::after{display:none}
 .fmbtn svg{width:28px;height:28px;fill:#fff;margin-left:4px}
 .fmlbl{font-size:15px;font-weight:600}.fmlbl em{font-style:normal;font-weight:500;color:#C9D4E0;margin-left:8px}
 .fmbox.on .fmplay{opacity:0;pointer-events:none}
-@media (max-width:800px){.film{padding:44px 0}.fmhead{grid-template-columns:1fr;gap:10px}.fmbtn{width:58px;height:58px}.fmbtn svg{width:22px;height:22px}.fmlbl{display:none}.v2c b{font-size:15px}}
+@media (max-width:800px){.film{padding:44px 0}.fmbtn{width:58px;height:58px}.fmbtn svg{width:22px;height:22px}.fmlbl{display:none}.v2c b{font-size:15px}}
 </style>
 </head>
 <body>
@@ -1279,7 +1278,9 @@ section.archsec.aur::before,section.archsec.aur::after{display:none}
 </section>
 <section class="film" id="film" aria-labelledby="fm-h">
 <div class="wrap">
-<div class="fmhead"><div><p class="kicker">Launch film</p><h2 id="fm-h">See DRIVES on the worst day</h2></div><p class="fmsub">A two-minute film on how a school bus depot in Bayview-Hunters Point becomes a community resilience hub: Solar power, buses that give energy back, and help that keeps moving when the city goes dark.</p></div>
+<div class="head" style="margin-bottom:20px">
+<div><p class="kicker">Launch film</p><h2 id="fm-h">When the lights go out, the depot stays on</h2><p class="sub">When disaster hits California, the Davidson Avenue bus depot becomes a community resilience hub. Its buses evacuate residents and power shelters, the depot runs as an island of solar power, satellite keeps people connected, and its controls stay secure even when the internet is cut.</p></div>
+</div>
 <div class="fmbox">
 <video id="fmv" preload="none" playsinline poster="img/film_poster.webp" aria-label="CEC DRIVES community resilience film"><source src="media/launch.mp4" type="video/mp4"></video>
 <button type="button" class="fmplay" id="fmplay" aria-label="Play the launch film"><span class="fmbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="fmlbl">Watch the film <em>2:00</em></span></button>
