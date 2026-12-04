@@ -1064,7 +1064,7 @@ section.archsec.aur::before,section.archsec.aur::after{display:none}
 #depot .gxrow{font-size:13px!important}
 .gxnote{padding:12px 16px!important;font-size:13px!important}
 .prompt{padding:10px 14px!important;font-size:13.5px!important;margin-bottom:14px!important}
-.gx{grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr)!important;gap:16px!important}
+@media (min-width:1000px){.gx{grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr)!important;gap:16px!important}}
 /* ===== home partner relation (SYMPHONY template, dark) ===== */
 .prel{display:grid;gap:10px}
 .prb{padding:14px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
@@ -1082,8 +1082,8 @@ section.archsec.aur::before,section.archsec.aur::after{display:none}
 .prd{margin:0;font-size:13px;line-height:1.5;color:#AEBACA}
 .prc.prime{background:linear-gradient(90deg,#16306A,#1E2A78);border-color:rgba(142,193,242,.3);padding:16px 22px}
 .prc.prime .prr{color:#A9C4FF}
-.prc.prime .pill{display:inline-flex;padding:0;background:none}
-.prc.prime .pill img{height:30px}
+.prc.prime .pill{display:inline-flex;padding:8px 12px;background:#fff;border-radius:8px}
+.prc.prime .pill img{height:24px}
 .prc.prime .prd{color:#DBE4FF;font-size:14px;max-width:110ch}
 @media (max-width:1000px){.prg.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.prg.g3{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.prg.g4{grid-template-columns:minmax(0,1fr)}}
@@ -1103,6 +1103,45 @@ section.archsec.aur::before,section.archsec.aur::after{display:none}
 .ppg .gg div:nth-child(2) li::before{background:#3DD68C}
 @media (max-width:1100px){.ppg .tgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media (max-width:640px){.ppg .tgrid{grid-template-columns:minmax(0,1fr)!important}}
+/* no numbering, no rule before labels */
+.head .kicker::before{display:none!important}
+.head .kicker .num,.tn{display:none!important}
+.head .kicker{gap:0!important}
+/* ===================== EXPLORER: cinematic HUD (desktop) ===================== */
+@media (min-width:1000px){
+#depot{display:block!important;position:relative}
+#depot .gxside{display:none}
+#depot figure.fl{border-radius:22px!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:0 60px 120px -60px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.4)!important}
+#depot .fstage{aspect-ratio:auto!important;height:min(82vh,820px);min-height:600px}
+#depot .fimg.on{animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.06) translate(-1%,-1%)}}
+#depot .fshade{background:linear-gradient(180deg,rgba(0,0,0,.6) 0,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 52%,rgba(0,0,0,.82) 100%),radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.45))!important}
+#depot .fhead{left:28px;top:24px}
+#depot .fclk{font-size:40px!important;letter-spacing:-.02em}
+#depot .fname{font-size:15px}
+.xhud{position:absolute;inset:0;z-index:4;pointer-events:none}
+.xhud>*{pointer-events:auto}
+.xhud .gxfilters{position:absolute;top:22px;right:22px;display:flex!important;gap:4px!important;padding:4px;border-radius:999px;background:rgba(8,12,18,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12)}
+.xhud .gxfilters button{min-height:36px!important;padding:0 16px!important;border:0!important;background:transparent!important;color:#C9D4E0!important;font-size:13px!important}
+.xhud .gxfilters button[aria-checked="true"]{background:#F4F6F9!important;color:#05080C!important}
+.xhud .gxfilters .cutb[aria-checked="true"]{background:#3DD68C!important}
+.xhud .xbl{position:absolute;left:28px;bottom:26px;max-width:min(560px,46%);display:grid;gap:10px}
+.xhud .gxcount{display:block!important;padding:0!important;background:none!important;border:0!important}
+.xhud .gxcount b{display:block;font-size:clamp(52px,5vw,76px)!important;font-weight:600;letter-spacing:-.04em;line-height:1;text-shadow:0 0 40px color-mix(in srgb,var(--c) 45%,transparent)}
+.xhud .gxcount span{display:block;margin-top:8px;font-size:16px!important;color:#E6EBF2;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.xhud .gxnote{margin:0;padding:10px 14px!important;border-radius:12px;background:rgba(8,12,18,.5)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1)!important;border-left:2px solid var(--c)!important;font-size:12.5px!important;color:#C9D4E0}
+.xhud .gxkey{position:absolute;right:22px;bottom:26px;width:330px;padding:14px 16px!important;border-radius:16px;background:rgba(8,12,18,.55)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12)!important}
+.xhud .gxcard{position:absolute;right:22px;top:80px;width:330px;max-height:calc(100% - 80px - 230px);overflow:auto;padding:16px 18px!important;border-radius:16px;background:rgba(8,12,18,.72)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.14)!important;opacity:0;transform:translateX(16px);pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.16,1,.3,1)}
+.xhud .gxcard.has{opacity:1;transform:none;pointer-events:auto}
+.xhud .gxcard .x{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:none;color:#fff;cursor:pointer;font-size:15px;line-height:1}
+.xhud .gxcard .v{font-size:19px!important}
+#depot .gxleft>.gxnote{display:none}
+#depot .fl figcaption{background:rgba(8,12,18,.9)}
+.hs .hc{transition:opacity .3s}
+.xhint{position:absolute;left:50%;top:24px;transform:translateX(-50%);font-size:12px;color:#C9D4E0;padding:6px 12px;border-radius:999px;background:rgba(8,12,18,.45);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);white-space:nowrap}
+}
+.prfund{margin:4px 0 0;font-size:12.5px;color:#8EA0B4}
+.prg.g3 .prc{min-height:150px}
 </style>
 </head>
 <body>
@@ -1228,11 +1267,12 @@ section.archsec.aur::before,section.archsec.aur::after{display:none}
 </section>
 <section class="partners" aria-labelledby="ps-h">
 <div class="wrap">
-<div class="head"><div><p class="kicker">The partnership</p><h2 id="ps-h">Five partners, one integrated system</h2></div><p class="sub">Each partner leads one part of the stack, from the utility's signals down to the buses, with funding from the California Energy Commission.</p></div>
+<div class="head"><div><p class="kicker">The partnership</p><h2 id="ps-h">A public, private and community partnership from the grid to the bus</h2></div><p class="sub">Each partner leads one part of the stack, from the utility's signals down to the buses, with funding from the California Energy Commission.</p></div>
 <div class="prel">
-<div class="prb"><p class="prh"><b>Core partners</b>Funding, utility, charging and the depot</p><div class="prg g4"><article class="prc"><p class="prr">Funder</p><div class="prl"><img src="img/cec.webp" alt="California Energy Commission" style="height:30px"></div><p class="prd">Funds the demonstration through its EPIC programme, agreement EPC-26-004.</p></article><article class="prc"><p class="prr">Host utility</p><div class="prl"><img src="img/pge.webp" alt="PG&amp;E" style="height:30px"></div><p class="prd">Flex Connect operating envelopes and Hourly Flex Pricing set how much the depot can draw or export.</p></article><article class="prc"><p class="prr">Prime recipient</p><div class="prl"><img src="img/evg.webp" alt="EVGateway" style="height:26px"></div><p class="prd">Charging management, UL 3141 power control and the site controller. Leads the project.</p></article><article class="prc"><p class="prr">Site host</p><div class="prl"><img src="img/zum.webp" alt="Zūm" style="height:30px"></div><p class="prd">Hosts the SFUSD depot on Davidson Avenue, runs the V2G fleet and leads the build.</p></article></div></div>
-<div class="prb mid"><p class="prh"><b>Secure orchestration</b>Every command passes through one trusted layer</p><div class="prg g1"><article class="prc prime"><p class="prr">Trust layer · DERStack secure orchestration platform</p><div class="prl"><span class="pill"><img src="img/dersec.webp" alt="DER Security"></span></div><p class="prd">Digital twin, IEEE 2030.5 CSIP aggregation and OT cybersecurity. Connects PG&amp;E above to the chargers and buses below over IEEE 2030.5, secured by SunSpec PKI certificates, with local control that keeps running if the internet is cut.</p></article></div></div>
-<div class="prb"><p class="prh"><b>Community and workforce</b>Residents, the school district and local organisations</p><div class="prg g3"><article class="prc"><p class="prr">Community engagement</p><div class="prl"><img src="img/weaccel.webp" alt="WeAccel" style="height:36px"></div><p class="prd">Leads outreach, training and case studies, so residents help shape the resilience hub.</p></article><article class="prc"><p class="prr">Site partner</p><div class="prl"><span class="prtxt">SFUSD</span></div><p class="prd">San Francisco Unified School District, owner of the Davidson Avenue depot, with Career Technical Education pathways.</p></article><article class="prc"><p class="prr">Community partner</p><div class="prl"><span class="prtxt">Association of Ramaytush Ohlone</span></div><p class="prd">Engaged through the project’s community work in Bayview-Hunters Point.</p></article></div></div>
+<div class="prb"><p class="prh"><b>Core partners</b>Host utility, site host and fleet, and the trust layer</p><div class="prg g3"><article class="prc"><p class="prr">Host utility</p><div class="prl"><img src="img/pge.webp" alt="PG&amp;E" style="height:30px"></div><p class="prd">Flex Connect exchanges telemetry and control with the depot, within dynamic operating envelopes and Hourly Flex Pricing.</p></article><article class="prc"><p class="prr">Site host and fleet</p><div class="prl"><img src="img/zum.webp" alt="Zūm" style="height:30px"></div><p class="prd">Hosts the SFUSD depot on Davidson Avenue and runs the V2G school bus fleet, solar and chargers.</p></article><article class="prc"><p class="prr">Trust layer and digital twin</p><div class="prl"><img src="img/dersec.webp" alt="DER Security" style="height:30px"></div><p class="prd">IEEE 2030.5 CSIP aggregation, OT cybersecurity with SunSpec PKI, and digital twin testing.</p></article></div></div>
+<div class="prb mid"><p class="prh"><b>Secure orchestration</b>Every command to a charger or bus passes through one controlled layer</p><div class="prg g1"><article class="prc prime"><p class="prr">Prime recipient · Charging and power control platform</p><div class="prl"><span class="pill"><img src="img/evg.webp" alt="EVGateway"></span></div><p class="prd">Project lead, charging management over OCPP 1.6 / 2.0.1, UL 3141 power control and the site controller. Connects PG&amp;E’s signals above to the buses and chargers below, keeping the depot inside Flex Connect operating envelopes.</p></article></div></div>
+<div class="prb"><p class="prh"><b>Community and supporters</b>Residents, the school district and local organizations</p><div class="prg g3"><article class="prc"><p class="prr">Community engagement</p><div class="prl"><img src="img/weaccel.webp" alt="WeAccel" style="height:36px"></div><p class="prd">Engages residents and local organizations, and leads training and knowledge transfer.</p></article><article class="prc"><p class="prr">Site partner</p><div class="prl"><span class="prtxt">SFUSD</span></div><p class="prd">San Francisco Unified School District, owner of the Davidson Avenue depot, with Career Technical Education pathways.</p></article><article class="prc"><p class="prr">Community partner</p><div class="prl"><span class="prtxt">Association of Ramaytush Ohlone</span></div><p class="prd">Engaged through the project’s community work in Bayview-Hunters Point.</p></article></div></div>
+<p class="prfund">Funded by the California Energy Commission through its EPIC programme, agreement EPC-26-004.</p>
 </div>
 <div class="more"><a class="btn ghost" href="#partners">Meet the partners and team</a></div>
 </div>
@@ -1247,7 +1287,7 @@ section.archsec.aur::before,section.archsec.aur::after{display:none}
 <section class="worst" aria-labelledby="w-h">
 <div class="wrap">
 <div class="head"><div><p class="kicker">On the worst day</p><h2 id="w-h">How the depot serves the community in a disaster</h2></div><p class="sub">When the lights go out and phones go dark, the people who need help most are the hardest to reach. Here is what happens, step by step, once the grid goes down.</p></div>
-<div class="tline2" data-ig><div class="tbar" aria-hidden="true"><span class="tb0">Grid down</span><i></i><span class="tb1">Community powered, connected and cared for</span></div><ol><li style="--c:#E5484D;transition-delay:0.00s"><span class="tn">01</span><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span class="tk">The grid fails</span><h3>Island of power</h3><p>The depot disconnects and keeps running on its solar and the batteries in its buses: An island of light in a dark city.</p></li><li style="--c:#FF9F43;transition-delay:0.12s"><span class="tn">02</span><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="11" rx="2"/><path d="M2 12h20"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><span class="tk">People move</span><h3>Evacuation</h3><p>Buses carry seniors, wheelchair users and families with babies to safety, keeping medical devices running on the way.</p></li><li style="--c:#F2B23A;transition-delay:0.24s"><span class="tn">03</span><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2M11 9l-2 3h4l-2 3"/></svg></span><span class="tk">Shelters stay lit</span><h3>Power on wheels</h3><p>Each bus can power a shelter for hours: Lights, fridges, medical equipment and phones.</p></li><li style="--c:#3DD68C;transition-delay:0.36s"><span class="tn">04</span><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/></svg></span><span class="tk">Responders gather</span><h3>Resilience hub</h3><p>A base for police, fire and paramedics, a cooling centre in heat and smoke, and cold storage for food and medicine.</p></li><li style="--c:#4A99E5;transition-delay:0.48s"><span class="tn">05</span><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/><path d="M2 9a14 14 0 0 1 20 0"/></svg></span><span class="tk">Families connect</span><h3>Starlink Wi-Fi</h3><p>When phone and internet lines fail, satellite keeps the depot online so residents can reach family.</p></li><li style="--c:#8EC1F2;transition-delay:0.60s"><span class="tn">06</span><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="10" height="18" rx="2"/><path d="M14 9h2a2 2 0 0 1 2 2v5a2 2 0 0 0 4 0V8l-3-3M8 8l-1.5 3h3L8 14"/></svg></span><span class="tk">Vehicles keep moving</span><h3>Emergency charging</h3><p>Chargers put ambulances, police cars, utility crews, relief vans and residents’ EVs first.</p></li></ol></div>
+<div class="tline2" data-ig><div class="tbar" aria-hidden="true"><span class="tb0">Grid down</span><i></i><span class="tb1">Community powered, connected and cared for</span></div><ol><li style="--c:#E5484D;transition-delay:0.00s"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span class="tk">The grid fails</span><h3>Island of power</h3><p>The depot disconnects and keeps running on its solar and the batteries in its buses: An island of light in a dark city.</p></li><li style="--c:#FF9F43;transition-delay:0.12s"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="11" rx="2"/><path d="M2 12h20"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><span class="tk">People move</span><h3>Evacuation</h3><p>Buses carry seniors, wheelchair users and families with babies to safety, keeping medical devices running on the way.</p></li><li style="--c:#F2B23A;transition-delay:0.24s"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2M11 9l-2 3h4l-2 3"/></svg></span><span class="tk">Shelters stay lit</span><h3>Power on wheels</h3><p>Each bus can power a shelter for hours: Lights, fridges, medical equipment and phones.</p></li><li style="--c:#3DD68C;transition-delay:0.36s"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/></svg></span><span class="tk">Responders gather</span><h3>Resilience hub</h3><p>A base for police, fire and paramedics, a cooling centre in heat and smoke, and cold storage for food and medicine.</p></li><li style="--c:#4A99E5;transition-delay:0.48s"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/><path d="M2 9a14 14 0 0 1 20 0"/></svg></span><span class="tk">Families connect</span><h3>Starlink Wi-Fi</h3><p>When phone and internet lines fail, satellite keeps the depot online so residents can reach family.</p></li><li style="--c:#8EC1F2;transition-delay:0.60s"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="10" height="18" rx="2"/><path d="M14 9h2a2 2 0 0 1 2 2v5a2 2 0 0 0 4 0V8l-3-3M8 8l-1.5 3h3L8 14"/></svg></span><span class="tk">Vehicles keep moving</span><h3>Emergency charging</h3><p>Chargers put ambulances, police cars, utility crews, relief vans and residents’ EVs first.</p></li></ol></div>
 </div>
 </section>
 <section class="pband" aria-label="Island of power"><div class="cinbg pbg"><img src="img/hx_cut.webp" alt="Concept rendering: The depot and community hub lit during a city-wide blackout" loading="lazy"></div><div class="cinsh2"></div><div class="wrap"><p class="kicker" style="color:#3DD68C">Island of power</p><p class="pbig">An island of light in <em>a dark city.</em></p><p class="psm">1.5–6 MWh of storage in the buses keeps the hub running, with no stationary battery.</p></div></section>
@@ -1533,6 +1573,24 @@ for(const n in HS)HS[n].addEventListener('click',()=>detail(n));
 rows.addEventListener('click',e=>{const r=e.target.closest('.gxrow');if(r)detail(r.dataset.n)});
 layout();addEventListener('resize',layout);if('ResizeObserver' in window)new ResizeObserver(layout).observe(st);
 show('night');
+/* ---- explorer HUD: move panel controls onto the photo on wide screens ---- */
+(function(){
+const st=$('fstage'),side=document.querySelector('#depot .gxside'),left=document.querySelector('#depot .gxleft');if(!st||!side)return;
+const F=side.querySelector('.gxfilters'),C=$('gxcount'),K=side.querySelector('.gxkey'),D=$('gxcard'),N=$('gxnote');
+const hud=document.createElement('div');hud.className='xhud';const bl=document.createElement('div');bl.className='xbl';
+const hint=document.createElement('p');hint.className='xhint';hint.textContent='Tap a highlighted point to explore';
+const mq=matchMedia('(min-width:1000px)');
+function place(){
+if(mq.matches){bl.append(C,N);hud.append(F,bl,K,D,hint);st.append(hud)}
+else{side.append(F,C,K,D);left.append(N);hud.remove()}
+}
+mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place);place();
+const close=()=>{D.classList.remove('has');document.querySelectorAll('#depot .hs').forEach(h=>h.classList.remove('sel'))};
+const open=()=>{if(!mq.matches)return;D.classList.add('has');hint.style.display='none';if(!D.querySelector('.x')){const b=document.createElement('button');b.type='button';b.className='x';b.setAttribute('aria-label','Close details');b.textContent='×';b.addEventListener('click',close);D.prepend(b)}};
+document.querySelectorAll('#depot .hs').forEach(h=>h.addEventListener('click',()=>setTimeout(open,0)));
+document.querySelectorAll('#depot .gxrow').forEach(h=>h.addEventListener('click',()=>setTimeout(open,0)));
+new MutationObserver(()=>{if(D.classList.contains('has')&&!D.querySelector('.x'))open()}).observe(D,{childList:true});
+})();
 /* ---- infographic reveal ---- */
 function cuRun(root){root.querySelectorAll('.cu').forEach(e=>{const to=+e.dataset.to,d=+(e.dataset.dec||0),pre=e.dataset.pre||'',suf=e.dataset.suf||'';if(reduce){e.textContent=pre+to.toFixed(d)+suf;return}const t0=performance.now();(function st(t){const k=Math.min(1,(t-t0)/1200),v=to*(1-Math.pow(1-k,3));e.textContent=pre+v.toFixed(d)+suf;if(k<1)requestAnimationFrame(st)})(t0)})}
 const igs=document.querySelectorAll('[data-ig]');
@@ -1567,7 +1625,7 @@ const nav=document.querySelector('.nav');const ns=()=>nav.classList.toggle('sc',
 // aurora canvas on plain sections
 document.querySelectorAll('main section').forEach(sec=>{if(!sec.matches('.cine,.cin,.pband,.opening,.numband,.logos,.ctaband,.cinj'))sec.classList.add('aur')});
 // per-page numbered kickers + split headings
-document.querySelectorAll('.page').forEach(pg=>{let n=0;pg.querySelectorAll('.head').forEach(h=>{const k=h.querySelector('.kicker');if(k&&!k.querySelector('.num')){n++;k.insertAdjacentHTML('afterbegin','<span class="num">'+String(n).padStart(2,'0')+'</span>')}
+document.querySelectorAll('.page').forEach(pg=>{let n=0;pg.querySelectorAll('.head').forEach(h=>{const k=h.querySelector('.kicker');
 const h2=h.querySelector('h2');if(h2&&!h2.dataset.split){h2.dataset.split=1;let i=0;h2.innerHTML=h2.innerHTML.split(/(\s+)/).map(t=>/^\s+$/.test(t)||t===''?t:'<span class="w"><span style="--i:'+(i++)+'">'+t+'</span></span>').join('')}})});
 if(reduce)return;
 // 3D tilt on photo cards
