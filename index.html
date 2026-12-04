@@ -41,6 +41,20 @@ section{padding-block:clamp(56px,7vw,88px)}
 .btn.ghost{background:transparent;border-color:rgba(241,245,250,.45);color:var(--ink)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .more{margin-top:28px}
+/* centred headings */
+.ohead{margin-inline:auto;text-align:center;justify-items:center;max-width:1120px}
+.ohead .lede{margin-inline:auto}
+.ohead .ctas,.ctas.c{justify-content:center}
+.head{flex-direction:column;align-items:center;text-align:center;gap:14px}
+.head>div:first-child{justify-items:center;margin-inline:auto;max-width:860px}
+.head .sub{margin-inline:auto;max-width:72ch}
+.more{display:flex;justify-content:center}
+.cnote{text-align:center}
+#idea .toggle{display:flex;width:max-content;max-width:100%;margin-inline:auto}
+.ctarow{flex-direction:column;text-align:center;justify-content:center}
+.ctarow>div{justify-items:center}
+.phero .wrap{justify-items:center;text-align:center}
+.phero .lede{margin-inline:auto}
 /* SYMPHONY-style diagrams */
 .gx{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:20px;align-items:stretch}
 @media (max-width:980px){.gx{grid-template-columns:minmax(0,1fr)}}
@@ -481,7 +495,7 @@ footer.site img{height:24px;width:auto;vertical-align:middle;margin-left:6px}
 <article><div class="ill"><img src="img/ph_canopy.webp" alt="Aerial view of school buses parked under a solar canopy at a depot" loading="lazy"></div><div class="body"><h3>PG&amp;E and ratepayers</h3><ul><li>Costly transformer and feeder upgrades deferred</li><li>30–60% lower peak grid imports at the site</li><li>Up to 150 MWh a year of V2G capacity when the grid is short</li></ul></div></article>
 <article><div class="ill"><img src="img/ph_blueprint.webp" alt="Solar panels, battery cabinets and bidirectional chargers laid out as a replicable system" loading="lazy"></div><div class="body"><h3>California</h3><ul><li>A replicable blueprint on open standards</li><li>Ready for 10,000+ electric school buses by 2035</li><li>Cyber-secure resilience hubs where they are needed most</li></ul></div></article>
 </div>
-<p class="sub" style="margin-top:14px;font-size:13px">Images are concept renderings, not photos of the project site.</p>
+<p class="sub cnote" style="margin:14px auto 0;font-size:13px">Images are concept renderings, not photos of the project site.</p>
 <div class="more"><a class="btn ghost" href="#community">See what it means for the community</a></div>
 </div>
 </section>
