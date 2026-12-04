@@ -450,16 +450,16 @@ footer.site img{height:24px;width:auto;vertical-align:middle;margin-left:6px}
 <section class="opening" aria-labelledby="h-h">
 <div class="wrap">
 <div class="ohead">
-<p class="kicker">Bayview-Hunters Point, San Francisco</p>
+<p class="kicker">Secure V2G school bus depot · Bayview-Hunters Point, San Francisco</p>
 <h1 id="h-h">CEC DRIVES: a school bus depot that powers its community, every day and on the worst day</h1>
-<p class="lede">Electric school buses charge from the sun, give power back when the city needs it most, and keep the neighbourhood running when the power goes out. Funded by the California Energy Commission.</p>
+<p class="lede">CEC DRIVES is a California Energy Commission EPIC demonstration (EPC-26-004). It turns an SFUSD school bus depot into a cyber-secure, grid-interactive V2G microgrid: electric school buses, 250 kW of solar and bidirectional chargers, managed within PG&amp;E Flex Connect operating envelopes and able to island as a resilience hub for Bayview-Hunters Point.</p>
 <div class="ctas"><button class="btn solid" type="button" data-scroll="depot">See how it works</button><a class="btn ghost" href="#community">See the community hub</a></div>
 </div>
 <div class="gx" id="depot">
 <div class="dgm" id="dgm"><svg id="hsvg" viewBox="0 0 820 460" role="img" aria-labelledby="hsvg-t"><title id="hsvg-t">Diagram of the depot: the sun, the power grid, the depot, the school buses and the community hub, with animated lines showing where power flows at the chosen moment.</title></svg></div>
 <div class="gside">
 <div class="chips" role="tablist" aria-label="Moments in a day">
-<button type="button" role="tab" data-k="night">Night</button><button type="button" role="tab" data-k="am">Morning</button><button type="button" role="tab" data-k="mid">Midday</button><button type="button" role="tab" data-k="eve">Evening</button><button type="button" role="tab" data-k="cut" class="cutb">Power cut</button>
+<button type="button" role="tab" data-k="night">Night</button><button type="button" role="tab" data-k="am">Morning</button><button type="button" role="tab" data-k="mid">Midday</button><button type="button" role="tab" data-k="eve">Evening peak</button><button type="button" role="tab" data-k="cut" class="cutb">Grid outage</button>
 </div>
 <div class="gcard" aria-live="polite">
 <p class="gk" id="gk">Night</p>
@@ -500,9 +500,9 @@ footer.site img{height:24px;width:auto;vertical-align:middle;margin-left:6px}
 <section id="idea" aria-labelledby="idea-h">
 <div class="wrap">
 <div class="head" style="margin-bottom:20px">
-<div><p class="kicker">The idea, in plain language</p><h2 id="idea-h">From a drain on the grid to a help to the community</h2><p class="sub">Electric buses need a lot of power, and local grids can take years to upgrade. Today a depot just waits and draws power. With DRIVES, the same depot uses the sun, gives power back, and stays on when the lights go out.</p></div>
+<div><p class="kicker">The idea</p><h2 id="idea-h">From grid burden to grid asset</h2><p class="sub">Fleet electrification is outpacing distribution upgrades. A grid-only depot waits for capacity and adds peak load. A DRIVES depot runs inside today’s hosting capacity, exports through V2G and islands in an outage.</p></div>
 </div>
-<div class="toggle" role="group" aria-label="Compare" style="margin-bottom:24px"><button type="button" id="bT" aria-pressed="true">Today</button><button type="button" id="bD" aria-pressed="false">With DRIVES</button></div>
+<div class="toggle" role="group" aria-label="Compare" style="margin-bottom:24px"><button type="button" id="bT" aria-pressed="true">Grid-only depot</button><button type="button" id="bD" aria-pressed="false">DRIVES V2G microgrid</button></div>
 <div class="sync2">
 <div class="dgm"><svg id="isvg" viewBox="0 0 820 460" role="img" aria-label="Diagram comparing a depot today with a DRIVES depot"></svg></div>
 <ol class="pts" id="pts"></ol>
@@ -793,35 +793,35 @@ hub:'<path d="M-15-2L0-14 15-2M-11-5v18h22V-5" fill="none" stroke="currentColor"
 };
 const C={blue:'#4A99E5',amb:'#F2B23A',org:'#FF9F43',grn:'#3DD68C',red:'#E5484D',dim:'#2E3847',ink:'#FFFFFF',mut:'#9EABBD'};
 const N={sun:[410,70],grid:[95,250],bus:[725,150],hub:[725,350]};
-const L={grid:'M129 250 C210 250 250 250 330 250',sun:'M410 152 C410 166 410 178 410 192',bus:'M490 232 C580 222 620 170 691 152',hub:'M490 268 C580 280 620 340 691 348'};
+const L={grid:'M129 250 C210 250 250 250 312 250',sun:'M410 152 C410 166 410 178 410 192',bus:'M508 232 C590 222 625 170 691 152',hub:'M508 268 C590 280 625 340 691 348'};
 function node(k,x,y,label,sub,col,on){return `<g class="nd" transform="translate(${x} ${y})" style="opacity:${on?1:.45}"><circle class="ring" r="34" fill="${on?col+'22':'#0E141D'}" stroke="${on?col:C.dim}" stroke-width="1.6"/><g style="color:${on?col:C.mut}">${IC[k]}</g><text y="56" text-anchor="middle" fill="${C.ink}" font-size="15" font-weight="600">${label}</text><text y="75" text-anchor="middle" fill="${C.mut}" font-size="12.5">${sub}</text></g>`}
-function line(d,col,mode,lab,lx,ly){ // mode: off | go | rev | cut
+function line(d,col,mode,lab,lx,ly,anc){ // mode: off | go | rev | cut
 const on=mode!=='off';
 return `<path class="trk" d="${d}" stroke="${C.dim}" stroke-width="2.4" fill="none"/>`+
 (on?`<path class="fln ${mode==='cut'?'':'go'} ${mode==='rev'?'rev':''}" d="${d}" stroke="${mode==='cut'?C.red:col}" ${mode==='cut'?'stroke-dasharray="6 6"':''}/>`:'')+
-(on&&lab?`<text x="${lx}" y="${ly}" text-anchor="middle" fill="${mode==='cut'?'#F28B8E':col}" font-size="12.5" font-weight="600">${lab}</text>`:'');
+(on&&lab?`<text x="${lx}" y="${ly}" text-anchor="${anc||'middle'}" fill="${mode==='cut'?'#F28B8E':col}" font-size="12.5" font-weight="600">${lab}</text>`:'');
 }
-function depot(st,cut){return `<g transform="translate(330 192)"><rect width="160" height="116" rx="16" fill="${cut?'rgba(61,214,140,.10)':'rgba(74,153,229,.10)'}" stroke="${cut?C.grn:C.blue}" stroke-width="1.6"/><text x="80" y="38" text-anchor="middle" fill="${cut?'#9BE8C2':'#8EC1F2'}" font-size="16" font-weight="700">School bus depot</text><text x="80" y="62" text-anchor="middle" fill="${C.mut}" font-size="12.5">Davidson Ave</text><text x="80" y="88" text-anchor="middle" fill="${C.ink}" font-size="12.5" font-weight="600">${st}</text></g>`}
+function depot(st,cut){return `<g transform="translate(312 192)"><rect width="196" height="116" rx="16" fill="${cut?'rgba(61,214,140,.10)':'rgba(74,153,229,.10)'}" stroke="${cut?C.grn:C.blue}" stroke-width="1.6"/><text x="98" y="38" text-anchor="middle" fill="${cut?'#9BE8C2':'#8EC1F2'}" font-size="16" font-weight="700">V2G microgrid</text><text x="98" y="62" text-anchor="middle" fill="${C.mut}" font-size="12.5">SFUSD depot · UL 3141 PCS</text><text x="98" y="88" text-anchor="middle" fill="${C.ink}" font-size="12.5" font-weight="600">${st}</text></g>`}
 function draw(svg,v){
 let h='';
 h+=line(L.sun,C.amb,v.sun?'go':'off','',0,0);
 h+=line(L.grid,v.gridRev?C.org:C.blue,v.grid,v.gridLab,230,236);
-h+=line(L.bus,v.busRev?C.org:(v.cut?C.grn:C.blue),v.bus,v.busLab,575,180);
-h+=line(L.hub,C.grn,v.hub?'go':'off',v.hubLab,560,322);
+h+=line(L.bus,v.busRev?C.org:(v.cut?C.grn:C.blue),v.bus,v.busLab,652,128,'end');
+h+=line(L.hub,C.grn,v.hub?'go':'off',v.hubLab,652,376,'end');
 if(v.grid==='cut')h+=`<g transform="translate(230 250)"><circle r="12" fill="#1A0A0C" stroke="${C.red}" stroke-width="1.6"/><path d="M-5-5l10 10M5-5l-5 5-5 5" stroke="${C.red}" stroke-width="2" stroke-linecap="round"/></g>`;
-h+=node('sun',...N.sun,'Sun',v.sunSub,C.amb,v.sun);
-h+=node('grid',...N.grid,'Power grid',v.gridSub,v.grid==='cut'?C.red:(v.gridRev?C.org:C.blue),v.grid!=='off');
-h+=node('bus',...N.bus,'School buses',v.busSub,v.cut?C.grn:(v.busRev?C.org:C.blue),v.bus!=='off');
-h+=node('hub',...N.hub,'Community',v.hubSub,C.grn,v.hub);
+h+=node('sun',...N.sun,'Solar PV · 250 kW',v.sunSub,C.amb,v.sun);
+h+=node('grid',...N.grid,'PG&E grid',v.gridSub,v.grid==='cut'?C.red:(v.gridRev?C.org:C.blue),v.grid!=='off');
+h+=node('bus',...N.bus,'V2G school buses',v.busSub,v.cut?C.grn:(v.busRev?C.org:C.blue),v.bus!=='off');
+h+=node('hub',...N.hub,'Resilience hub',v.hubSub,C.grn,v.hub);
 h+=depot(v.st,v.cut);
 svg.innerHTML=h;
 }
 const M={
-night:{k:'Night',big:'30',sm:'two-way chargers fill every bus',tx:'Buses charge overnight from the grid, when electricity is cheapest.',v:{sun:false,sunSub:'night',grid:'go',gridLab:'cheap power',gridSub:'low prices',bus:'go',busLab:'charging',busSub:'parked at the depot',hub:false,hubSub:'everyday life',st:'Charging the buses'}},
-am:{k:'Morning',big:'Zero',sm:'tailpipe emissions on the school run',tx:'The buses are out taking students to school, quietly and without diesel fumes.',v:{sun:true,sunSub:'rising',grid:'off',gridSub:'not needed',bus:'off',busSub:'out on routes',hub:false,hubSub:'everyday life',st:'Buses out on routes'}},
-mid:{k:'Midday',big:'250 kW',sm:'of solar panels at the depot',tx:'Between routes, the buses come back and charge from the sun instead of the grid.',v:{sun:true,sunSub:'shining',grid:'off',gridSub:'barely used',bus:'go',busLab:'solar charging',busSub:'back between routes',hub:false,hubSub:'everyday life',st:'Charging from the sun'}},
-eve:{k:'Evening',big:'30–60%',sm:'less power drawn from the grid at peak times',tx:'When the city needs power most, the buses send some back to the grid. Everyone benefits.',cls:'ev',v:{sun:false,sunSub:'setting',grid:'rev',gridRev:true,gridLab:'power back',gridSub:'busiest hours',bus:'rev',busRev:true,busLab:'giving back',busSub:'parked at the depot',hub:false,hubSub:'everyday life',st:'Helping the grid'}},
-cut:{k:'Power cut',big:'1.5–6 MWh',sm:'of energy stored in the bus batteries',tx:'The grid goes down, but the depot keeps running on its own. It becomes a safe place with lights, cooling, phone charging and Wi-Fi.',cls:'cut',v:{sun:true,sunSub:'if it is daytime',grid:'cut',gridLab:'grid down',gridSub:'outage',bus:'rev',cut:true,busLab:'backup power',busSub:'batteries on wheels',hub:true,hubLab:'lights stay on',hubSub:'safe place to go',st:'Running on its own'}}};
+night:{k:'Night · 21:00–06:00',big:'30',sm:'bidirectional DC fast chargers (OCPP 2.0.1)',tx:'Managed charging at off-peak Hourly Flex Pricing. The EVGateway CMS schedules every bus to be full for the morning routes while the UL 3141 PCS holds site import inside the Flex Connect envelope.',v:{sun:false,sunSub:'no generation',grid:'go',gridLab:'off-peak import',gridSub:'Flex Connect · low price',bus:'go',busLab:'managed charging',busSub:'ISO 15118-20',hub:false,hubSub:'standby',st:'Off-peak charging'}},
+am:{k:'Morning routes · 06:00–09:00',big:'0',sm:'tailpipe emissions on the routes',tx:'The fleet is out on morning routes. With no charging load, site import falls to the depot’s base load.',v:{sun:true,sunSub:'ramping up',grid:'off',gridSub:'base load only',bus:'off',busSub:'on routes',hub:false,hubSub:'standby',st:'Base load only'}},
+mid:{k:'Midday · 10:00–15:00',big:'250 kW',sm:'on-site solar PV, coupled on the AC bus',tx:'Between routes, solar charges the buses directly, cutting grid import. The CEC target is at least 25% of charging energy from on-site generation and storage.',v:{sun:true,sunSub:'peak output',grid:'off',gridSub:'import minimised',bus:'go',busLab:'PV to EV',busSub:'charging between routes',hub:false,hubSub:'standby',st:'Solar self-consumption'}},
+eve:{k:'Evening peak · 17:00–21:00',big:'30–60%',sm:'target cut in peak grid import',tx:'At scarcity prices, charging stops and buses discharge through V2G, dispatched by DERSync within PG&E’s dynamic operating envelope. Up to 150 MWh a year of V2G capacity is available.',cls:'ev',v:{sun:false,sunSub:'no generation',grid:'rev',gridRev:true,gridLab:'V2G export',gridSub:'Flex Connect · peak price',bus:'rev',busRev:true,busLab:'V2G discharge',busSub:'ISO 15118-20',hub:false,hubSub:'standby',st:'V2G export at peak'}},
+cut:{k:'Grid outage · islanded',big:'1.5–6 MWh',sm:'of fleet storage, no stationary battery needed',tx:'On loss of grid, the site islands and runs grid-forming on PV and bus batteries. DERSync Edge keeps control local, Starlink keeps it connected, and the depot serves as a resilience hub.',cls:'cut',v:{sun:true,sunSub:'when available',grid:'cut',gridLab:'islanded',gridSub:'outage',bus:'rev',cut:true,busLab:'V2G backup',busSub:'grid-forming',hub:true,hubLab:'critical loads',hubSub:'responders · cooling · Wi-Fi',st:'Islanded microgrid'}}};
 const order=['night','am','mid','eve','cut'],hsvg=$('hsvg'),card=document.querySelector('.gcard'),chips=[...document.querySelectorAll('.chips button')];
 let cur='night',auto=!reduce,timer=null;
 function show(k){cur=k;const m=M[k];draw(hsvg,m.v);$('gk').textContent=m.k;$('gbig').textContent=m.big;$('gsm').textContent=m.sm;$('gtx').textContent=m.tx;card.className='gcard'+(m.cls?' '+m.cls:'');chips.forEach(c=>c.setAttribute('aria-selected',c.dataset.k===k))}
@@ -832,10 +832,10 @@ $('gplay').addEventListener('click',()=>setAuto(!auto));
 show('night');setAuto(auto);
 /* ---- today vs with DRIVES ---- */
 const isvg=$('isvg'),pts=$('pts'),bT=$('bT'),bD=$('bD');
-const TODAY={v:{sun:false,sunSub:'not used',grid:'go',gridLab:'years of upgrades',gridSub:'stretched thin',bus:'go',busLab:'one way only',busSub:'just a load',hub:false,hubSub:'dark in an outage',st:'Only takes power'},
-p:[['Waits for the grid','New buses can wait years for grid upgrades.'],['Only takes power','The depot draws power and gives nothing back.'],['Goes dark in an outage','When the grid fails, so does the depot.']]};
-const WITH={v:{sun:true,sunSub:'free energy',grid:'go',gridLab:'two-way',gridSub:'gets help at peak',bus:'go',busLab:'two-way',busSub:'batteries on wheels',hub:true,hubLab:'backup power',hubSub:'safe place to go',st:'Working with the grid'},
-p:[['Ready in months','Smart controls fit the depot inside today’s grid.'],['Gives power back','The buses help the grid when it needs it most.'],['Stays on for the community','In an outage, the depot keeps the neighbourhood going.']]};
+const TODAY={v:{sun:false,sunSub:'no on-site generation',grid:'go',gridLab:'18–36 months of upgrades',gridSub:'feeder constrained',bus:'go',busLab:'unidirectional',busSub:'unmanaged load',hub:false,hubSub:'dark in an outage',st:'Grid-only depot'},
+p:[['Waits for capacity','Transformer and feeder upgrades take 18–36 months and are paid for by ratepayers.'],['One-way load','Unmanaged charging adds to peak demand on local feeders.'],['No resilience, no security','The depot fails with the grid, and chargers and controls go unmonitored.']]};
+const WITH={v:{sun:true,sunSub:'250 kW on site',grid:'go',gridLab:'IEEE 2030.5',gridSub:'Flex Connect envelopes',bus:'go',busLab:'V2G · ISO 15118-20',busSub:'1.5–6.0 MWh fleet',hub:true,hubLab:'islanded supply',hubSub:'critical loads',st:'Secure V2G microgrid'},
+p:[['Energized in months','UL 3141 power control keeps the site inside dynamic operating envelopes, so it connects without waiting for upgrades.'],['Bidirectional and dispatchable','V2G export at peak cuts site import by a targeted 30–60%.'],['Resilient and cyber-secure','Islands as a resilience hub, with SunSpec PKI, IEC 62443 segmentation and local autonomy.']]};
 function setC(d){const x=d?WITH:TODAY;draw(isvg,x.v);bT.setAttribute('aria-pressed',!d);bD.setAttribute('aria-pressed',d);pts.className='pts'+(d?' on':'');
 pts.innerHTML=x.p.map((p,i)=>`<li><span class="dot">${i+1}</span><div><b>${p[0]}</b><span>${p[1]}</span></div></li>`).join('')}
 bT.onclick=()=>{setC(false);stopC()};bD.onclick=()=>{setC(true);stopC()};setC(false);
