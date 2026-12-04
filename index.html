@@ -127,8 +127,9 @@ input[type=range]{flex:1;width:100%;accent-color:var(--blue);height:44px;margin:
 @media (max-width:560px){.ben{grid-template-columns:minmax(0,1fr)}}
 .ben article{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .25s,border-color .25s}
 .ben article:hover{transform:translateY(-4px);border-color:rgba(74,153,229,.55)}
-.ben .ill{aspect-ratio:12/6;display:grid;place-items:center;background:radial-gradient(120% 90% at 30% 10%,rgba(74,153,229,.28),transparent 60%),radial-gradient(80% 80% at 90% 100%,rgba(242,178,58,.18),transparent 60%),#0B111A;border-bottom:1px solid var(--line)}
-.ben .ill svg{width:42%;height:auto;color:var(--blue-2)}
+.ben .ill{aspect-ratio:16/9;overflow:hidden;background:#0B111A;border-bottom:1px solid var(--line)}
+.ben .ill img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.ben article:hover .ill img{transform:scale(1.04)}
 .ben .body{padding:18px 20px 22px;display:grid;gap:12px}
 .ben ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
 .ben li,.chk li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;font-size:14.5px;color:var(--ink-2);line-height:1.45}
@@ -464,17 +465,18 @@ footer.site img{height:24px;width:auto;vertical-align:middle;margin-left:6px}
 <div class="wrap">
 <div class="head"><div><p class="kicker">Benefits for all</p><h2 id="ben-h">One depot, value for everyone it touches</h2></div><p class="sub">DRIVES is designed so the school district, the utility, ratepayers and the neighbourhood all come out ahead. With WeAccel, the community helps decide which benefits matter most.</p></div>
 <div class="ben">
-<article><div class="ill" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22 24 8l18 14"/><path d="M11 19v21h26V19"/><path d="M20 40V29h8v11"/><path d="M24 4v-1"/></svg></div><div class="body"><h3>Bayview-Hunters Point</h3><ul><li>No diesel exhaust from the school bus fleet</li><li>A resilience hub with power, cooling and connectivity in a disaster</li><li>Green career pathways for local youth</li></ul></div></article>
-<article><div class="ill" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="12" width="38" height="22" rx="4"/><path d="M5 24h38M11 18h6M21 18h6M31 18h6"/><circle cx="14" cy="36" r="3.5"/><circle cx="34" cy="36" r="3.5"/></svg></div><div class="body"><h3>Schools and fleets</h3><ul><li>Depots energized in months, not years</li><li>No stationary battery to buy: the buses are the battery</li><li>Lower charging costs and over 95% charger uptime</li></ul></div></article>
-<article><div class="ill" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 44 24 8l4 36M16 20h16M13 30h22M19 14h10"/><path d="M8 20h4M36 20h4"/></svg></div><div class="body"><h3>PG&amp;E and ratepayers</h3><ul><li>Costly transformer and feeder upgrades deferred</li><li>30–60% lower peak grid imports at the site</li><li>Up to 150 MWh a year of V2G capacity when the grid is short</li></ul></div></article>
-<article><div class="ill" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 40 10v13c0 10-7 17-16 21C15 40 8 33 8 23V10Z"/><path d="m17 24 5 5 9-10"/></svg></div><div class="body"><h3>California</h3><ul><li>A replicable blueprint on open standards</li><li>Ready for 10,000+ electric school buses by 2035</li><li>Cyber-secure resilience hubs where they are needed most</li></ul></div></article>
+<article><div class="ill"><img src="img/ph_city.webp" alt="San Francisco seen from above, with the downtown skyline and the bay" loading="lazy"></div><div class="body"><h3>Bayview-Hunters Point</h3><ul><li>No diesel exhaust from the school bus fleet</li><li>A resilience hub with power, cooling and connectivity in a disaster</li><li>Green career pathways for local youth</li></ul></div></article>
+<article><div class="ill"><img src="img/ph_bus.webp" alt="An electric school bus parked at a charger" loading="lazy"></div><div class="body"><h3>Schools and fleets</h3><ul><li>Depots energized in months, not years</li><li>No stationary battery to buy: the buses are the battery</li><li>Lower charging costs and over 95% charger uptime</li></ul></div></article>
+<article><div class="ill"><img src="img/ph_canopy.webp" alt="Aerial view of school buses parked under a solar canopy at a depot" loading="lazy"></div><div class="body"><h3>PG&amp;E and ratepayers</h3><ul><li>Costly transformer and feeder upgrades deferred</li><li>30–60% lower peak grid imports at the site</li><li>Up to 150 MWh a year of V2G capacity when the grid is short</li></ul></div></article>
+<article><div class="ill"><img src="img/ph_blueprint.webp" alt="Solar panels, battery cabinets and bidirectional chargers laid out as a replicable system" loading="lazy"></div><div class="body"><h3>California</h3><ul><li>A replicable blueprint on open standards</li><li>Ready for 10,000+ electric school buses by 2035</li><li>Cyber-secure resilience hubs where they are needed most</li></ul></div></article>
 </div>
+<p class="sub" style="margin-top:14px;font-size:13px">Images are concept renderings, not photos of the project site.</p>
 <div class="more"><a class="btn ghost" href="#community">See what it means for the community</a></div>
 </div>
 </section>
 <section class="cfband" aria-labelledby="cf-h">
 <div class="wrap cfgrid">
-<figure class="cfimg"><img src="img/community.webp" alt="Residents sitting together in a community meeting, listening and sharing ideas" loading="lazy" width="1200" height="900"><figcaption>Photo: Unsplash</figcaption></figure>
+<figure class="cfimg"><img src="img/ph_hub.webp" alt="Concept rendering of the depot as a community resilience hub: a building with a satellite dish, electric school buses at chargers, and residents gathered under a shaded canopy" loading="lazy" width="760" height="540"><figcaption>Concept rendering</figcaption></figure>
 <div>
 <p class="kicker">Every day, and on the worst day</p>
 <h2 id="cf-h">A bus depot that becomes a resilience hub</h2>
