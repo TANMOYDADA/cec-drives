@@ -97,6 +97,47 @@ h1,h2{text-wrap:pretty}
 .flist b{font-weight:700;color:#fff}.flist span{display:block;color:var(--c,#9AA6B5);margin-top:3px}
 @media (max-width:760px){.fstage{aspect-ratio:16/10.5}.hc{display:none}.flist{display:grid}.fclk{font-size:22px}.fname{font-size:13px}.fhead{left:14px;top:10px}.fnote{font-size:10px}.hs>i{width:14px;height:14px;left:-7px;top:-7px}.fp{stroke-width:3.5}}
 @media (prefers-reduced-motion:reduce){.fp,.hs.on>i{animation:none}.fimg{transition:opacity .3s}}
+/* SYMPHONY-style explorer panel */
+#depot{align-items:start}.gxleft{display:flex;flex-direction:column;gap:14px;min-width:0}
+.prompt{margin:0 0 18px;padding:12px 16px;border-radius:12px;border:1px dashed rgba(74,153,229,.45);background:rgba(74,153,229,.06);color:var(--blue-2);font-size:15px;max-width:none}
+figure.fl{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);gap:0;justify-content:flex-start}
+figure.fl .fstage{border:0;border-radius:0}
+.fl figcaption{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:14px 20px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-2);background:var(--card)}
+.fl figcaption em{margin-left:auto;font-style:normal;color:var(--ink-3)}
+.fl .lg i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.fl .lg i.dsh{background:repeating-linear-gradient(90deg,#E5484D 0 4px,transparent 4px 7px)}
+button.hs{padding:0;border:0;background:none;cursor:pointer;font:inherit;color:inherit;text-align:left}
+button.hs .hc{cursor:pointer;transition:border-color .3s,transform .2s,background .3s}
+button.hs:hover .hc,button.hs:focus-visible .hc{background:rgba(8,12,18,.9);border-color:rgba(255,255,255,.5)}
+button.hs.sel .hc{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+button.hs.sel>i{border-color:#fff;transform:scale(1.25)}
+button.hs::after{content:"";position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%}
+.gxside{display:flex;flex-direction:column;gap:14px;min-width:0}
+.gxfilters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gxfilters button{font:600 13.5px var(--f);min-height:42px;padding:8px;text-align:center;white-space:nowrap;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.gxfilters button:hover{color:#fff;border-color:rgba(74,153,229,.6)}
+.gxfilters button[aria-checked="true"]{background:var(--blue);border-color:var(--blue);color:#000}
+.gxfilters .cutb[aria-checked="true"]{background:var(--green);border-color:var(--green)}
+.gxcount{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:16px 20px;border-radius:14px;background:color-mix(in srgb,var(--c,#4A99E5) 12%,transparent);border:1px solid color-mix(in srgb,var(--c,#4A99E5) 40%,transparent);transition:background .4s,border-color .4s}
+.gxcount b{font-size:40px;font-weight:800;line-height:1;color:var(--c,#4A99E5);font-variant-numeric:tabular-nums;white-space:nowrap;transition:color .4s}
+.gxcount span{font-size:15px;line-height:1.4}
+.gxkey{padding:16px 20px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;gap:10px}
+.gxkey h3{margin:0;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.gxrow{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:4px 10px;align-items:center;font-size:13.5px;cursor:pointer;background:none;border:0;padding:2px 0;color:inherit;font-family:inherit;text-align:left;width:100%}
+.gxrow>i{width:10px;height:10px;border-radius:50%;background:var(--c,#5A6676)}
+.gxrow>span{color:var(--ink)}.gxrow>b{font-weight:700;font-variant-numeric:tabular-nums;color:var(--c,#9AA6B5);white-space:nowrap}
+.gxrow>s{grid-column:2/4;height:4px;border-radius:2px;background:#1B2533;overflow:hidden;text-decoration:none}
+.gxrow>s>u{display:block;height:100%;width:0;background:var(--c,#5A6676);transition:width .7s ease}
+.gxrow:hover>span{color:#fff;text-decoration:underline}
+.gxcard{flex:1;min-height:150px;padding:18px 20px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;gap:6px;align-content:start}
+.gxcard .k{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.gxcard .v{font-size:24px;font-weight:800;line-height:1.15;color:#fff}
+.gxcard .d{font-size:14px;line-height:1.5;color:var(--ink-2)}
+.gxcard dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:6px 0 0;font-size:13px}
+.gxcard dt{color:var(--ink-3)}.gxcard dd{margin:0;color:var(--ink)}
+.gxnote{margin:0;padding:16px 20px;border-radius:14px;border:1px solid var(--line);border-left:3px solid var(--c,#4A99E5);background:rgba(74,153,229,.06);font-size:14px;line-height:1.55;color:var(--ink-2)}
+.gxnote b{color:var(--ink)}
+@media (max-width:760px){.fl figcaption em{margin-left:0;width:100%}.gxcount b{font-size:32px}}
 /* SYMPHONY-style diagrams */
 .gx{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:20px;align-items:stretch}
 @media (max-width:980px){.gx{grid-template-columns:minmax(0,1fr)}}
@@ -523,8 +564,10 @@ footer.site img{height:24px;width:auto;vertical-align:middle;margin-left:6px}
 <p class="lede">CEC DRIVES is a California Energy Commission EPIC demonstration (EPC-26-004). It turns an SFUSD school bus depot into a cyber-secure, grid-interactive V2G microgrid: Electric school buses, 250 kW of solar and bidirectional chargers, managed within PG&amp;E Flex Connect operating envelopes and able to island as a resilience hub for Bayview-Hunters Point.</p>
 <div class="ctas"><button class="btn solid" type="button" data-scroll="depot">See how it works</button><a class="btn ghost" href="#community">See the community hub</a></div>
 </div>
+<p class="prompt">Explore a day at the Davidson Avenue depot. Pick a moment, then tap the grid, the solar canopy, the buses or the hub to see what each one is doing.</p>
 <div class="gx" id="depot">
-<div class="fl" id="fl">
+<div class="gxleft">
+<figure class="fl" id="fl">
 <div class="fstage" id="fstage">
 <img class="fimg on" data-k="night" src="img/hx_night.webp" alt="Concept rendering of the depot at night, buses charging under the solar canopy">
 <img class="fimg" data-k="mid" src="img/hx_mid.webp" alt="Concept rendering of the depot at midday under the solar canopy" loading="lazy">
@@ -532,26 +575,23 @@ footer.site img{height:24px;width:auto;vertical-align:middle;margin-left:6px}
 <img class="fimg" data-k="cut" src="img/hx_cut.webp" alt="Concept rendering of the depot lit during a city-wide blackout, powering the community hub" loading="lazy">
 <div class="fshade"></div>
 <svg class="fsvg" id="fsvg" aria-hidden="true"><path id="pGrid" class="fp"/><path id="pSol" class="fp"/><path id="pHub" class="fp"/></svg>
-<div class="hs al-l" id="hsGrid" data-x="330" data-y="360"><i></i><div class="hc"><b>PG&amp;E grid</b><span id="vGrid"></span></div></div>
-<div class="hs al-r" id="hsSol" data-x="960" data-y="420"><i></i><div class="hc"><b>Solar canopy · 250 kW</b><span id="vSol"></span></div></div>
-<div class="hs al-c dn" id="hsBus" data-x="905" data-y="565"><i></i><div class="hc"><b>30 electric school buses</b><span id="vBus"></span></div></div>
-<div class="hs al-r" id="hsHub" data-x="1370" data-y="400"><i></i><div class="hc"><b>Community hub</b><span id="vHub"></span></div></div>
+<button type="button" class="hs al-l" id="hsGrid" data-n="grid" data-x="330" data-y="360" aria-label="PG&amp;E grid: show details"><i></i><span class="hc"><b>PG&amp;E grid</b><span id="vGrid"></span></span></button>
+<button type="button" class="hs al-r" id="hsSol" data-n="sol" data-x="960" data-y="420" aria-label="Solar canopy · 250 kW: show details"><i></i><span class="hc"><b>Solar canopy · 250 kW</b><span id="vSol"></span></span></button>
+<button type="button" class="hs al-c dn" id="hsBus" data-n="bus" data-x="905" data-y="565" aria-label="30 electric school buses: show details"><i></i><span class="hc"><b>30 electric school buses</b><span id="vBus"></span></span></button>
+<button type="button" class="hs al-r" id="hsHub" data-n="hub" data-x="1370" data-y="400" aria-label="Community hub: show details"><i></i><span class="hc"><b>Community hub</b><span id="vHub"></span></span></button>
 <div class="fhead"><span class="fclk" id="fclk">01:00</span><span class="fname" id="fname">Night</span></div>
-<span class="fnote">Concept rendering · illustrative power flows</span>
 </div>
-<ul class="flist" aria-hidden="true"><li id="lGrid"><i></i><b>PG&amp;E grid</b><span></span></li><li id="lSol"><i></i><b>Solar canopy</b><span></span></li><li id="lBus"><i></i><b>30 school buses</b><span></span></li><li id="lHub"><i></i><b>Community hub</b><span></span></li></ul>
+<figcaption><span class="lg" style="color:var(--ink-3)">Power flow:</span><span class="lg"><i style="background:#4A99E5"></i>From the grid</span><span class="lg"><i style="background:#F2B23A"></i>Solar</span><span class="lg"><i style="background:#FF9F43"></i>V2G export</span><span class="lg"><i style="background:#3DD68C"></i>Backup power</span><span class="lg"><i class="dsh"></i>Outage</span><em>Concept rendering · illustrative values</em></figcaption>
+</figure>
+<p class="gxnote" id="gxnote"></p>
 </div>
-<div class="gside">
-<div class="chips" role="tablist" aria-label="Moments in a day">
-<button type="button" role="tab" data-k="night"><span>1</span>Night</button><button type="button" role="tab" data-k="mid"><span>2</span>Midday</button><button type="button" role="tab" data-k="eve"><span>3</span>Peak</button><button type="button" role="tab" data-k="cut" class="cutb"><span>4</span>Outage</button>
+<div class="gxside">
+<div class="gxfilters" role="radiogroup" aria-label="Moment in the day">
+<button type="button" role="radio" data-k="night">Night</button><button type="button" role="radio" data-k="mid">Midday</button><button type="button" role="radio" data-k="eve">Evening peak</button><button type="button" role="radio" data-k="cut" class="cutb">Grid outage</button>
 </div>
-<div class="gcard" aria-live="polite">
-<p class="gk" id="gk">Night</p>
-<p class="gh" id="gh"></p>
-<p class="gstat"><b class="gbig" id="gbig">30</b> <span class="gsm" id="gsm"></span></p>
-<p class="gtx" id="gtx"></p>
-<button class="gplay2" id="gplay" type="button">Pause the tour</button>
-</div>
+<div class="gxcount" id="gxcount"><b id="gxn">0 kW</b><span id="gxl"></span></div>
+<div class="gxkey"><h3>What each part is doing</h3><div id="gxrows"></div></div>
+<div class="gxcard" id="gxcard" aria-live="polite"><span class="k">Detail</span><p class="muted" style="margin:0">Tap the grid, the solar canopy, the buses or the hub to see what it is, how it connects and what it is doing now.</p></div>
 </div>
 </div>
 </div>
@@ -870,50 +910,62 @@ const mb=document.querySelector('.menu'),nv=$('mainnav');
 mb.addEventListener('click',()=>{const o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu')});
 nv.addEventListener('click',e=>{if(e.target.closest('a')){nv.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Open menu')}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-scroll]');if(b){const t=$(b.dataset.scroll);if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}});
-/* ---- power-flow hero ---- */
-const BL='#4A99E5',AM='#F2B23A',OR='#FF9F43',GR='#3DD68C';
+/* ---- depot explorer (SYMPHONY-style) ---- */
+const BL='#4A99E5',AM='#F2B23A',OR='#FF9F43',GR='#3DD68C',RD='#E5484D',GY='#8A97A8';
 const M={
-night:{k:'Step 1 · Night · 21:00–06:00',clk:'01:00',nm:'Night',h:'Buses charge from the grid overnight, while power is cheapest',big:'30',sm:'bidirectional DC fast chargers (OCPP 2.0.1)',tx:'Managed charging at off-peak Hourly Flex Pricing. The EVGateway CMS schedules every bus to be full for the morning route, staying within the PG&E Flex Connect import limit.',
-sol:[0],grid:[480,BL,0],hub:[0],soc:62,bc:BL,v:{sol:'Idle at night',grid:'→ Supplying 480 kW',bus:'Charging · fleet 62%',hub:'Standby'},on:{grid:BL,bus:BL}},
-mid:{k:'Step 2 · Midday · 10:00–15:00',clk:'12:30',nm:'Midday',h:'Between routes, the solar canopy charges the buses',big:'250 kW',sm:'on-site solar PV, coupled on the AC bus',cls:'ev',tx:'Solar charges the buses directly and cuts grid import to a trickle. The CEC target is at least 25% of charging energy from on-site sources.',
-sol:[210,AM],grid:[30,BL,0],hub:[0],soc:84,bc:AM,v:{sol:'↓ Generating 210 kW',grid:'→ Trickle · 30 kW',bus:'Solar charging · fleet 84%',hub:'Standby'},on:{sol:AM,bus:AM,grid:BL}},
-eve:{k:'Step 3 · Evening peak · 17:00–21:00',clk:'19:00',nm:'Evening peak',h:'At the evening peak, the buses send power back to the grid (V2G)',big:'30–60%',sm:'target cut in peak grid import',tx:'At scarcity prices, charging stops and 24 buses discharge through V2G, dispatched by DERSync within PG&E’s dynamic operating envelope. Up to 150 MWh a year of V2G capacity is available.',cls:'ev',
-sol:[0],grid:[240,OR,1],hub:[0],soc:58,bc:OR,v:{sol:'Idle',grid:'← Receiving 240 kW',bus:'Exporting · fleet 58%',hub:'Standby'},on:{grid:OR,bus:OR}},
-cut:{k:'Step 4 · Grid outage · islanded',clk:'20:00',nm:'Grid outage',h:'When the grid goes down, the depot becomes an island of power for the neighbourhood',big:'1.5–6 MWh',sm:'of fleet storage, no stationary battery needed',tx:'The site islands and runs grid-forming on bus batteries and PV. It becomes a base for police, fire and paramedics, a cooling centre, and a place to keep oxygen machines running. Starlink keeps residents connected, its chargers keep emergency vehicles moving, and DERSync Edge keeps control local so no one can switch it off from outside.',cls:'cut',
-sol:[0],grid:null,hub:[72,GR],soc:54,bc:GR,v:{sol:'Idle at night',grid:'✕ Outage',bus:'Islanded · fleet 54%',hub:'→ 72 kW to critical loads'},on:{hub:GR,bus:GR}}};
-const ORDER=['night','mid','eve','cut'],DUR=7000;
-const chips=[...document.querySelectorAll('.chips button')],chipRow=document.querySelector('.chips'),card=document.querySelector('.gcard');
-const st=$('fstage'),svg=$('fsvg'),HS={grid:$('hsGrid'),sol:$('hsSol'),bus:$('hsBus'),hub:$('hsHub')},LI={grid:$('lGrid'),sol:$('lSol'),bus:$('lBus'),hub:$('lHub')};
-let cur='',auto=!reduce,timer=0,PT={};
-function layout(){const w=st.clientWidth,h=st.clientHeight,s=Math.max(w/1600,h/900),ox=(w-1600*s)/2,oy=(h-900*s)/2;
+night:{clk:'01:00',nm:'Night',c:BL,n:480,u:' kW',l:'drawn from the grid overnight to charge 30 buses, while power is cheapest',
+note:'<b>Managed charging.</b> The EVGateway CMS schedules every bus to be full for the morning route at off-peak Hourly Flex Pricing, inside the PG&amp;E Flex Connect import limit.',
+sol:[0],grid:[480,BL,0],hub:[0],
+r:{grid:[BL,'→ 480 kW in',96],sol:[GY,'Idle at night',0],bus:[BL,'Charging · 62%',62],hub:[GY,'Standby',0]}},
+mid:{clk:'12:30',nm:'Midday',c:AM,n:210,u:' kW',l:'of solar flowing straight into the buses between routes',
+note:'<b>≥25% on-site energy.</b> Solar on the 250 kW canopy charges the fleet directly, cutting grid import to a trickle. That is the CEC target for charging energy from on-site sources.',
+sol:[210,AM],grid:[30,BL,0],hub:[0],
+r:{grid:[BL,'→ 30 kW in',6],sol:[AM,'↓ 210 kW',84],bus:[AM,'Charging · 84%',84],hub:[GY,'Standby',0]}},
+eve:{clk:'19:00',nm:'Evening peak',c:OR,n:240,u:' kW',l:'sent back to the grid by 24 buses (V2G) during the evening peak',
+note:'<b>30–60% target cut in peak grid import.</b> At scarcity prices, charging stops and buses discharge through V2G, dispatched by DERSync within PG&amp;E’s dynamic operating envelope. Up to 150 MWh a year of V2G capacity.',
+sol:[0],grid:[240,OR,1],hub:[0],
+r:{grid:[OR,'← 240 kW out',48],sol:[GY,'Idle',0],bus:[OR,'Exporting · 58%',58],hub:[GY,'Standby',0]}},
+cut:{clk:'20:00',nm:'Grid outage',c:GR,n:72,u:' kW',l:'keeping the community hub running while the grid is down',
+note:'<b>1.5–6 MWh of fleet storage, no stationary battery.</b> The site islands and runs grid-forming on bus batteries and PV. DERSync Edge keeps control local, so no one can switch it off from outside.',
+sol:[0],grid:null,hub:[72,GR],
+r:{grid:[RD,'✕ Outage',0],sol:[GY,'Idle at night',0],bus:[GR,'Islanded · 54%',54],hub:[GR,'→ 72 kW in',72]}}};
+const INFO={
+grid:{t:'PG&amp;E grid',d:'Utility supply to the depot. Import and export stay inside a PG&amp;E Flex Connect dynamic operating envelope.',dl:[['Interface','IEEE 2030.5 · Flex Connect'],['Envelope','Set by PG&E, hour by hour']]},
+sol:{t:'Solar canopy',d:'250 kW of solar PV over the bus bays, AC-coupled to the site bus so it can charge buses or help run the site in island mode.',dl:[['Capacity','250 kW PV'],['Target','≥25% of charging energy on site']]},
+bus:{t:'30 electric school buses',d:'Each bus carries 150–200 kWh and plugs into a bidirectional DC fast charger. Together they act as 1.5–6 MWh of mobile storage.',dl:[['Chargers','30 V2G DCFC · OCPP 2.0.1'],['Managed by','EVGateway CMS · DERSync']]},
+hub:{t:'Community resilience hub',d:'Critical loads at the depot: a base for responders, a cooling centre, medical devices, Starlink Wi-Fi and emergency EV charging.',dl:[['In an outage','Bus batteries and PV, islanded'],['Control','DERSync Edge, works offline']]}};
+const NAMES={grid:'PG&E grid',sol:'Solar canopy',bus:'30 school buses',hub:'Community hub'};
+const st=$('fstage'),svg=$('fsvg'),HS={grid:$('hsGrid'),sol:$('hsSol'),bus:$('hsBus'),hub:$('hsHub')};
+const radios=[...document.querySelectorAll('.gxfilters button')],rows=$('gxrows'),gcard=$('gxcard');
+rows.innerHTML=['grid','sol','bus','hub'].map(n=>`<button type="button" class="gxrow" data-n="${n}"><i></i><span>${NAMES[n]}</span><b></b><s><u></u></s></button>`).join('');
+const RW={};rows.querySelectorAll('.gxrow').forEach(r=>RW[r.dataset.n]=r);
+let cur='',sel='';
+function layout(){const w=st.clientWidth,h=st.clientHeight,s=Math.max(w/1600,h/900),ox=(w-1600*s)/2,oy=(h-900*s)/2,P={};
 svg.setAttribute('viewBox','0 0 '+w+' '+h);
-for(const k in HS){const e=HS[k],x=+e.dataset.x*s+ox,y=+e.dataset.y*s+oy;PT[k]=[x,y];e.style.left=x+'px';e.style.top=y+'px'}
-const q=(a,b,cx,cy)=>`M${a[0]},${a[1]} Q${cx},${cy} ${b[0]},${b[1]}`;
-const G=PT.grid,B=PT.bus,S=PT.sol,H=PT.hub;
+for(const k in HS){const e=HS[k],x=+e.dataset.x*s+ox,y=+e.dataset.y*s+oy;P[k]=[x,y];e.style.left=x+'px';e.style.top=y+'px'}
+const q=(a,b,cx,cy)=>`M${a[0]},${a[1]} Q${cx},${cy} ${b[0]},${b[1]}`,G=P.grid,B=P.bus,S=P.sol,H=P.hub;
 $('pGrid').setAttribute('d',q(G,B,(G[0]+B[0])/2,B[1]+(B[1]-G[1])*.35));
 $('pSol').setAttribute('d',q(S,B,S[0]-(B[0]-S[0])*.6,(S[1]+B[1])/2));
-$('pHub').setAttribute('d',q(B,H,(B[0]+H[0])/2+ (H[0]-B[0])*.1,B[1]+(B[1]-H[1])*.25))}
+$('pHub').setAttribute('d',q(B,H,(B[0]+H[0])/2+(H[0]-B[0])*.1,B[1]+(B[1]-H[1])*.25))}
 const setP=(id,d)=>{const e=$(id);e.classList.remove('on','rev','cutl');if(d===null){e.style.removeProperty('--c');e.classList.add('cutl');return}if(d[0]>0){e.classList.add('on');e.style.setProperty('--c',d[1]);if(d[2])e.classList.add('rev')}};
+const nEl=$('gxn');let nNow=0;
+function countTo(v,u){const from=nNow,t0=performance.now();nNow=v;if(reduce){nEl.textContent=v+u;return}(function step(t){const k=Math.min(1,(t-t0)/600);nEl.textContent=Math.round(from+(v-from)*(1-Math.pow(1-k,3)))+u;if(k<1)requestAnimationFrame(step)})(t0)}
+function detail(n){sel=n;for(const k in HS)HS[k].classList.toggle('sel',k===n);if(!n)return;const I=INFO[n],r=M[cur].r[n];
+gcard.innerHTML=`<span class="k" style="color:${r[0]===GY?'var(--blue)':r[0]}">${M[cur].nm} · ${M[cur].clk}</span><span class="v">${I.t}</span><span class="d">${I.d}</span><dl><dt>Right now</dt><dd style="color:${r[0]===GY?'inherit':r[0]};font-weight:600">${r[1]}</dd>${I.dl.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl>`}
 function show(key){cur=key;const m=M[key];
 $('fclk').textContent=m.clk;$('fname').textContent=m.nm;
 document.querySelectorAll('.fimg').forEach(i=>i.classList.toggle('on',i.dataset.k===key));
-$('gk').textContent=m.k;$('gh').textContent=m.h;$('gbig').textContent=m.big;$('gsm').textContent=m.sm;$('gtx').textContent=m.tx;
-card.className='gcard'+(m.cls?' '+m.cls:'');
-chips.forEach(c=>c.setAttribute('aria-selected',c.dataset.k===key));
+radios.forEach(c=>c.setAttribute('aria-checked',c.dataset.k===key));
+const gc=$('gxcount');gc.style.setProperty('--c',m.c);countTo(m.n,m.u);$('gxl').textContent=m.l;
+const nt=$('gxnote');nt.style.setProperty('--c',m.c);nt.innerHTML=m.note;
 setP('pSol',m.sol);setP('pGrid',m.grid);setP('pHub',m.hub);
-for(const n in HS){const e=HS[n],l=LI[n],c=m.on[n]||(n==='grid'&&!m.grid?'#E5484D':'');e.classList.remove('on','dead');e.style.setProperty('--c',c||'#8A97A8');l.style.setProperty('--c',c||'#9AA6B5');if(m.on[n])e.classList.add('on')}
-if(!m.grid)HS.grid.classList.add('dead');
-const V={sol:m.v.sol,grid:m.v.grid,bus:m.v.bus,hub:m.v.hub};
-for(const n in V){$('v'+n[0].toUpperCase()+n.slice(1)).textContent=V[n];LI[n].querySelector('span').textContent=V[n]}
-chipRow.classList.remove('auto');void chipRow.offsetWidth;if(auto)chipRow.classList.add('auto');
-clearTimeout(timer);if(auto)timer=setTimeout(()=>show(ORDER[(ORDER.indexOf(cur)+1)%ORDER.length]),DUR)}
+for(const n in HS){const r=m.r[n],e=HS[n],on=r[0]!==GY&&r[0]!==RD;e.classList.toggle('on',on);e.classList.toggle('dead',r[0]===RD);e.style.setProperty('--c',r[0]);$('v'+n[0].toUpperCase()+n.slice(1)).textContent=r[1];
+const w=RW[n];w.style.setProperty('--c',r[0]);w.querySelector('b').textContent=r[1];w.querySelector('u').style.width=r[2]+'%'}
+if(sel)detail(sel)}
+radios.forEach(c=>c.addEventListener('click',()=>show(c.dataset.k)));
+for(const n in HS)HS[n].addEventListener('click',()=>detail(n));
+rows.addEventListener('click',e=>{const r=e.target.closest('.gxrow');if(r)detail(r.dataset.n)});
 layout();addEventListener('resize',layout);if('ResizeObserver' in window)new ResizeObserver(layout).observe(st);
-chipRow.style.setProperty('--dur',DUR+'ms');
-const gp=$('gplay');
-function setAuto(a){auto=a;gp.textContent=a?'Pause the tour':'Play the tour';show(cur)}
-chips.forEach(c=>c.addEventListener('click',()=>{auto=false;gp.textContent='Play the tour';show(c.dataset.k)}));
-gp.addEventListener('click',()=>setAuto(!auto));
-if(reduce)gp.textContent='Play the tour';
 show('night');
 /* ---- form ---- */
 $('f').addEventListener('submit',e=>{e.preventDefault();const n=$('nm').value.trim(),v=$('em').value.trim(),m=$('msg');
