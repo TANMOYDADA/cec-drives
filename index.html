@@ -1238,6 +1238,46 @@ section.archsec.aur::before,section.archsec.aur::after{display:none}
 .xhint{top:auto!important;bottom:26px!important;left:auto!important;right:22px!important;transform:none!important}
 }
 @keyframes tlfill{from{width:0}to{width:calc(100% - 20px)}}
+/* ===== idea: before / after matrix ===== */
+.vs4{border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.02)}
+.v4r{display:grid;grid-template-columns:170px repeat(4,minmax(0,1fr))}
+.v4c{padding:12px 16px;display:flex;flex-direction:column;gap:2px;border-left:1px solid rgba(255,255,255,.06)}
+.v4c:first-child{border-left:0}
+.v4h .v4c{padding:10px 16px;font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8EA0B4}
+.v4o,.v4n{border-top:1px solid rgba(255,255,255,.07)}
+.v4c b{font-weight:600;letter-spacing:-.01em}
+.v4c small{font-size:12px;line-height:1.4;color:#8E9BAA}
+.v4o .v4c b{font-size:15px;color:#C9A27A}
+.v4n{background:linear-gradient(90deg,rgba(74,153,229,.12),rgba(74,153,229,.05))}
+.v4n .v4c b{font-size:18px;color:#8EC1F2}.v4n .v4c small{color:#C9D4E0}
+.v4x b{font-size:13.5px!important;color:#fff!important}.v4x small{font-size:11px!important;letter-spacing:.04em}
+.v4n .v4x{box-shadow:inset 2px 0 0 #4A99E5}.v4o .v4x{box-shadow:inset 2px 0 0 #C9A27A}
+@media (max-width:900px){
+.vs4{display:grid;grid-template-columns:1fr 1fr}
+.v4r{display:contents}.v4x{display:none!important}
+.v4c{border-left:0;padding:8px 14px}
+.v4h .v4c{grid-column:1/-1;padding:10px 14px 2px;border-top:1px solid rgba(255,255,255,.07)}
+.v4h .v4c:nth-child(2){border-top:0}
+.v4o .v4c{grid-column:1;padding-bottom:12px}.v4n .v4c{grid-column:2;background:rgba(74,153,229,.09);padding-bottom:12px}
+.v4h .v4c:nth-child(2){grid-row:1}.v4o .v4c:nth-child(2),.v4n .v4c:nth-child(2){grid-row:2}
+.v4h .v4c:nth-child(3){grid-row:3}.v4o .v4c:nth-child(3),.v4n .v4c:nth-child(3){grid-row:4}
+.v4h .v4c:nth-child(4){grid-row:5}.v4o .v4c:nth-child(4),.v4n .v4c:nth-child(4){grid-row:6}
+.v4h .v4c:nth-child(5){grid-row:7}.v4o .v4c:nth-child(5),.v4n .v4c:nth-child(5){grid-row:8}
+.v4n .v4c b{font-size:15.5px}
+}
+/* ===== tighter rhythm site-wide ===== */
+.fmbox{max-width:min(100%,calc(66vh * 16 / 9))}
+main section.aur{padding-top:36px!important;padding-bottom:36px!important}
+.film{padding:36px 0!important}
+.opening{padding-top:44px!important;padding-bottom:36px!important}
+.phero.cin{min-height:min(46vh,460px)!important;height:auto!important;padding-top:64px!important;padding-bottom:40px!important}
+.pband{min-height:300px!important;height:auto!important;padding:36px 0!important}
+.head{margin-bottom:18px!important}
+.head h2,section h2{margin-top:6px!important}
+.head .sub,section .sub{margin-top:6px!important}
+.ctaband{padding:24px 0!important}
+.ccue{display:none!important}
+@media (max-width:700px){main section.aur{padding-top:26px!important;padding-bottom:26px!important}.film{padding:26px 0!important}.opening{padding-top:30px!important;padding-bottom:26px!important}.phero.cin{min-height:340px!important;padding-top:48px!important;padding-bottom:28px!important}.pband{min-height:240px!important;padding:26px 0!important}}
 </style>
 </head>
 <body>
@@ -1326,11 +1366,10 @@ section.archsec.aur::before,section.archsec.aur::after{display:none}
 <div class="head" style="margin-bottom:20px">
 <div><p class="kicker">The idea</p><h2 id="idea-h">From grid burden to grid asset</h2><p class="sub">Fleet electrification is outpacing distribution upgrades. A grid-only depot waits for capacity and adds peak load. A DRIVES depot runs inside today’s hosting capacity, exports through V2G and islands in an outage.</p></div>
 </div>
-<div class="vs3" role="list" aria-label="Grid-only depot compared with a DRIVES V2G microgrid">
-<div class="v3" role="listitem"><span class="v3l">Interconnection</span><span class="v3o"><em>Grid-only</em>18–36 months</span><b class="v3n"><span class="sr">With DRIVES: </span>Months</b><span class="v3d">UL 3141 power control inside Flex Connect envelopes</span></div>
-<div class="v3" role="listitem"><span class="v3l">Peak load</span><span class="v3o"><em>Grid-only</em>Adds to the peak</span><b class="v3n"><span class="sr">With DRIVES: </span>30–60% lower</b><span class="v3d">Bidirectional V2G (ISO 15118-20) exports when the grid is short</span></div>
-<div class="v3" role="listitem"><span class="v3l">Clean energy</span><span class="v3o"><em>Grid-only</em>None on site</span><b class="v3n"><span class="sr">With DRIVES: </span>250 kW + 1.5–6 MWh</b><span class="v3d">Solar PV and fleet storage, at least 25% of charging energy on site</span></div>
-<div class="v3" role="listitem"><span class="v3l">Outage</span><span class="v3o"><em>Grid-only</em>Goes dark</span><b class="v3n"><span class="sr">With DRIVES: </span>Islands as a hub</b><span class="v3d">SunSpec PKI, IEC 62443 segmentation and local autonomy</span></div>
+<div class="vs4" role="table" aria-label="A grid-only depot compared with a DRIVES depot">
+<div class="v4r v4h" role="row"><span class="v4c v4x" role="columnheader"></span><span class="v4c" role="columnheader">Interconnection</span><span class="v4c" role="columnheader">Peak load</span><span class="v4c" role="columnheader">Clean energy</span><span class="v4c" role="columnheader">Outage</span></div>
+<div class="v4r v4o" role="row"><span class="v4c v4x" role="rowheader"><b>Grid-only depot</b><small>Today</small></span><span class="v4c" role="cell"><b>18–36 months</b><small>waiting on feeder upgrades</small></span><span class="v4c" role="cell"><b>Adds to the peak</b><small>one-way charging loads the feeder</small></span><span class="v4c" role="cell"><b>None on site</b><small>every kWh comes from the grid</small></span><span class="v4c" role="cell"><b>Goes dark</b><small>buses and chargers sit idle</small></span></div>
+<div class="v4r v4n" role="row"><span class="v4c v4x" role="rowheader"><b>DRIVES depot</b><small>With V2G microgrid</small></span><span class="v4c" role="cell"><b>Months</b><small>UL 3141 power control inside Flex Connect envelopes</small></span><span class="v4c" role="cell"><b>30–60% lower</b><small>V2G (ISO 15118-20) exports when the grid is short</small></span><span class="v4c" role="cell"><b>250 kW + 1.5–6 MWh</b><small>Solar PV and fleet storage, ≥25% of energy on site</small></span><span class="v4c" role="cell"><b>Islands as a hub</b><small>Runs on its own, secured by SunSpec PKI and IEC 62443</small></span></div>
 </div>
 </div>
 </section>
