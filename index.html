@@ -1278,6 +1278,28 @@ main section.aur{padding-top:36px!important;padding-bottom:36px!important}
 .ctaband{padding:24px 0!important}
 .ccue{display:none!important}
 @media (max-width:700px){main section.aur{padding-top:26px!important;padding-bottom:26px!important}.film{padding:26px 0!important}.opening{padding-top:30px!important;padding-bottom:26px!important}.phero.cin{min-height:340px!important;padding-top:48px!important;padding-bottom:28px!important}.pband{min-height:240px!important;padding:26px 0!important}}
+/* ===== explorer: energy particles, blackout, 24h profile ===== */
+#fl figcaption .lg{display:none!important}#fl figcaption{padding-top:6px!important;padding-bottom:8px!important}
+.fpx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;mix-blend-mode:screen}
+.fp.on{opacity:.35!important}
+.fblk{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:3}
+.fstage.blk .fblk{animation:blk 1.6s ease-out}
+@keyframes blk{0%{opacity:0}12%{opacity:.85}22%{opacity:.35}30%{opacity:.9}70%{opacity:.7}100%{opacity:0}}
+.dchart{padding:12px 20px 8px;border-top:1px solid rgba(255,255,255,.07);background:linear-gradient(180deg,rgba(8,12,18,.9),rgba(8,12,18,.6))}
+.dch{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.dct{font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8EA0B4}
+.dcr{font-size:12.5px;color:#E6EBF2;font-variant-numeric:tabular-nums}.dcr b{font-weight:600}
+.dlg{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:11px;color:#8E9BAA}
+.dlg i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-left:10px}
+.dlg .g{background:#4A99E5}.dlg .x{background:#FF9F43}.dlg .s{background:#F2B23A;opacity:.7}.dlg .h{background:#3DD68C}
+.dplot{position:relative;height:96px;cursor:pointer}
+.dplot svg{position:absolute;inset:0 0 16px;width:100%;height:calc(100% - 16px);overflow:visible}
+.dplot path{vector-effect:non-scaling-stroke;transition:d .8s cubic-bezier(.4,0,.2,1),opacity .6s}
+.dhead{position:absolute;top:0;bottom:16px;width:0;left:0;transition:left .9s cubic-bezier(.4,0,.2,1)}
+.dhead::before{content:"";position:absolute;top:0;bottom:0;left:-.5px;width:1px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.7))}
+.dhead i{position:absolute;left:-5px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.15),0 0 14px #fff;top:var(--y,50%);transition:top .9s cubic-bezier(.4,0,.2,1)}
+.dticks{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;font-size:10px;color:#6F8196;font-variant-numeric:tabular-nums}
+@media (max-width:760px){.dlg{display:none}.dchart{padding:10px 12px 6px}.dplot{height:80px}}
 </style>
 </head>
 <body>
@@ -1312,12 +1334,17 @@ main section.aur{padding-top:36px!important;padding-bottom:36px!important}
 <img class="fimg" data-k="eve" src="img/hx_eve.webp" alt="Concept rendering of the depot at dusk during the evening peak" loading="lazy">
 <img class="fimg" data-k="cut" src="img/hx_cut.webp" alt="Concept rendering of the depot lit during a city-wide blackout, powering the community hub" loading="lazy">
 <div class="fshade"></div>
-<svg class="fsvg" id="fsvg" aria-hidden="true"><path id="pGrid" class="fp"/><path id="pSol" class="fp"/><path id="pHub" class="fp"/></svg>
+<svg class="fsvg" id="fsvg" aria-hidden="true"><path id="pGrid" class="fp"/><path id="pSol" class="fp"/><path id="pHub" class="fp"/></svg><canvas class="fpx" id="fpx" aria-hidden="true"></canvas><div class="fblk" aria-hidden="true"></div>
 <button type="button" class="hs al-l" id="hsGrid" data-n="grid" data-x="330" data-y="360" aria-label="PG&amp;E grid: show details"><i></i><span class="hc"><b>PG&amp;E grid</b><span id="vGrid"></span></span></button>
 <button type="button" class="hs al-r" id="hsSol" data-n="sol" data-x="960" data-y="420" aria-label="Solar canopy · 250 kW: show details"><i></i><span class="hc"><b>Solar canopy · 250 kW</b><span id="vSol"></span></span></button>
 <button type="button" class="hs al-c dn" id="hsBus" data-n="bus" data-x="905" data-y="565" aria-label="30 electric school buses: show details"><i></i><span class="hc"><b>30 electric school buses</b><span id="vBus"></span></span></button>
 <button type="button" class="hs al-r" id="hsHub" data-n="hub" data-x="1370" data-y="400" aria-label="Community hub: show details"><i></i><span class="hc"><b>Community hub</b><span id="vHub"></span></span></button>
 <div class="fhead"><span class="fclk" id="fclk">01:00</span><span class="fname" id="fname">Night</span></div>
+</div>
+<div class="dchart" id="dchart" aria-label="24-hour power profile of the depot">
+<div class="dch"><span class="dct">24 hours at the depot</span><span class="dcr" id="dcr"></span><span class="dlg"><i class="g"></i>Grid import<i class="x"></i>V2G export<i class="s"></i>Solar<i class="h"></i>Backup to hub</span></div>
+<div class="dplot"><svg id="dsvg" viewBox="0 0 1000 120" preserveAspectRatio="none"></svg><div class="dhead" id="dhead"><i></i></div>
+<div class="dticks"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div></div>
 </div>
 <figcaption><span class="lg" style="color:var(--ink-3)">Power flow:</span><span class="lg"><i style="background:#4A99E5"></i>From the grid</span><span class="lg"><i style="background:#F2B23A"></i>Solar</span><span class="lg"><i style="background:#FF9F43"></i>V2G export</span><span class="lg"><i style="background:#3DD68C"></i>Backup power</span><span class="lg"><i class="dsh"></i>Outage</span><em>Concept rendering · illustrative values</em></figcaption>
 </figure>
@@ -1613,7 +1640,7 @@ main section.aur{padding-top:36px!important;padding-bottom:36px!important}
 <div class="fcol"><h3>The project</h3><span>CEC EPIC agreement EPC-26-004</span><span>Solicitation GFO-25-301</span><span>August 2026 – August 2030</span><span>Davidson Avenue depot, Bayview-Hunters Point, San Francisco</span></div>
 <div class="fcol"><h3>Contact</h3><a href="mailto:vish@dersec.io">vish@dersec.io</a><a href="mailto:tom@dersec.io">tom@dersec.io</a><span class="ftrust">Trust layer by <img src="img/dersec.webp" alt="DER Security"></span></div>
 </div>
-<div class="legal"><b>Legal notice</b><p>This document was prepared as a result of work sponsored by the California Energy Commission. It does not necessarily represent the views of the Energy Commission, its employees, or the State of California. Neither the Commission, the State of California, nor the Commission’s employees, contractors, or subcontractors makes any warranty, express or implied, or assumes any legal liability for the information in this document; nor does any party represent that the use of this information will not infringe upon privately owned rights. This document has not been approved or disapproved by the Commission, nor has the Commission passed upon the accuracy of the information in this document.</p><p>© 2026 DER Security Corp. All Rights Reserved.</p></div>
+<div class="legal"><p>© 2026 DER Security Corp. All Rights Reserved.</p></div>
 </div>
 </footer>
 <script>
@@ -1807,6 +1834,51 @@ function restart(){clearTimeout(t);var h=hud();if(h){h.classList.remove('auto');
 function stop(){stopped=true;clearTimeout(t);var h=hud();if(h)h.classList.remove('auto')}
 d.addEventListener('click',function(e){if(e.target.closest('[data-auto]'))return;if(e.target.closest('button'))stop()},true);
 if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)restart();else{clearTimeout(t);var h=hud();if(h)h.classList.remove('auto')}},{threshold:.5}).observe(d);
+})();</script>
+<script>(function(){
+var st=document.getElementById('fstage'),cv=document.getElementById('fpx');if(!st||!cv)return;
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,cx=cv.getContext('2d'),W=0,H=0,dpr=1;
+function size(){dpr=Math.min(2,devicePixelRatio||1);W=st.clientWidth;H=st.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+size();addEventListener('resize',size);if('ResizeObserver' in window)new ResizeObserver(size).observe(st);
+var paths=['pGrid','pSol','pHub'].map(function(id){return {el:document.getElementById(id),pt:[]}});
+for(var k=0;k<paths.length;k++){for(var j=0;j<18;j++)paths[k].pt.push({t:Math.random(),v:.0022+Math.random()*.0018,r:1.4+Math.random()*1.8})}
+var vis=true;if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(st);
+function hex(c){c=c.trim();if(c[0]!=='#')return [255,255,255];return [parseInt(c.substr(1,2),16),parseInt(c.substr(3,2),16),parseInt(c.substr(5,2),16)]}
+function frame(){requestAnimationFrame(frame);if(!vis||reduce)return;cx.clearRect(0,0,W,H);
+paths.forEach(function(P){var e=P.el;if(!e.classList.contains('on'))return;var L=e.getTotalLength();if(!L)return;var rev=e.classList.contains('rev');var c=hex(getComputedStyle(e).getPropertyValue('--c')||'#fff');
+P.pt.forEach(function(q){q.t+=q.v;if(q.t>1)q.t-=1;var tt=rev?1-q.t:q.t;var a=e.getPointAtLength(tt*L);var fade=Math.sin(Math.PI*q.t);
+var g=cx.createRadialGradient(a.x,a.y,0,a.x,a.y,q.r*6);g.addColorStop(0,'rgba(255,255,255,'+(.95*fade)+')');g.addColorStop(.25,'rgba('+c+','+(.8*fade)+')');g.addColorStop(1,'rgba('+c+',0)');
+cx.fillStyle=g;cx.beginPath();cx.arc(a.x,a.y,q.r*6,0,6.283);cx.fill();
+for(var tr=1;tr<5;tr++){var t2=tt+(rev?1:-1)*tr*.006;if(t2<0||t2>1)continue;var b=e.getPointAtLength(t2*L);cx.fillStyle='rgba('+c+','+(.35*fade/tr)+')';cx.beginPath();cx.arc(b.x,b.y,q.r*(1-tr*.15),0,6.283);cx.fill()}
+})});
+}
+requestAnimationFrame(frame);
+/* 24h profile */
+var svg=document.getElementById('dsvg'),head=document.getElementById('dhead'),rd=document.getElementById('dcr');if(!svg)return;
+var SOL=[0,0,0,0,0,0,0,10,45,95,150,195,225,230,215,180,130,75,25,0,0,0,0,0,0];
+var GRD=[480,480,470,450,380,260,120,20,10,10,20,25,30,30,40,60,90,40,-120,-240,-200,-80,300,420,480];
+var YMAX=500,YMIN=-300,X=function(h){return h/24*1000},Y=function(v){return (YMAX-v)/(YMAX-YMIN)*120};
+function smooth(pts){var d='M'+pts[0][0]+','+pts[0][1];for(var i=1;i<pts.length;i++){var p0=pts[i-1],p1=pts[i],mx=(p0[0]+p1[0])/2;d+=' C'+mx+','+p0[1]+' '+mx+','+p1[1]+' '+p1[0]+','+p1[1]}return d}
+function area(arr,from,to,fn){var pts=[];for(var h=from;h<=to;h++)pts.push([X(h),Y(fn?fn(arr[h]):arr[h])]);return smooth(pts)+' L'+X(to)+','+Y(0)+' L'+X(from)+','+Y(0)+' Z'}
+var NS='http://www.w3.org/2000/svg';function mk(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
+var defs=mk('defs',{});defs.innerHTML='<linearGradient id="gS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2B23A" stop-opacity=".45"/><stop offset="1" stop-color="#F2B23A" stop-opacity="0"/></linearGradient><linearGradient id="gG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A99E5" stop-opacity=".35"/><stop offset="1" stop-color="#4A99E5" stop-opacity="0"/></linearGradient><linearGradient id="gX" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF9F43" stop-opacity=".5"/><stop offset="1" stop-color="#FF9F43" stop-opacity="0"/></linearGradient><linearGradient id="gH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3DD68C" stop-opacity=".55"/><stop offset="1" stop-color="#3DD68C" stop-opacity=".05"/></linearGradient>';
+for(var h=0;h<=24;h+=6)mk('line',{x1:X(h),x2:X(h),y1:0,y2:120,stroke:'rgba(255,255,255,.05)','vector-effect':'non-scaling-stroke'});
+mk('line',{x1:0,x2:1000,y1:Y(0),y2:Y(0),stroke:'rgba(255,255,255,.18)','stroke-dasharray':'3 4','vector-effect':'non-scaling-stroke'});
+var outBand=mk('rect',{x:X(20),y:0,width:X(4),height:120,fill:'rgba(229,72,77,.08)',opacity:0});
+var aS=mk('path',{d:area(SOL,6,20),fill:'url(#gS)'});mk('path',{d:smooth(SOL.slice(6,21).map(function(v,i){return [X(i+6),Y(v)]})),fill:'none',stroke:'#F2B23A','stroke-width':1.5,'stroke-opacity':.8});
+var aG=mk('path',{fill:'url(#gG)'}),aX=mk('path',{fill:'url(#gX)'}),lG=mk('path',{fill:'none',stroke:'#4A99E5','stroke-width':2}),lD=mk('path',{fill:'none',stroke:'#E5484D','stroke-width':2,'stroke-dasharray':'5 5',opacity:0}),aH=mk('path',{fill:'url(#gH)',stroke:'#3DD68C','stroke-width':2,opacity:0});
+function draw(out){var end=out?20:24;
+aG.setAttribute('d',area(GRD,0,end,function(v){return Math.max(0,v)}));aX.setAttribute('d',area(GRD,0,end,function(v){return Math.min(0,v)}));
+lG.setAttribute('d',smooth(GRD.slice(0,end+1).map(function(v,i){return [X(i),Y(v)]})));
+lD.setAttribute('d','M'+X(20)+','+Y(0)+' L'+X(24)+','+Y(0));lD.setAttribute('opacity',out?1:0);
+aH.setAttribute('d','M'+X(20)+','+Y(0)+' C'+X(20.4)+','+Y(0)+' '+X(20.4)+','+Y(72)+' '+X(21)+','+Y(72)+' L'+X(24)+','+Y(72)+' L'+X(24)+','+Y(0)+' Z');aH.setAttribute('opacity',out?1:0);outBand.setAttribute('opacity',out?1:0)}
+var MOM={night:{h:1,v:480,t:'<b style="color:#4A99E5">+480 kW</b> from the grid · solar 0 kW'},mid:{h:12.5,v:30,t:'Solar <b style="color:#F2B23A">210 kW</b> · grid only <b style="color:#4A99E5">+30 kW</b>'},eve:{h:19,v:-240,t:'<b style="color:#FF9F43">−240 kW</b> exported to the grid by V2G'},cut:{h:20.2,v:72,t:'Grid <b style="color:#E5484D">down</b> · <b style="color:#3DD68C">72 kW</b> from buses to the hub'}};
+var radios=[].slice.call(document.querySelectorAll('#depot .gxfilters button'));
+function cur(){var r=radios.filter(function(b){return b.getAttribute('aria-checked')==='true'})[0];return r?r.dataset.k:'night'}
+var last='';function sync(){var k=cur();if(k===last)return;var m=MOM[k];draw(k==='cut');head.style.left=(m.h/24*100)+'%';head.style.setProperty('--y',(Y(m.v)/120*100)+'%');rd.innerHTML='<span style="color:#8EA0B4">'+(k==='night'?'01:00':k==='mid'?'12:30':k==='eve'?'19:00':'20:00')+'</span> · '+m.t;
+if(k==='cut'&&last&&!reduce){st.classList.remove('blk');void st.offsetWidth;st.classList.add('blk')}last=k}
+radios.forEach(function(b){new MutationObserver(sync).observe(b,{attributes:true,attributeFilter:['aria-checked']})});sync();
+document.getElementById('dchart').querySelector('.dplot').addEventListener('click',function(e){var r=this.getBoundingClientRect(),h=(e.clientX-r.left)/r.width*24;var best='night',bd=99;for(var k in MOM){var d=Math.abs(MOM[k].h-h);if(d<bd){bd=d;best=k}}var b=radios.filter(function(x){return x.dataset.k===best})[0];if(b)b.click()});
 })();</script>
 </body>
 </html>
