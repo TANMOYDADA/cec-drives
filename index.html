@@ -1392,6 +1392,14 @@ button.nlink{background:none!important;border:0!important;padding:0!important;fo
 /* page header: keep text clear of the photo's busy parts */
 .pband .pbig{font-size:26px!important}
 }
+/* ===== film: chapters ===== */
+.film .head>div:last-child:empty{display:none}
+.fmch{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:2px 18px;counter-reset:none}
+.fmch button{width:100%;display:flex;gap:12px;align-items:baseline;padding:9px 0;border:0;border-top:1px solid rgba(255,255,255,.07);background:none;color:#C9D4E0;font:inherit;font-size:13.5px;text-align:left;cursor:pointer;transition:color .2s}
+.fmch button span{font-variant-numeric:tabular-nums;font-size:12px;color:#6F8196;min-width:30px}
+.fmch button:hover,.fmch button.on{color:#fff}.fmch button.on span{color:#F2B23A}
+@media (min-width:1000px){.film .wrap{align-items:stretch!important}.film .head{display:flex;flex-direction:column;justify-content:center}}
+@media (max-width:999px){.film .fmbox+.fmch{margin:14px 0 0}}
 </style>
 </head>
 <body>
@@ -1458,7 +1466,8 @@ button.nlink{background:none!important;border:0!important;padding:0!important;fo
 <section class="film" id="film" aria-labelledby="fm-h">
 <div class="wrap">
 <div class="head" style="margin-bottom:20px">
-<div><p class="kicker">See it in action</p><h2 id="fm-h">When the lights go out, the depot stays on</h2><p class="sub">When disaster hits California, the Davidson Avenue bus depot becomes a community resilience hub. Its buses evacuate residents and power shelters, the depot runs as an island of solar power, satellite keeps people connected, and its controls stay secure even when the internet is cut.</p></div>
+<div><p class="kicker">See it in action</p><h2 id="fm-h">When the lights go out, the depot stays on</h2><p class="sub">Two minutes on how a school bus depot becomes a community resilience hub when disaster hits California.</p></div>
+<ol class="fmch" aria-label="Chapters"><li><button type="button" data-t="0"><span>0:00</span>When disaster hits</button></li><li><button type="button" data-t="11"><span>0:11</span>The depot</button></li><li><button type="button" data-t="20"><span>0:20</span>Evacuation</button></li><li><button type="button" data-t="34"><span>0:34</span>Power on wheels</button></li><li><button type="button" data-t="40"><span>0:40</span>Island of power</button></li><li><button type="button" data-t="48"><span>0:48</span>Help in one place</button></li><li><button type="button" data-t="60"><span>1:00</span>Always connected</button></li><li><button type="button" data-t="68"><span>1:08</span>Emergency charging</button></li><li><button type="button" data-t="76"><span>1:16</span>Cyber resilience</button></li><li><button type="button" data-t="96"><span>1:36</span>Across California</button></li></ol>
 </div>
 <div class="fmbox">
 <video id="fmv" preload="none" playsinline poster="img/film_poster.webp" aria-label="The DRIVES story: A community resilience hub on the worst day"><source src="media/launch.mp4" type="video/mp4"></video>
@@ -1971,5 +1980,8 @@ if(k==='cut'&&last&&!reduce){st.classList.remove('blk');void st.offsetWidth;st.c
 radios.forEach(function(b){new MutationObserver(sync).observe(b,{attributes:true,attributeFilter:['aria-checked']})});sync();
 document.getElementById('dchart').querySelector('.dplot').addEventListener('click',function(e){var r=this.getBoundingClientRect(),h=(e.clientX-r.left)/r.width*24;var best='night',bd=99;for(var k in MOM){var d=Math.abs(MOM[k].h-h);if(d<bd){bd=d;best=k}}var b=radios.filter(function(x){return x.dataset.k===best})[0];if(b)b.click()});
 })();</script>
+<script>(function(){var v=document.getElementById('fmv'),box=v&&v.parentNode;if(!v)return;var ol=document.querySelector('.fmch'),hd=document.querySelector('.film .head'),mq=matchMedia('(min-width:1000px)');function pl(){if(mq.matches)hd.append(ol);else box.after(ol)}pl();mq.addEventListener?mq.addEventListener('change',pl):mq.addListener(pl);var bs=[].slice.call(document.querySelectorAll('.fmch button'));
+bs.forEach(function(b){b.addEventListener('click',function(){var t=+b.dataset.t;box.classList.add('on');v.controls=true;var go=function(){try{v.currentTime=t}catch(e){}var r=v.play();if(r&&r.catch)r.catch(function(){})};if(v.readyState<1){v.preload='auto';v.load();v.addEventListener('loadedmetadata',go,{once:true})}else go()})});
+v.addEventListener('timeupdate',function(){var t=v.currentTime,k=-1;bs.forEach(function(b,i){if(t>=+b.dataset.t)k=i});bs.forEach(function(b,i){b.classList.toggle('on',i===k)})});})();</script>
 </body>
 </html>
