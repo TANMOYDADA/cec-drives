@@ -1065,6 +1065,44 @@ section.archsec.aur::before,section.archsec.aur::after{display:none}
 .gxnote{padding:12px 16px!important;font-size:13px!important}
 .prompt{padding:10px 14px!important;font-size:13.5px!important;margin-bottom:14px!important}
 .gx{grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr)!important;gap:16px!important}
+/* ===== home partner relation (SYMPHONY template, dark) ===== */
+.prel{display:grid;gap:10px}
+.prb{padding:14px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.prb.mid{background:rgba(74,153,229,.08);border-color:rgba(74,153,229,.25)}
+.prh{margin:0 0 12px;font-size:13px;line-height:1.4;color:#9AA7B6}
+.prh b{color:#8EC1F2;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-right:12px}
+.prg{display:grid;gap:10px}
+.prg.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.prg.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.prg.g1{grid-template-columns:1fr}
+.prc{padding:14px 16px;border-radius:12px;background:rgba(10,14,20,.7);border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:8px;transition:transform .3s,border-color .3s}
+.prc:hover{transform:translateY(-2px);border-color:rgba(142,193,242,.35)}
+.prr{margin:0;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8EC1F2}
+.prl{height:36px;display:flex;align-items:center}
+.prl img{width:auto;max-width:100%;object-fit:contain}
+.prtxt{font-size:17px;font-weight:600;color:#fff;letter-spacing:-.01em;line-height:1.2}
+.prd{margin:0;font-size:13px;line-height:1.5;color:#AEBACA}
+.prc.prime{background:linear-gradient(90deg,#16306A,#1E2A78);border-color:rgba(142,193,242,.3);padding:16px 22px}
+.prc.prime .prr{color:#A9C4FF}
+.prc.prime .pill{display:inline-flex;padding:0;background:none}
+.prc.prime .pill img{height:30px}
+.prc.prime .prd{color:#DBE4FF;font-size:14px;max-width:110ch}
+@media (max-width:1000px){.prg.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.prg.g3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.prg.g4{grid-template-columns:minmax(0,1fr)}}
+/* ===== partners page cards ===== */
+.ppg .tgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+.ppg .pc{padding:16px!important;gap:8px!important;border-radius:14px!important;background:rgba(255,255,255,.03)!important;border:1px solid rgba(255,255,255,.08)!important}
+.ppg .pc .role{font-size:11px!important;letter-spacing:.08em!important;color:#8EC1F2!important;order:2}
+.ppg .pc .plogo{order:1;height:34px!important}
+.ppg .pc .plogo img{max-height:28px!important}
+.ppg .pc .plogo .txt{font-size:17px!important}
+.ppg .pc>p:not(.role){order:3;font-size:13.5px!important;margin:0;color:#C9D4E0!important}
+.ppg .pc .gg{order:4;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
+.ppg .gg h4{margin:0 0 6px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#9AA7B6;font-weight:600}
+.ppg .gg ul{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+.ppg .gg li{position:relative;padding-left:14px;font-size:12.5px;line-height:1.4;color:#AEBACA}
+.ppg .gg li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:#4A99E5}
+.ppg .gg div:nth-child(2) li::before{background:#3DD68C}
+@media (max-width:1100px){.ppg .tgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:640px){.ppg .tgrid{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 </head>
 <body>
@@ -1191,10 +1229,10 @@ section.archsec.aur::before,section.archsec.aur::after{display:none}
 <section class="partners" aria-labelledby="ps-h">
 <div class="wrap">
 <div class="head"><div><p class="kicker">The partnership</p><h2 id="ps-h">Five partners, one integrated system</h2></div><p class="sub">Each partner leads one part of the stack, from the utility's signals down to the buses, with funding from the California Energy Commission.</p></div>
-<div class="chain">
-<div class="tier"><p class="tl"><b>Utility</b><span>Grid signals, limits and prices</span></p><div class="tgrid"><div class="pc"><p class="role">Utility partner</p><div class="plogo"><img src="img/pge.webp" alt="PG&amp;E"></div><p>Flex Connect, dynamic operating envelopes and Hourly Flex Pricing tell the depot how much it can draw or export, hour by hour.</p></div><div class="pc"><p class="role">Funder</p><div class="plogo"><img src="img/cec.webp" alt="California Energy Commission"></div><p>Funds the demonstration through its EPIC programme, under agreement EPC-26-004.</p></div></div></div>
-<div class="tier mid"><p class="tl"><b>Control and trust</b><span>Every command is checked, secured and kept within the grid's limits</span></p><div class="tgrid"><div class="pc"><p class="role">Prime · charging and power control</p><div class="plogo"><img src="img/evg.webp" alt="EVGateway"></div><p>Charging management, UL 3141 power control and the site controller that keeps the depot inside PG&amp;E's limits.</p></div><div class="pc"><p class="role">Trust layer · cybersecurity</p><div class="plogo"><img src="img/dersec.webp" alt="DER Security"></div><p>Digital twin, IEEE 2030.5 aggregation and OT cybersecurity, secured by SunSpec PKI certificates.</p></div></div></div>
-<div class="tier"><p class="tl"><b>Site and community</b><span>The depot, its buses, and the people it serves</span></p><div class="tgrid"><div class="pc"><p class="role">Site host · buses, solar, chargers</p><div class="plogo"><img src="img/zum.webp" alt="Zūm"></div><p>Runs the fleet and leads the build at the SFUSD depot on Davidson Avenue: V2G buses, 250 kW of solar and bidirectional chargers.</p></div><div class="pc"><p class="role">Community and workforce</p><div class="plogo"><img src="img/weaccel.webp" alt="WeAccel"></div><p>Leads outreach, training and case studies, aligned with SFUSD Career Technical Education.</p></div></div></div>
+<div class="prel">
+<div class="prb"><p class="prh"><b>Core partners</b>Funding, utility, charging and the depot</p><div class="prg g4"><article class="prc"><p class="prr">Funder</p><div class="prl"><img src="img/cec.webp" alt="California Energy Commission" style="height:30px"></div><p class="prd">Funds the demonstration through its EPIC programme, agreement EPC-26-004.</p></article><article class="prc"><p class="prr">Host utility</p><div class="prl"><img src="img/pge.webp" alt="PG&amp;E" style="height:30px"></div><p class="prd">Flex Connect operating envelopes and Hourly Flex Pricing set how much the depot can draw or export.</p></article><article class="prc"><p class="prr">Prime recipient</p><div class="prl"><img src="img/evg.webp" alt="EVGateway" style="height:26px"></div><p class="prd">Charging management, UL 3141 power control and the site controller. Leads the project.</p></article><article class="prc"><p class="prr">Site host</p><div class="prl"><img src="img/zum.webp" alt="Zūm" style="height:30px"></div><p class="prd">Hosts the SFUSD depot on Davidson Avenue, runs the V2G fleet and leads the build.</p></article></div></div>
+<div class="prb mid"><p class="prh"><b>Secure orchestration</b>Every command passes through one trusted layer</p><div class="prg g1"><article class="prc prime"><p class="prr">Trust layer · DERStack secure orchestration platform</p><div class="prl"><span class="pill"><img src="img/dersec.webp" alt="DER Security"></span></div><p class="prd">Digital twin, IEEE 2030.5 CSIP aggregation and OT cybersecurity. Connects PG&amp;E above to the chargers and buses below over IEEE 2030.5, secured by SunSpec PKI certificates, with local control that keeps running if the internet is cut.</p></article></div></div>
+<div class="prb"><p class="prh"><b>Community and workforce</b>Residents, the school district and local organisations</p><div class="prg g3"><article class="prc"><p class="prr">Community engagement</p><div class="prl"><img src="img/weaccel.webp" alt="WeAccel" style="height:36px"></div><p class="prd">Leads outreach, training and case studies, so residents help shape the resilience hub.</p></article><article class="prc"><p class="prr">Site partner</p><div class="prl"><span class="prtxt">SFUSD</span></div><p class="prd">San Francisco Unified School District, owner of the Davidson Avenue depot, with Career Technical Education pathways.</p></article><article class="prc"><p class="prr">Community partner</p><div class="prl"><span class="prtxt">Association of Ramaytush Ohlone</span></div><p class="prd">Engaged through the project’s community work in Bayview-Hunters Point.</p></article></div></div>
 </div>
 <div class="more"><a class="btn ghost" href="#partners">Meet the partners and team</a></div>
 </div>
@@ -1335,15 +1373,15 @@ section.archsec.aur::before,section.archsec.aur::after{display:none}
 <section aria-labelledby="fd-h" style="padding-bottom:0">
 <div class="wrap"><a class="funder" href="https://www.energy.ca.gov" target="_blank" rel="noopener"><img src="img/cec.webp" alt="California Energy Commission"><div><p class="kicker" id="fd-h">Funder</p><p>CEC DRIVES is funded in part by the California Energy Commission's EPIC programme under agreement EPC-26-004 (solicitation GFO-25-301), from August 2026 to August 2030.</p></div></a></div>
 </section>
-<section aria-labelledby="pp-h">
+<section class="ppg" aria-labelledby="pp-h">
 <div class="wrap">
 <div class="head"><div><p class="kicker">Project partners</p><h2 id="pp-h">What each partner gives, and what it gets</h2></div><p class="sub">EVGateway is the prime recipient and the CEC's point of contact, with Zūm and DER Security as subrecipients and WeAccel supporting outreach and training.</p></div>
 <div class="tgrid">
-<div class="pc"><p class="role">Prime · Task 4 · charging and power control</p><div class="plogo"><a href="https://www.evgateway.com" target="_blank" rel="noopener"><img src="img/evg.webp" alt="EVGateway"></a></div><p>Leads the project and the charging and control systems.</p><div class="gg"><div><h4>Gives</h4><ul><li>OCPP 1.6 / 2.0.1 charging management</li><li>UL 3141-certified power control</li><li>Load optimization algorithms</li></ul></div><div><h4>Gets</h4><ul><li>An AC-coupled blueprint, TRL 7 → 9</li><li>First field demo of UL 3141 dynamic limits</li><li>Algorithms proven under Flex Connect</li></ul></div></div></div>
-<div class="pc"><p class="role">Subrecipient · Task 2 · site host</p><div class="plogo"><a href="https://ridezum.com" target="_blank" rel="noopener"><img src="img/zum.webp" alt="Zūm"></a></div><p>Hosts the depot, runs the fleet and leads construction.</p><div class="gg"><div><h4>Gives</h4><ul><li>The SFUSD depot in Bayview-Hunters Point</li><li>V2G-capable school buses</li><li>250 kW of on-site solar</li></ul></div><div><h4>Gets</h4><ul><li>Energization in months, not years</li><li>No stationary battery capital cost</li><li>Lower operating cost, &gt;95% charger uptime</li></ul></div></div></div>
-<div class="pc"><p class="role">Subrecipient · Task 3 · trust layer</p><div class="plogo"><a href="https://dersec.io" target="_blank" rel="noopener"><img src="img/dersec.webp" alt="DER Security"></a></div><p>Builds the digital twin, utility integration and cybersecurity.</p><div class="gg"><div><h4>Gives</h4><ul><li>DERStack digital twins</li><li>IEEE 2030.5 CSIP aggregator</li><li>SunSpec PKI cybersecurity</li></ul></div><div><h4>Gets</h4><ul><li>Field validation in a live fleet</li><li>Flex Connect envelopes turned into site commands</li><li>A foothold in the V2G market</li></ul></div></div></div>
+<div class="pc"><p class="role">Prime recipient · Charging and power control</p><div class="plogo"><a href="https://www.evgateway.com" target="_blank" rel="noopener"><img src="img/evg.webp" alt="EVGateway"></a></div><p>Leads the project and the charging and control systems.</p><div class="gg"><div><h4>Gives</h4><ul><li>OCPP 1.6 / 2.0.1 charging management</li><li>UL 3141-certified power control</li><li>Load optimization algorithms</li></ul></div><div><h4>Gets</h4><ul><li>An AC-coupled blueprint, TRL 7 → 9</li><li>First field demo of UL 3141 dynamic limits</li><li>Algorithms proven under Flex Connect</li></ul></div></div></div>
+<div class="pc"><p class="role">Subrecipient · Site host</p><div class="plogo"><a href="https://ridezum.com" target="_blank" rel="noopener"><img src="img/zum.webp" alt="Zūm"></a></div><p>Hosts the depot, runs the fleet and leads construction.</p><div class="gg"><div><h4>Gives</h4><ul><li>The SFUSD depot in Bayview-Hunters Point</li><li>V2G-capable school buses</li><li>250 kW of on-site solar</li></ul></div><div><h4>Gets</h4><ul><li>Energization in months, not years</li><li>No stationary battery capital cost</li><li>Lower operating cost, &gt;95% charger uptime</li></ul></div></div></div>
+<div class="pc"><p class="role">Subrecipient · Trust layer</p><div class="plogo"><a href="https://dersec.io" target="_blank" rel="noopener"><img src="img/dersec.webp" alt="DER Security"></a></div><p>Builds the digital twin, utility integration and cybersecurity.</p><div class="gg"><div><h4>Gives</h4><ul><li>DERStack digital twins</li><li>IEEE 2030.5 CSIP aggregator</li><li>SunSpec PKI cybersecurity</li></ul></div><div><h4>Gets</h4><ul><li>Field validation in a live fleet</li><li>Flex Connect envelopes turned into site commands</li><li>A foothold in the V2G market</li></ul></div></div></div>
 <div class="pc"><p class="role">Utility partner · Flex Connect</p><div class="plogo"><a href="https://www.pge.com" target="_blank" rel="noopener"><img src="img/pge.webp" alt="PG&amp;E"></a></div><p>Provides the grid signals the depot responds to.</p><div class="gg"><div><h4>Gives</h4><ul><li>Flex Connect participation</li><li>Dynamic operating envelopes</li><li>Hourly Flex Pricing signals</li></ul></div><div><h4>Ratepayers get</h4><ul><li>Transformer and feeder upgrades deferred</li><li>30–60% lower peak grid imports</li><li>Up to 150 MWh / yr of V2G capacity</li></ul></div></div></div>
-<div class="pc"><p class="role">Vendor · Tasks 5 and 8 · community and training</p><div class="plogo"><a href="https://www.weaccel.io/" target="_blank" rel="noopener"><img src="img/weaccel.webp" alt="WeAccel"></a></div><p>Leads outreach, training and knowledge transfer.</p><div class="gg"><div><h4>Gives</h4><ul><li>Community outreach and education</li><li>Alignment with SFUSD Career Technical Education</li></ul></div><div><h4>The community gets</h4><ul><li>No diesel emissions from the fleet</li><li>A disaster-ready resilience hub</li><li>Green career pathways for youth</li></ul></div></div></div>
+<div class="pc"><p class="role">Vendor · Community and training</p><div class="plogo"><a href="https://www.weaccel.io/" target="_blank" rel="noopener"><img src="img/weaccel.webp" alt="WeAccel"></a></div><p>Leads outreach, training and knowledge transfer.</p><div class="gg"><div><h4>Gives</h4><ul><li>Community outreach and education</li><li>Alignment with SFUSD Career Technical Education</li></ul></div><div><h4>The community gets</h4><ul><li>No diesel emissions from the fleet</li><li>A disaster-ready resilience hub</li><li>Green career pathways for youth</li></ul></div></div></div>
 <div class="pc"><p class="role">Site and community partners</p><div class="plogo"><span class="txt">SFUSD · Ramaytush Ohlone</span></div><p>San Francisco Unified School District is the site partner for the Davidson Avenue depot. The Association of Ramaytush Ohlone is engaged through the project's community work.</p></div>
 </div>
 </div>
