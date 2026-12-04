@@ -1402,6 +1402,18 @@ button.nlink{background:none!important;border:0!important;padding:0!important;fo
 @media (min-width:1000px){.film .wrap{align-items:stretch!important}.film .head{display:flex;flex-direction:column;justify-content:center}}
 @media (max-width:999px){.film .fmbox+.fmch{margin:14px 0 0}}
 @media (max-width:600px){.fmch img{width:38px;height:24px}.fmch button{font-size:12.5px;gap:8px;padding:4px 8px 4px 4px}.fmch{gap:6px 6px}}
+/* ===== film: cinematic single card (desktop) ===== */
+@media (min-width:1000px){
+.film .wrap{display:block!important;position:relative}
+.film .head{position:absolute;z-index:3;left:calc(clamp(16px,3.5vw,72px) + 40px);bottom:40px;max-width:560px;margin:0!important;pointer-events:none;transition:opacity .4s}
+.film .head .sub{color:#C9D4E0!important}
+.film .fmbox{aspect-ratio:auto!important;height:min(60vh,560px)}
+.film .fmbox video{object-fit:cover;object-position:50% 68%}
+.film .fmbox.on video{object-position:50% 50%}
+.film .fmplay{align-items:flex-end!important;justify-content:flex-end!important;padding:40px!important;background:linear-gradient(0deg,rgba(3,6,10,.88) 0%,rgba(3,6,10,.4) 32%,rgba(3,6,10,0) 55%)!important}
+.film .fmlbl{margin-bottom:27px}
+.film:has(.fmbox.on) .head{opacity:0}
+}
 </style>
 </head>
 <body>
@@ -1469,7 +1481,6 @@ button.nlink{background:none!important;border:0!important;padding:0!important;fo
 <div class="wrap">
 <div class="head" style="margin-bottom:20px">
 <div><p class="kicker">See it in action</p><h2 id="fm-h">When the lights go out, the depot stays on</h2><p class="sub">Two minutes on how a school bus depot becomes a community resilience hub when disaster hits California.</p></div>
-<ol class="fmch" aria-label="Chapters"><li><button type="button" data-t="0"><img src="img/ch_2.webp" alt="" loading="lazy"><span>When disaster hits</span><i></i></button></li><li><button type="button" data-t="11"><img src="img/ch_13.webp" alt="" loading="lazy"><span>The depot</span><i></i></button></li><li><button type="button" data-t="20"><img src="img/ch_26.webp" alt="" loading="lazy"><span>Evacuation</span><i></i></button></li><li><button type="button" data-t="34"><img src="img/ch_37.webp" alt="" loading="lazy"><span>Power on wheels</span><i></i></button></li><li><button type="button" data-t="40"><img src="img/ch_44.webp" alt="" loading="lazy"><span>Island of power</span><i></i></button></li><li><button type="button" data-t="48"><img src="img/ch_54.webp" alt="" loading="lazy"><span>Help in one place</span><i></i></button></li><li><button type="button" data-t="60"><img src="img/ch_64.webp" alt="" loading="lazy"><span>Always connected</span><i></i></button></li><li><button type="button" data-t="68"><img src="img/ch_72.webp" alt="" loading="lazy"><span>Emergency charging</span><i></i></button></li><li><button type="button" data-t="76"><img src="img/ch_80.webp" alt="" loading="lazy"><span>Cyber resilience</span><i></i></button></li><li><button type="button" data-t="96"><img src="img/ch_100.webp" alt="" loading="lazy"><span>Across California</span><i></i></button></li></ol>
 </div>
 <div class="fmbox">
 <video id="fmv" preload="none" playsinline poster="img/film_poster.webp" aria-label="The DRIVES story: A community resilience hub on the worst day"><source src="media/launch.mp4" type="video/mp4"></video>
@@ -1982,8 +1993,5 @@ if(k==='cut'&&last&&!reduce){st.classList.remove('blk');void st.offsetWidth;st.c
 radios.forEach(function(b){new MutationObserver(sync).observe(b,{attributes:true,attributeFilter:['aria-checked']})});sync();
 document.getElementById('dchart').querySelector('.dplot').addEventListener('click',function(e){var r=this.getBoundingClientRect(),h=(e.clientX-r.left)/r.width*24;var best='night',bd=99;for(var k in MOM){var d=Math.abs(MOM[k].h-h);if(d<bd){bd=d;best=k}}var b=radios.filter(function(x){return x.dataset.k===best})[0];if(b)b.click()});
 })();</script>
-<script>(function(){var v=document.getElementById('fmv'),box=v&&v.parentNode;if(!v)return;var ol=document.querySelector('.fmch'),hd=document.querySelector('.film .head'),mq=matchMedia('(min-width:1000px)');function pl(){if(mq.matches)hd.append(ol);else box.after(ol)}pl();mq.addEventListener?mq.addEventListener('change',pl):mq.addListener(pl);var bs=[].slice.call(document.querySelectorAll('.fmch button'));
-bs.forEach(function(b){b.addEventListener('click',function(){var t=+b.dataset.t;box.classList.add('on');v.controls=true;var go=function(){try{v.currentTime=t}catch(e){}var r=v.play();if(r&&r.catch)r.catch(function(){})};if(v.readyState<1){v.preload='auto';v.load();v.addEventListener('loadedmetadata',go,{once:true})}else go()})});
-v.addEventListener('timeupdate',function(){var t=v.currentTime,k=-1;bs.forEach(function(b,i){if(t>=+b.dataset.t)k=i});bs.forEach(function(b,i){b.classList.toggle('on',i===k);var s0=+b.dataset.t,s1=bs[i+1]?+bs[i+1].dataset.t:(v.duration||118);var p=i<k?0:i===k?Math.min(100,(t-s0)/(s1-s0)*100):0;b.querySelector('i').style.setProperty('--p',p+'%')})});})();</script>
 </body>
 </html>
