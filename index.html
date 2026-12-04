@@ -6,7 +6,7 @@
 <title>CEC DRIVES</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&display=swap">
 <style>
 /* VOICE: civic, confident, plain-spoken; the sister site to Project SYMPHONY.
 IDEA: a school bus depot that works as a power station: every day, and on the worst day.
@@ -904,6 +904,56 @@ body{font-size:15.5px}
 .gxkey{padding:14px 18px!important}
 .layers li{padding:14px 16px!important}
 .cn{width:132px!important;padding:10px 8px!important}
+/* ===================== REFINEMENT: restraint and finesse ===================== */
+:root{--disp:"Inter Tight","Inter",sans-serif;--serif:"Instrument Serif",Georgia,serif;--hair:rgba(255,255,255,.08);--hair2:rgba(255,255,255,.14)}
+body{letter-spacing:-.006em}
+/* display type: lighter weight, tighter, calmer */
+h1,h2,.cbig,.pbig,.head h2,.ctaband .ctarow h2,.ben.bento h3,.fword{font-family:var(--disp)!important;font-weight:600!important;letter-spacing:-.03em!important}
+.head h2 .w>span,.nb b{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#F4F6F9!important}
+.cbig em,.pbig em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;text-shadow:none!important}
+.cbig,.phero.cin h1,.pbig{text-shadow:0 2px 24px rgba(0,0,0,.35)!important}
+/* quiet labels */
+.head .kicker{padding:0!important;border:0!important;background:none!important;color:#8EA0B4!important;gap:12px!important}
+.head .kicker::before{width:22px!important;height:1px!important;border-radius:0!important;background:#5E6E80!important;box-shadow:none!important}
+.head .kicker .num{color:#5E6E80!important;opacity:1!important}
+.head .sub{color:#9AA7B6!important}
+/* calmer canvas: drop the grid, keep only a whisper of light */
+main section.aur::after{display:none}
+main section.aur::before{opacity:.45}
+.mesh i{opacity:.12!important;animation-duration:40s!important}
+.cfx{opacity:.55}
+.sprog{height:2px;background:#E8EDF3;opacity:.7}
+/* hairline cards, no heavy glow */
+.ben article,.rc,.gauges article,.edg article,.tline2 li,.two article,.dnt,.gxcard,.gxkey,.gxcount,.news article,.vs,.dayfig,.didf,.layers li,.bud,.mod,.dgm,.team article,figure.fl{border-color:var(--hair)!important;box-shadow:none!important;background-color:rgba(255,255,255,.025)}
+.ben article:hover,.rc:hover,.gauges article:hover,.edg article:hover,.tline2 li:hover,.two article:hover,.news article:hover{transform:translateY(-2px)!important;border-color:var(--hair2)!important;box-shadow:none!important}
+.spot{background-image:radial-gradient(360px circle at var(--mx,-999px) var(--my,-999px),rgba(255,255,255,.045),transparent 45%)!important}
+.tline2 li{border-top-width:1px!important;border-top-color:var(--hair)!important}
+.tline2 li .tn{color:rgba(255,255,255,.06)}
+.ben.bento article{border-radius:20px!important}
+/* buttons: Apple/Linear restraint */
+.btn.solid{background:#F4F6F9!important;color:#05080C!important;box-shadow:none!important;border-color:#F4F6F9!important}
+.btn.solid:hover{background:#fff!important;box-shadow:0 0 0 4px rgba(255,255,255,.08)!important}
+.btn.ghost{background:transparent!important;border-color:rgba(255,255,255,.2)!important;backdrop-filter:none!important}
+.btn.ghost:hover{border-color:rgba(255,255,255,.5)!important}
+.links .btn{background:#F4F6F9!important;color:#05080C!important}
+/* CTA panels: understated */
+.ctaband .ctarow{background:rgba(255,255,255,.025)!important;border-color:var(--hair)!important;box-shadow:none!important}
+.ctaband .ctarow::after{display:none}
+.ctaband .ctarow .mesh i{opacity:.08!important}
+/* nav + section bar */
+.nav,.nav.sc{border-bottom-color:var(--hair)!important}
+.links a.on{background:rgba(255,255,255,.08)!important;box-shadow:none!important}
+.sbar button.on::after{background:#F4F6F9;box-shadow:none;height:1px;bottom:-13px}
+/* numbers band and logo strip */
+.numband{background:none!important}
+.nbi{background:none!important;border:1px solid var(--hair);color:#9AA7B6!important}
+.nb{border-left-color:var(--hair)!important}
+.logos .mqt img{opacity:.5}
+/* explorer chips */
+.gxfilters button[aria-checked="true"]{background:#F4F6F9!important;border-color:#F4F6F9!important;color:#05080C!important}
+.gxfilters .cutb[aria-checked="true"]{background:#3DD68C!important;border-color:#3DD68C!important}
+.prompt{border-style:solid!important;border-color:var(--hair)!important;background:rgba(255,255,255,.02)!important;color:#AEBACA!important}
+.ohead .kicker{font-family:var(--mono);color:#8EA0B4!important;letter-spacing:.08em;font-size:11px}
 </style>
 </head>
 <body>
@@ -1057,7 +1107,7 @@ body{font-size:15.5px}
 <div class="tline2" data-ig><div class="tbar" aria-hidden="true"><span class="tb0">Grid down</span><i></i><span class="tb1">Community powered, connected and cared for</span></div><ol><li style="--c:#E5484D;transition-delay:0.00s"><span class="tn">01</span><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span class="tk">The grid fails</span><h3>Island of power</h3><p>The depot disconnects and keeps running on its solar and the batteries in its buses: An island of light in a dark city.</p></li><li style="--c:#FF9F43;transition-delay:0.12s"><span class="tn">02</span><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="11" rx="2"/><path d="M2 12h20"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><span class="tk">People move</span><h3>Evacuation</h3><p>Buses carry seniors, wheelchair users and families with babies to safety, keeping medical devices running on the way.</p></li><li style="--c:#F2B23A;transition-delay:0.24s"><span class="tn">03</span><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2M11 9l-2 3h4l-2 3"/></svg></span><span class="tk">Shelters stay lit</span><h3>Power on wheels</h3><p>Each bus can power a shelter for hours: Lights, fridges, medical equipment and phones.</p></li><li style="--c:#3DD68C;transition-delay:0.36s"><span class="tn">04</span><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/></svg></span><span class="tk">Responders gather</span><h3>Resilience hub</h3><p>A base for police, fire and paramedics, a cooling centre in heat and smoke, and cold storage for food and medicine.</p></li><li style="--c:#4A99E5;transition-delay:0.48s"><span class="tn">05</span><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/><path d="M2 9a14 14 0 0 1 20 0"/></svg></span><span class="tk">Families connect</span><h3>Starlink Wi-Fi</h3><p>When phone and internet lines fail, satellite keeps the depot online so residents can reach family.</p></li><li style="--c:#8EC1F2;transition-delay:0.60s"><span class="tn">06</span><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="10" height="18" rx="2"/><path d="M14 9h2a2 2 0 0 1 2 2v5a2 2 0 0 0 4 0V8l-3-3M8 8l-1.5 3h3L8 14"/></svg></span><span class="tk">Vehicles keep moving</span><h3>Emergency charging</h3><p>Chargers put ambulances, police cars, utility crews, relief vans and residents’ EVs first.</p></li></ol></div>
 </div>
 </section>
-<section class="pband" aria-label="Island of power"><div class="cinbg pbg"><img src="img/hx_cut.webp" alt="Concept rendering: The depot and community hub lit during a city-wide blackout" loading="lazy"></div><div class="cinsh2"></div><div class="wrap"><p class="kicker" style="color:#3DD68C">Island of power</p><p class="pbig">An island of light in a dark city.</p><p class="psm">1.5–6 MWh of storage in the buses keeps the hub running, with no stationary battery.</p></div></section>
+<section class="pband" aria-label="Island of power"><div class="cinbg pbg"><img src="img/hx_cut.webp" alt="Concept rendering: The depot and community hub lit during a city-wide blackout" loading="lazy"></div><div class="cinsh2"></div><div class="wrap"><p class="kicker" style="color:#3DD68C">Island of power</p><p class="pbig">An island of light in <em>a dark city.</em></p><p class="psm">1.5–6 MWh of storage in the buses keeps the hub running, with no stationary battery.</p></div></section>
 <section style="background:var(--stage-2)" aria-labelledby="ed-h">
 <div class="wrap">
 <div class="head"><div><p class="kicker">Every day</p><h2 id="ed-h">What the neighbourhood gains on ordinary days</h2></div><p class="sub">Bayview-Hunters Point is a disadvantaged community that has carried more than its share of pollution. DRIVES is designed to leave lasting benefits there.</p></div>
@@ -1121,7 +1171,7 @@ body{font-size:15.5px}
 </div>
 </div>
 </section>
-<section class="pband" aria-label="Secured end to end"><div class="cinbg pbg"><img src="img/hx_night.webp" alt="Concept rendering: Buses charging at the depot at night" loading="lazy"></div><div class="cinsh2"></div><div class="wrap"><p class="kicker" style="color:#8EC1F2">Secured end to end</p><p class="pbig">Every message signed. Every charger walled off. Every limit kept.</p><p class="psm">SunSpec PKI, IEC 62443 segmentation and UL 3141 power control, validated first in a digital twin.</p></div></section>
+<section class="pband" aria-label="Secured end to end"><div class="cinbg pbg"><img src="img/hx_night.webp" alt="Concept rendering: Buses charging at the depot at night" loading="lazy"></div><div class="cinsh2"></div><div class="wrap"><p class="kicker" style="color:#8EC1F2">Secured end to end</p><p class="pbig">Every message signed. Every charger walled off. <em>Every limit kept.</em></p><p class="psm">SunSpec PKI, IEC 62443 segmentation and UL 3141 power control, validated first in a digital twin.</p></div></section>
 <section style="background:var(--stage-2)" aria-labelledby="eco-h">
 <div class="wrap">
 <div class="head"><div><p class="kicker">The economic engine</p><h2 id="eco-h">Hourly prices turn buses into revenue</h2></div><p class="sub">PG&amp;E's Hourly Flex Pricing tells the depot when power is cheap and when the grid needs it. The controls schedule charging and export around school routes.</p></div>
@@ -1193,7 +1243,7 @@ body{font-size:15.5px}
 </div>
 </div>
 </section>
-<section class="pband" aria-label="One depot, five partners"><div class="cinbg pbg"><img src="img/hx_mid.webp" alt="Concept rendering: The depot at midday under its solar canopy" loading="lazy"></div><div class="cinsh2"></div><div class="wrap"><p class="kicker" style="color:#F2B23A">One depot, five partners</p><p class="pbig">A blueprint for every California school district.</p><p class="psm">Built on open standards so any depot, with any utility, can follow.</p></div></section>
+<section class="pband" aria-label="One depot, five partners"><div class="cinbg pbg"><img src="img/hx_mid.webp" alt="Concept rendering: The depot at midday under its solar canopy" loading="lazy"></div><div class="cinsh2"></div><div class="wrap"><p class="kicker" style="color:#F2B23A">One depot, five partners</p><p class="pbig">A blueprint for <em>every California school district.</em></p><p class="psm">Built on open standards so any depot, with any utility, can follow.</p></div></section>
 <section style="background:var(--stage-2)" aria-labelledby="bd-h">
 <div class="wrap">
 <div class="head"><div><p class="kicker">Budget</p><h2 id="bd-h">$5.47M in total, with partners matching 46% of CEC funds</h2></div><p class="sub">The CEC provides $3.75M. Partners add $1.72M of their own as match. Figures from the executed grant agreement.</p></div>
@@ -1380,7 +1430,7 @@ if(reduce)return;
 // 3D tilt on photo cards
 document.querySelectorAll('.ben article,.news article').forEach(c=>{c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform='perspective(900px) rotateX('+(-y*5).toFixed(2)+'deg) rotateY('+(x*6).toFixed(2)+'deg) translateY(-6px)'});c.addEventListener('pointerleave',()=>{c.style.transform=''})});
 // magnetic buttons
-document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18).toFixed(1)+'px,'+((e.clientY-r.top-r.height/2)*.28).toFixed(1)+'px)'});b.addEventListener('pointerleave',()=>{b.style.transform=''})});
+[].forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18).toFixed(1)+'px,'+((e.clientY-r.top-r.height/2)*.28).toFixed(1)+'px)'});b.addEventListener('pointerleave',()=>{b.style.transform=''})});
 })();
 /* ---- immersive: cinematic intro, progress, reveals, spotlight ---- */
 (function(){
