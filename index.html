@@ -1300,6 +1300,22 @@ main section.aur{padding-top:36px!important;padding-bottom:36px!important}
 .dhead i{position:absolute;left:-5px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.15),0 0 14px #fff;top:var(--y,50%);transition:top .9s cubic-bezier(.4,0,.2,1)}
 .dticks{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;font-size:10px;color:#6F8196;font-variant-numeric:tabular-nums}
 @media (max-width:760px){.dlg{display:none}.dchart{padding:10px 12px 6px}.dplot{height:80px}}
+/* ===== explorer fits one screen ===== */
+@media (min-width:1000px){
+#depot .fstage{height:max(400px,calc(100vh - 218px))!important;min-height:0!important}
+#depot{scroll-margin-top:80px}
+#fl figcaption{display:none!important}
+.dplot{height:78px}
+.dchart{padding:10px 20px 6px}
+.dch{margin-bottom:4px}
+.xhud .gxcount b{font-size:clamp(34px,3vw,48px)!important}
+.xhud .xbl{bottom:18px!important;gap:8px!important}
+.xhud .gxnote{padding:8px 12px!important}
+.xhint{bottom:18px!important}
+.xhud .gxcard{bottom:18px!important}
+}
+@media (min-width:1000px) and (max-height:820px){.xhud .gxnote{display:none!important}}
+.dcn{font-style:normal;color:#6F8196;margin-right:8px}
 </style>
 </head>
 <body>
@@ -1342,7 +1358,7 @@ main section.aur{padding-top:36px!important;padding-bottom:36px!important}
 <div class="fhead"><span class="fclk" id="fclk">01:00</span><span class="fname" id="fname">Night</span></div>
 </div>
 <div class="dchart" id="dchart" aria-label="24-hour power profile of the depot">
-<div class="dch"><span class="dct">24 hours at the depot</span><span class="dcr" id="dcr"></span><span class="dlg"><i class="g"></i>Grid import<i class="x"></i>V2G export<i class="s"></i>Solar<i class="h"></i>Backup to hub</span></div>
+<div class="dch"><span class="dct">24 hours at the depot</span><span class="dcr" id="dcr"></span><span class="dlg"><em class="dcn">Concept rendering · illustrative values</em><i class="g"></i>Grid import<i class="x"></i>V2G export<i class="s"></i>Solar<i class="h"></i>Backup to hub</span></div>
 <div class="dplot"><svg id="dsvg" viewBox="0 0 1000 120" preserveAspectRatio="none"></svg><div class="dhead" id="dhead"><i></i></div>
 <div class="dticks"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div></div>
 </div>
@@ -1658,7 +1674,7 @@ addEventListener('hashchange',route);route();
 const mb=document.querySelector('.menu'),nv=$('mainnav');
 mb.addEventListener('click',()=>{const o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu')});
 nv.addEventListener('click',e=>{if(e.target.closest('a')){nv.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Open menu')}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-scroll]');if(b){const t=$(b.dataset.scroll);if(t)t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-scroll]');if(b){const t=$(b.dataset.scroll);if(t){const nv=document.querySelector('.nav'),off=(nv?nv.getBoundingClientRect().bottom:64)+12;scrollTo({top:t.getBoundingClientRect().top+scrollY-off,behavior:reduce?'auto':'smooth'})}}});
 /* ---- depot explorer (SYMPHONY-style) ---- */
 const BL='#4A99E5',AM='#F2B23A',OR='#FF9F43',GR='#3DD68C',RD='#E5484D',GY='#8A97A8';
 const M={
