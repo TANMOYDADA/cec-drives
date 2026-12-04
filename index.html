@@ -6,7 +6,7 @@
 <title>CEC DRIVES</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap">
 <style>
 /* VOICE: civic, confident, plain-spoken; the sister site to Project SYMPHONY.
 IDEA: a school bus depot that works as a power station: every day, and on the worst day.
@@ -808,6 +808,49 @@ footer.site.big .legal{margin-top:36px;padding-top:22px;border-top:1px solid var
 @media (prefers-reduced-motion:reduce){.mqt{animation:none}.head h2 .w>span{transform:none;transition:none}html{scroll-behavior:auto}}
 .ctaband{padding-block:clamp(28px,3.5vw,48px)}
 .numband{padding:26px 0}
+/* ===================== BEST-IN-CLASS PATTERNS ===================== */
+:root{--mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+/* Linear: monospace spec labels */
+.head .kicker,.gxkey h3,.gxcard .k,.tk,.tb0,.tb1,.dayk em,.fl figcaption em,.lgt,.fcol h3,.two .k,.cf .kicker,.phero.cin .kicker,.pband .kicker,.nbs,.gks,.cnote,.sbar button{font-family:var(--mono);letter-spacing:.06em}
+.head .kicker{font-size:11px;text-transform:uppercase}
+/* Apple: bento grid of full-bleed photo tiles */
+.ben.bento{grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.ben.bento article{position:relative;min-height:440px;border-radius:24px;overflow:hidden;display:block;border:1px solid rgba(255,255,255,.08)}
+.ben.bento article:nth-child(1){grid-column:span 7}.ben.bento article:nth-child(2){grid-column:span 5}
+.ben.bento article:nth-child(3){grid-column:span 5}.ben.bento article:nth-child(4){grid-column:span 7}
+.ben.bento .ill{position:absolute;inset:0;height:auto;aspect-ratio:auto}
+.ben.bento .ill img{width:100%;height:100%;object-fit:cover}
+.ben.bento .ill::after{background:linear-gradient(180deg,rgba(0,0,0,.05) 25%,rgba(4,7,11,.55) 55%,rgba(4,7,11,.94) 100%)}
+.ben.bento .body{position:absolute;left:0;right:0;bottom:0;padding:28px 30px;background:none;z-index:1}
+.ben.bento h3{font-size:clamp(24px,2.2vw,34px);letter-spacing:-.025em;margin:0 0 12px;color:#fff}
+.ben.bento ul{display:grid;gap:6px;color:#D7DEE7;font-size:15px}
+.ben.bento article:nth-child(1) ul,.ben.bento article:nth-child(4) ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:1100px){.ben.bento article:nth-child(n){grid-column:span 6}.ben.bento article:nth-child(1) ul,.ben.bento article:nth-child(4) ul{grid-template-columns:1fr}}
+@media (max-width:700px){.ben.bento article:nth-child(n){grid-column:1/-1;min-height:400px}}
+/* Stripe: living mesh gradient */
+.mesh{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.mesh i{position:absolute;width:46vw;height:46vw;max-width:780px;max-height:780px;border-radius:50%;filter:blur(90px);opacity:.28;mix-blend-mode:screen;animation:blob 22s ease-in-out infinite alternate}
+.mesh i:nth-child(1){background:#2F7FD8;left:-10%;top:-30%}
+.mesh i:nth-child(2){background:#F2B23A;right:-12%;top:10%;opacity:.16;animation-duration:26s;animation-delay:-6s}
+.mesh i:nth-child(3){background:#3DD68C;left:30%;bottom:-40%;opacity:.14;animation-duration:30s;animation-delay:-12s}
+@keyframes blob{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8vw,6vh) scale(1.15)}100%{transform:translate(-6vw,10vh) scale(.95)}}
+.opening{position:relative;isolation:isolate;overflow:hidden}
+.ctaband .ctarow .mesh i{width:520px;height:520px;filter:blur(70px);opacity:.35}
+/* Apple: sticky in-page section bar with scroll-spy */
+.sbar{position:fixed;left:0;right:0;top:var(--navh,72px);z-index:19;background:rgba(5,8,12,.7);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid rgba(255,255,255,.07);transform:translateY(-110%);opacity:0;transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .3s,top .3s;pointer-events:none}
+.sbar.show{transform:none;opacity:1;pointer-events:auto}
+.sbar .wrap{display:flex;align-items:center;gap:22px;min-height:46px;overflow-x:auto;scrollbar-width:none}
+.sbar .wrap::-webkit-scrollbar{display:none}
+.sbar .st{font-size:13px;font-weight:700;color:#fff;white-space:nowrap;margin-right:6px}
+.sbar button{background:none;border:0;padding:6px 0;font-size:11.5px;text-transform:uppercase;color:var(--ink-3);cursor:pointer;white-space:nowrap;position:relative;transition:color .2s}
+.sbar button:hover{color:#fff}
+.sbar button.on{color:#fff}
+.sbar button.on::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:2px;background:var(--blue);box-shadow:0 0 10px var(--blue)}
+.sbar .sp{margin-left:auto;height:2px;width:120px;flex:none;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
+.sbar .sp i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4A99E5,#3DD68C)}
+@media (max-width:700px){.sbar .sp,.sbar .st{display:none}.sbar .wrap{gap:18px;display:flex!important}.sbar button{flex:none}}
+main section{scroll-margin-top:130px}
+@media (prefers-reduced-motion:reduce){.mesh i{animation:none}}
 </style>
 </head>
 <body>
@@ -892,7 +935,7 @@ footer.site.big .legal{margin-top:36px;padding-top:22px;border-top:1px solid var
 <section id="benefits" aria-labelledby="ben-h">
 <div class="wrap">
 <div class="head"><div><p class="kicker">Benefits for all</p><h2 id="ben-h">One depot, value for everyone it touches</h2></div><p class="sub">DRIVES is designed so the school district, the utility, ratepayers and the neighbourhood all come out ahead. With WeAccel, the community helps decide which benefits matter most.</p></div>
-<div class="ben">
+<div class="ben bento">
 <article><div class="ill"><img src="img/ph_city.webp" alt="San Francisco seen from above, with the downtown skyline and the bay" loading="lazy"></div><div class="body"><h3>Bayview-Hunters Point</h3><ul><li>No diesel exhaust from the school bus fleet</li><li>A resilience hub with power, cooling and connectivity in a disaster</li><li>Green career pathways for local youth</li></ul></div></article>
 <article><div class="ill"><img src="img/ph_bus.webp" alt="An electric school bus parked at a charger" loading="lazy"></div><div class="body"><h3>Schools and fleets</h3><ul><li>Depots energized in months, not years</li><li>No stationary battery to buy: The buses are the battery</li><li>Lower charging costs and over 95% charger uptime</li></ul></div></article>
 <article><div class="ill"><img src="img/ph_canopy.webp" alt="Aerial view of school buses parked under a solar canopy at a depot" loading="lazy"></div><div class="body"><h3>PG&amp;E and ratepayers</h3><ul><li>Costly transformer and feeder upgrades deferred</li><li>30–60% lower peak grid imports at the site</li><li>Up to 150 MWh a year of V2G capacity when the grid is short</li></ul></div></article>
@@ -1249,6 +1292,28 @@ function cuRun(root){root.querySelectorAll('.cu').forEach(e=>{const to=+e.datase
 const igs=document.querySelectorAll('[data-ig]');
 if(reduce||!('IntersectionObserver' in window))igs.forEach(e=>{e.classList.add('in')});
 else{const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');cuRun(en.target);io.unobserve(en.target)}}),{threshold:.25});igs.forEach(e=>io.observe(e))}
+/* ---- best-in-class: mesh gradients + sticky section bar ---- */
+(function(){
+const mesh='<div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>';
+document.querySelectorAll('.opening,.ctaband .ctarow').forEach(e=>e.insertAdjacentHTML('afterbegin',mesh));
+const nav=document.querySelector('.nav');
+const bar=document.createElement('div');bar.className='sbar';bar.setAttribute('aria-label','On this page');bar.innerHTML='<div class="wrap"></div>';document.body.appendChild(bar);
+const W=bar.firstChild;let items=[],first=null,cur=-1;
+const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function build(){const pg=[...document.querySelectorAll('.page')].find(p=>!p.hidden);if(!pg)return;items=[];
+pg.querySelectorAll('section').forEach(sec=>{const h=sec.querySelector('.head');if(!h)return;const k=h.querySelector('.kicker');const lab=(k?k.textContent:'').replace(/^\d+\s*/,'').trim();if(!lab)return;if(!sec.id)sec.id='s-'+slug(lab);items.push({sec,lab})});
+const t=pg.querySelector('h1');const title=pg.id==='p-home'?'CEC DRIVES':(t?t.textContent.trim():'');
+W.innerHTML='<span class="st">'+title+'</span>'+items.map((x,i)=>'<button type="button" data-i="'+i+'">'+x.lab+'</button>').join('')+'<span class="sp" aria-hidden="true"><i></i></span>';
+first=items.length?items[0].sec:null;cur=-1;spy()}
+W.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const it=items[+b.dataset.i];if(it)it.sec.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+function spy(){bar.style.setProperty('--navh',nav.offsetHeight+'px');bar.style.top=nav.offsetHeight+'px';
+if(!first||items.length<2){bar.classList.remove('show');return}
+const show=first.getBoundingClientRect().top<innerHeight*.5;bar.classList.toggle('show',show);
+let a=0;items.forEach((x,i)=>{if(x.sec.getBoundingClientRect().top<innerHeight*.4)a=i});
+if(a!==cur){cur=a;W.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===a));const on=W.querySelector('button.on');if(on&&on.scrollIntoView&&innerWidth<700)W.scrollTo({left:on.offsetLeft-60,behavior:'smooth'})}
+const max=document.documentElement.scrollHeight-innerHeight;const sp=W.querySelector('.sp i');if(sp)sp.style.width=(max>0?scrollY/max*100:0)+'%'}
+addEventListener('scroll',spy,{passive:true});addEventListener('resize',spy);addEventListener('hashchange',()=>setTimeout(build,60));setTimeout(build,60);
+})();
 /* ---- silicon valley layer ---- */
 (function(){
 // nav shrink
