@@ -1199,6 +1199,20 @@ section.archsec.aur::before,section.archsec.aur::after{display:none}
 .fmlbl{font-size:15px;font-weight:600}.fmlbl em{font-style:normal;font-weight:500;color:#C9D4E0;margin-left:8px}
 .fmbox.on .fmplay{opacity:0;pointer-events:none}
 @media (max-width:800px){.film{padding:44px 0}.fmbtn{width:58px;height:58px}.fmbtn svg{width:22px;height:22px}.fmlbl{display:none}.v2c b{font-size:15px}}
+/* ===== idea: compact four-up ===== */
+.vs3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.02)}
+.v3{padding:14px 18px;display:flex;flex-direction:column;gap:3px;border-left:1px solid rgba(255,255,255,.07)}
+.v3:first-child{border-left:0}
+.v3l{font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#8EA0B4;margin-bottom:4px}
+.v3o{font-size:12.5px;color:#C9A27A;text-decoration:line-through;text-decoration-color:rgba(201,162,122,.55)}
+.v3n{font-size:19px;font-weight:600;letter-spacing:-.01em;color:#8EC1F2;line-height:1.25}
+.v3d{font-size:12px;line-height:1.45;color:#9AA7B6}
+.v3k{display:flex;gap:18px;margin:10px 0 0;font-size:11.5px;color:#8EA0B4}
+.v3k span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:0}
+.v3k .o::before{background:#C9A27A}.v3k .n::before{background:#8EC1F2}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:900px){.vs3{grid-template-columns:1fr 1fr}.v3:nth-child(3){border-left:0}.v3:nth-child(n+3){border-top:1px solid rgba(255,255,255,.07)}}
+@media (max-width:480px){.v3{padding:12px}.v3n{font-size:16px}}
 </style>
 </head>
 <body>
@@ -1305,13 +1319,13 @@ section.archsec.aur::before,section.archsec.aur::after{display:none}
 <div class="head" style="margin-bottom:20px">
 <div><p class="kicker">The idea</p><h2 id="idea-h">From grid burden to grid asset</h2><p class="sub">Fleet electrification is outpacing distribution upgrades. A grid-only depot waits for capacity and adds peak load. A DRIVES depot runs inside today’s hosting capacity, exports through V2G and islands in an outage.</p></div>
 </div>
-<div class="vs2" role="table" aria-label="Grid-only depot compared with a DRIVES V2G microgrid">
-<div class="v2h" role="row"><span role="columnheader"></span><span role="columnheader" class="o">Grid-only depot</span><span aria-hidden="true"></span><span role="columnheader" class="n">DRIVES V2G microgrid</span></div>
-<div class="v2r" role="row"><span class="v2l" role="rowheader">Interconnection</span><div class="v2c o" role="cell"><b>18–36 months</b><span>waiting for transformer and feeder upgrades, paid for by ratepayers</span></div><span class="v2a" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="v2c n" role="cell"><b>Months</b><span>UL 3141 power control keeps the site inside Flex Connect operating envelopes</span></div></div>
-<div class="v2r" role="row"><span class="v2l" role="rowheader">Grid impact</span><div class="v2c o" role="cell"><b>Adds to the peak</b><span>one-way, unmanaged charging loads local feeders</span></div><span class="v2a" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="v2c n" role="cell"><b>30–60% lower peak</b><span>bidirectional V2G (ISO 15118-20) exports when the grid is short</span></div></div>
-<div class="v2r" role="row"><span class="v2l" role="rowheader">Clean energy</span><div class="v2c o" role="cell"><b>None on site</b><span>no generation and no storage</span></div><span class="v2a" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="v2c n" role="cell"><b>250 kW + 1.5–6 MWh</b><span>solar PV and fleet storage, with at least 25% of charging energy on site</span></div></div>
-<div class="v2r" role="row"><span class="v2l" role="rowheader">Outage and security</span><div class="v2c o" role="cell"><b>Goes dark</b><span>chargers and controls are unmonitored</span></div><span class="v2a" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="v2c n" role="cell"><b>Islands as a hub</b><span>secured by SunSpec PKI, IEC 62443 segmentation and local autonomy</span></div></div>
+<div class="vs3" role="list" aria-label="Grid-only depot compared with a DRIVES V2G microgrid">
+<div class="v3" role="listitem"><span class="v3l">Interconnection</span><span class="v3o"><span class="sr">Grid-only depot: </span>18–36 months</span><b class="v3n"><span class="sr">DRIVES: </span>Months</b><span class="v3d">UL 3141 power control inside Flex Connect envelopes</span></div>
+<div class="v3" role="listitem"><span class="v3l">Peak load</span><span class="v3o"><span class="sr">Grid-only depot: </span>Adds to the peak</span><b class="v3n"><span class="sr">DRIVES: </span>30–60% lower</b><span class="v3d">Bidirectional V2G (ISO 15118-20) exports when the grid is short</span></div>
+<div class="v3" role="listitem"><span class="v3l">Clean energy</span><span class="v3o"><span class="sr">Grid-only depot: </span>None on site</span><b class="v3n"><span class="sr">DRIVES: </span>250 kW + 1.5–6 MWh</b><span class="v3d">Solar PV and fleet storage, at least 25% of charging energy on site</span></div>
+<div class="v3" role="listitem"><span class="v3l">Outage</span><span class="v3o"><span class="sr">Grid-only depot: </span>Goes dark</span><b class="v3n"><span class="sr">DRIVES: </span>Islands as a hub</b><span class="v3d">SunSpec PKI, IEC 62443 segmentation and local autonomy</span></div>
 </div>
+<p class="v3k"><span class="o">Grid-only depot</span><span class="n">DRIVES V2G microgrid</span></p>
 </div>
 </section>
 <section id="deliver" style="background:var(--stage-2)" aria-labelledby="dl-h">
