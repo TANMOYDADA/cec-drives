@@ -1503,6 +1503,29 @@ button.nlink{background:none!important;border:0!important;padding:0!important;fo
 .pxn.d{background:linear-gradient(135deg,#1E4D80,#2A78C2);color:#fff;font-weight:700;letter-spacing:.06em;font-size:13px}
 @media (max-width:1100px){.pex{grid-template-columns:1fr}.pxtabs{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid rgba(255,255,255,.07)}.pxtabs button{flex:none;border-bottom:0;border-right:1px solid rgba(255,255,255,.06)}.pxtabs button[aria-selected="true"]::before{left:0;right:0;top:auto;bottom:0;width:auto;height:2px}}
 @media (max-width:760px){.pxp{grid-template-columns:1fr;padding:18px;gap:14px}.pxm svg{display:none}.pxm .pxn{height:34px;font-size:12px}}
+/* ===== community: listening loop ===== */
+.loop3{display:grid;grid-template-columns:minmax(0,1.15fr) 28px minmax(0,1fr) 28px minmax(0,1fr);align-items:stretch;row-gap:4px}
+.loop3 article{position:relative;padding:16px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);overflow:hidden}
+.loop3 article::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--c)}
+.lk3{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.lk3 span{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.lk3 small{font-size:11.5px;color:#6F8196}
+.loop3 h3{margin:0 0 10px;font-size:16px;font-weight:600;color:#fff}
+.loop3 ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.loop3 li{position:relative;padding-left:16px;font-size:13px;line-height:1.45;color:#C9D4E0}
+.loop3 li::before{content:"";position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.lt4{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.lt4>div{padding:8px 10px;border-radius:9px;background:color-mix(in srgb,var(--c) 8%,transparent);border:1px solid color-mix(in srgb,var(--c) 25%,transparent)}
+.lt4 b{display:block;font-size:12.5px;color:#fff;font-weight:600}
+.lt4 span{display:block;font-size:11.5px;line-height:1.4;color:#9AA7B6}
+.la3{display:grid;place-items:center}
+.la3 svg{width:20px;height:20px;fill:none;stroke:#5E6E80;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lret{grid-column:1/-1;position:relative;height:40px;margin:0 9% 0 8%}
+.lret svg{position:absolute;inset:0 0 auto;width:100%;height:22px;overflow:visible}
+.lret path{fill:none;stroke:#5E6E80;stroke-width:1.4;stroke-dasharray:4 5;vector-effect:non-scaling-stroke}
+.lret span{position:absolute;left:50%;top:20px;transform:translateX(-50%);padding:0 12px;font-size:11.5px;color:#8EA0B4;white-space:nowrap}
+@media (max-width:1000px){.loop3{grid-template-columns:1fr;row-gap:8px}.la3{transform:rotate(90deg);height:20px}.lret{display:none}}
+@media (max-width:480px){.lt4{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1649,13 +1672,16 @@ button.nlink{background:none!important;border:0!important;padding:0!important;fo
 <section aria-labelledby="dc-h">
 <div class="wrap">
 <div class="head"><div><p class="kicker">Community first</p><h2 id="dc-h">We start by listening</h2></div><p class="sub">Led by WeAccel, community engagement brings residents, schools and local organizations into the project, including the Association of Ramaytush Ohlone. Discovery runs as a loop, so what is heard keeps shaping what is built.</p></div>
-<div class="lsn" data-ig>
-<div class="cyc"><svg viewBox="0 0 400 400" aria-hidden="true"><defs><marker id="cah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#4A99E5"/></marker></defs><circle cx="200" cy="200" r="140" class="cr"/><path class="ca" d="M238.6,65.4 A140,140 0 0 1 334.6,161.4" marker-end="url(#cah)"/><path class="ca" d="M334.6,238.6 A140,140 0 0 1 238.6,334.6" marker-end="url(#cah)"/><path class="ca" d="M161.4,334.6 A140,140 0 0 1 65.4,238.6" marker-end="url(#cah)"/><path class="ca" d="M65.4,161.4 A140,140 0 0 1 161.4,65.4" marker-end="url(#cah)"/><circle cx="200" cy="200" r="70" class="cc"/></svg><div class="cmid"><b>WeAccel</b><span>Discovery</span></div><div class="cn cn-top"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3C14.7 3 13.5 3.5 12 5c-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg></span><b>Priorities</b><span>What the neighbourhood needs most from the hub</span></div><div class="cn cn-right"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3M12 9v4M12 17h.01"/></svg></span><b>Concerns</b><span>Safety, noise, traffic, privacy and cost</span></div><div class="cn cn-bottom"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.4-2-6.5-4-8a5 5 0 0 0-.5-8.3"/></svg></span><b>Resources</b><span>Local partners, shelters and networks</span></div><div class="cn cn-left"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v4M16.2 7.8l2.9-2.9M18 12h4M16.2 16.2l2.9 2.9M12 18v4M4.9 19.1l2.9-2.9M2 12h4M4.9 4.9l2.9 2.9"/></svg></span><b>Aspirations</b><span>Jobs, training and a cleaner future</span></div></div>
-<div class="two">
-<article><span class="k">The project brings</span><h3>What DRIVES will demonstrate</h3><ul><li>A school bus depot that cuts its peak grid demand by 30–60%</li><li>Electric school buses working as the depot’s battery</li><li>A microgrid that keeps running, securely, when the grid goes down</li><li>Results measured over a full year and shared openly</li></ul></article>
-<div class="swap" aria-hidden="true"><i></i><span>⇄</span><i></i></div>
-<article class="hl"><span class="k">The community shapes</span><h3>What residents help decide</h3><ul><li>Which hub services matter most in an emergency</li><li>How residents learn about and reach the hub</li><li>Training and career pathways for local young people</li><li>How progress is shared and feedback gathered</li></ul></article>
-</div>
+<div class="loop3">
+<article style="--c:#F2B23A"><div class="lk3"><span>Listen</span><small>WeAccel discovery</small></div><h3>What we hear</h3>
+<div class="lt4"><div><b>Priorities</b><span>What the neighbourhood needs most from the hub</span></div><div><b>Concerns</b><span>Safety, noise, traffic, privacy and cost</span></div><div><b>Aspirations</b><span>Jobs, training and a cleaner future</span></div><div><b>Resources</b><span>Local partners, shelters and networks</span></div></div></article>
+<span class="la3" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></span>
+<article style="--c:#3DD68C"><div class="lk3"><span>Decide</span><small>Residents and partners</small></div><h3>What residents help shape</h3>
+<ul><li>Which hub services matter most in an emergency</li><li>How residents learn about and reach the hub</li><li>Training and career pathways for local young people</li><li>How progress is shared and feedback gathered</li></ul></article>
+<span class="la3" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5"/></svg></span>
+<article style="--c:#4A99E5"><div class="lk3"><span>Deliver</span><small>The DRIVES project</small></div><h3>What DRIVES will demonstrate</h3>
+<ul><li>A school bus depot that cuts its peak grid demand by 30–60%</li><li>Electric school buses working as the depot’s battery</li><li>A microgrid that keeps running, securely, when the grid goes down</li><li>Results measured over a full year and shared openly</li></ul></article>
+<div class="lret" aria-hidden="true"><svg viewBox="0 0 1000 30" preserveAspectRatio="none"><path d="M995 2v14H5V2"/></svg><span>Report back, then listen again</span></div>
 </div>
 </div>
 </section>
