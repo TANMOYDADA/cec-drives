@@ -199,7 +199,7 @@ h1,h2{text-wrap:pretty}
 .day .pl{fill:none;stroke:#fff;stroke-width:2.2;stroke-linejoin:round;opacity:.85;stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 2s ease .4s}
 .in .day .pl{stroke-dashoffset:0}
 .day .anl{font-size:13px;font-weight:700;text-anchor:middle}
-@media (max-width:700px){.dayk em{margin-left:0;width:100%}.dayfig{padding:14px 10px 4px}.dayscr{overflow-x:auto;-webkit-overflow-scrolling:touch}.dayscr .day{min-width:760px}.dayk em::after{content:" · Swipe to see the full day"}.didf{overflow-x:auto}.did{min-width:640px}}
+@media (max-width:700px){.dayk em{margin-left:0;width:100%}.dayfig{padding:14px 10px 4px}.dayscr{overflow-x:auto;-webkit-overflow-scrolling:touch}.dayscr .day{min-width:760px}.dayk em::after{content:""}.didf{overflow-x:auto}.did{min-width:640px}}
 .cy2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
 .didf{margin:0;border-radius:18px;background:radial-gradient(circle at 50% 50%,rgba(74,153,229,.1),transparent 60%),var(--card);border:1px solid var(--line);padding:10px}
 .did{width:100%;height:auto;display:block;font-family:var(--f)}
@@ -1361,6 +1361,37 @@ footer.site.big .wrap > *{margin-top:0}
 }
 @media (max-width:700px){main section.aur{padding-top:22px!important;padding-bottom:22px!important}}
 footer.site .legal,footer.site.big .legal{border-top:0!important;margin-top:18px!important;padding-top:0!important}
+/* ===== responsive pass ===== */
+button.nlink{background:none!important;border:0!important;padding:0!important;font:inherit;color:inherit;cursor:pointer;text-align:left;width:auto!important}
+.layers li{grid-template-columns:10px minmax(0,1fr)!important;gap:14px!important;align-items:start!important}
+.layers .n{width:10px!important;height:10px!important;min-width:10px!important;border-radius:50%!important;padding:0!important;margin-top:6px;font-size:0!important}
+@media (max-width:900px){
+.join .wrap{grid-template-columns:minmax(0,1fr)!important}
+.join form{width:100%;box-sizing:border-box}
+.join form input,.join form select,.join form button{width:100%;max-width:100%;box-sizing:border-box}
+.cy2{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+.didf{overflow:hidden!important}.did{width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important}
+}
+@media (max-width:700px){
+/* benefits: photo on top, text below */
+.ben.bento article{display:flex!important;flex-direction:column;min-height:0!important}
+.ben.bento article .ill{position:relative!important;inset:auto!important;height:150px!important;flex:none}
+.ben.bento article .ill img{width:100%;height:100%;object-fit:cover}
+.ben.bento article .body{position:relative!important;inset:auto!important;background:var(--card,#0B1018)!important;padding:14px 16px!important}
+.ben.bento article .ill::after{display:none!important}
+/* day chart fits without sideways scrolling */
+.dayscr{overflow:visible!important}.dayscr .day{min-width:0!important}
+/* home partner cards stack */
+.prc{grid-template-columns:minmax(0,1fr)!important;row-gap:6px!important}
+.prc .prl{grid-row:auto!important;grid-column:1!important}
+.prc .prr,.prc .prd{grid-column:1!important}
+.prc.prime{grid-template-columns:minmax(0,1fr)!important}
+/* milestones: compact rows */
+.ms li{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:10px;padding:10px 14px!important}
+.ms li .st{grid-row:1}.ms li b{font-size:14px}.ms li small{text-align:right;white-space:nowrap}
+/* page header: keep text clear of the photo's busy parts */
+.pband .pbig{font-size:26px!important}
+}
 </style>
 </head>
 <body>
@@ -1574,10 +1605,10 @@ footer.site .legal,footer.site.big .legal{border-top:0!important;margin-top:18px
 <figure class="didf"><svg viewBox="0 0 820 560" class="did" role="img" aria-label="Four defensive layers around the microgrid controls: SunSpec PKI, IEC 62443 segmentation, power-aware detection and local autonomy, stopping five kinds of attack at the edge."><circle cx="410" cy="280" r="158" class="rg" style="stroke:#1E4D80;transition-delay:0.45s"/><path id="rp0" d="M252.0,280.0 A158,158 0 0 1 568.0,280.0" fill="none"/><text class="rgt"><textPath href="#rp0" startOffset="50%">SunSpec PKI</textPath></text><circle cx="410" cy="280" r="126" class="rg" style="stroke:#1F5F9E;transition-delay:0.30s"/><path id="rp1" d="M284.0,280.0 A126,126 0 0 1 536.0,280.0" fill="none"/><text class="rgt"><textPath href="#rp1" startOffset="50%">IEC 62443 segmentation</textPath></text><circle cx="410" cy="280" r="94" class="rg" style="stroke:#2A78C2;transition-delay:0.15s"/><path id="rp2" d="M316.0,280.0 A94,94 0 0 1 504.0,280.0" fill="none"/><text class="rgt"><textPath href="#rp2" startOffset="50%">Power-aware detection</textPath></text><circle cx="410" cy="280" r="62" class="rg" style="stroke:#3D90DD;transition-delay:0.00s"/><path id="rp3" d="M348.0,280.0 A62,62 0 0 1 472.0,280.0" fill="none"/><text class="rgt"><textPath href="#rp3" startOffset="50%">Local autonomy</textPath></text><circle cx="410" cy="280" r="40" class="core"/><text x="410" y="277" class="cot">Microgrid</text><text x="410" y="293" class="cot">controls</text><line x1="410.0" y1="30.0" x2="410.0" y2="98.0" class="ta" style="animation-delay:0.0s"/><g transform="translate(410.0,106.0)" class="tx2" style="animation-delay:0.0s"><circle r="9"/><path d="M-4-4 4 4M4-4-4 4"/></g><text x="410.0" y="10.0" text-anchor="middle" class="tl">Cloud account takeover</text><line x1="647.8" y1="202.7" x2="583.1" y2="223.8" class="ta" style="animation-delay:0.3s"/><g transform="translate(575.5,226.2)" class="tx2" style="animation-delay:0.3s"><circle r="9"/><path d="M-4-4 4 4M4-4-4 4"/></g><text x="659.2" y="204.0" text-anchor="start" class="tl">Malicious setpoints</text><line x1="556.9" y1="482.3" x2="517.0" y2="427.2" class="ta" style="animation-delay:0.6s"/><g transform="translate(512.3,420.8)" class="tx2" style="animation-delay:0.6s"><circle r="9"/><path d="M-4-4 4 4M4-4-4 4"/></g><text x="564.0" y="508.0" text-anchor="start" class="tl">Firmware tampering</text><line x1="263.1" y1="482.3" x2="303.0" y2="427.2" class="ta" style="animation-delay:0.9s"/><g transform="translate(307.7,420.8)" class="tx2" style="animation-delay:0.9s"><circle r="9"/><path d="M-4-4 4 4M4-4-4 4"/></g><text x="256.0" y="508.0" text-anchor="end" class="tl">Supply-chain implants</text><line x1="172.2" y1="202.7" x2="236.9" y2="223.8" class="ta" style="animation-delay:1.2s"/><g transform="translate(244.5,226.2)" class="tx2" style="animation-delay:1.2s"><circle r="9"/><path d="M-4-4 4 4M4-4-4 4"/></g><text x="160.8" y="204.0" text-anchor="end" class="tl">Insecure APIs and apps</text></svg></figure>
 <div>
 <ol class="layers">
-<li><span class="n" style="background:#1E4D80">1</span><div><b>SunSpec PKI</b><span>Every IEEE 2030.5 message carries a trusted certificate and is authenticated.</span></div></li>
-<li><span class="n" style="background:#1F5F9E">2</span><div><b>IEC 62443 segmentation</b><span>Every charger is walled off, so a compromised device can’t spread to the controls.</span></div></li>
-<li><span class="n" style="background:#2A78C2">3</span><div><b>Power-aware detection</b><span>Network traffic is checked against electrical measurements to catch malicious commands.</span></div></li>
-<li><span class="n" style="background:#3D90DD">4</span><div><b>Local autonomy</b><span>The edge controller keeps the microgrid running and within limits, even if the internet is cut.</span></div></li>
+<li><span class="n" style="background:#1E4D80"></span><div><b>SunSpec PKI</b><span>Every IEEE 2030.5 message carries a trusted certificate and is authenticated.</span></div></li>
+<li><span class="n" style="background:#1F5F9E"></span><div><b>IEC 62443 segmentation</b><span>Every charger is walled off, so a compromised device can’t spread to the controls.</span></div></li>
+<li><span class="n" style="background:#2A78C2"></span><div><b>Power-aware detection</b><span>Network traffic is checked against electrical measurements to catch malicious commands.</span></div></li>
+<li><span class="n" style="background:#3D90DD"></span><div><b>Local autonomy</b><span>The edge controller keeps the microgrid running and within limits, even if the internet is cut.</span></div></li>
 </ol>
 <p class="pat">DERSec’s cyber-physical detection is patented: U.S. 11,388,178 and 11,831,662.</p>
 </div>
