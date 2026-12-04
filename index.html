@@ -1405,8 +1405,11 @@ button.nlink{background:none!important;border:0!important;padding:0!important;fo
 /* ===== film: header above, full frame below ===== */
 @media (min-width:1000px){
 .film .wrap{display:block!important}
-.film .head{margin:0 0 16px!important}
-.film .fmbox{aspect-ratio:16/9!important;height:auto!important;width:100%;margin:0!important;max-width:none!important}
+.film .wrap{--fw:min(100%,calc((100svh - 262px) * 16 / 9))}
+.film .head{margin:0 auto 14px!important;width:var(--fw)}
+.film .head .sub{max-width:none}
+.film .fmbox{aspect-ratio:16/9!important;height:auto!important;width:var(--fw);margin:0 auto!important;max-width:none!important}
+.film{padding-top:22px!important;padding-bottom:22px!important}
 .film .fmbox video{object-fit:contain;background:#000}
 }
 }
@@ -1520,11 +1523,11 @@ button.nlink{background:none!important;border:0!important;padding:0!important;fo
 <section class="film" id="film" aria-labelledby="fm-h">
 <div class="wrap">
 <div class="head" style="margin-bottom:20px">
-<div><p class="kicker">See it in action</p><h2 id="fm-h">When the lights go out, the depot stays on</h2><p class="sub">Two minutes on how a school bus depot becomes a community resilience hub when disaster hits California.</p></div>
+<div><p class="kicker">See it in action</p><h2 id="fm-h">When the lights go out, the depot stays on</h2><p class="sub">How a school bus depot becomes a community resilience hub when disaster hits California.</p></div>
 </div>
 <div class="fmbox">
 <video id="fmv" preload="none" playsinline poster="img/film_poster.webp" aria-label="The DRIVES story: A community resilience hub on the worst day"><source src="media/launch.mp4" type="video/mp4"></video>
-<button type="button" class="fmplay" id="fmplay" aria-label="Play the DRIVES story"><span class="fmbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="fmlbl">Watch the story <em>2:00</em></span></button>
+<button type="button" class="fmplay" id="fmplay" aria-label="Play the DRIVES story"><span class="fmbtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="fmlbl">Watch the story</span></button>
 </div>
 </div>
 </section>
