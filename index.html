@@ -97,6 +97,132 @@ h1,h2{text-wrap:pretty}
 .flist b{font-weight:700;color:#fff}.flist span{display:block;color:var(--c,#9AA6B5);margin-top:3px}
 @media (max-width:760px){.fstage{aspect-ratio:16/10.5}.hc{display:none}.flist{display:grid}.fclk{font-size:22px}.fname{font-size:13px}.fhead{left:14px;top:10px}.fnote{font-size:10px}.hs>i{width:14px;height:14px;left:-7px;top:-7px}.fp{stroke-width:3.5}}
 @media (prefers-reduced-motion:reduce){.fp,.hs.on>i{animation:none}.fimg{transition:opacity .3s}}
+/* ===== infographics ===== */
+.numband{padding:34px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(74,153,229,.06),transparent)}
+.nbg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+.nb{display:flex;flex-direction:column;gap:4px;padding:6px 22px;border-left:1px solid var(--line)}
+.nb:first-child{border-left:0;padding-left:0}
+.nbi{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(74,153,229,.12);color:var(--blue-2);margin-bottom:8px}
+.nbi svg,.ti svg,.ci svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nb b{font-size:clamp(26px,2.3vw,34px);font-weight:800;line-height:1.05;color:#fff;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nbl{font-size:14px;font-weight:600;color:var(--ink)}.nbs{font-size:12.5px;color:var(--ink-3);line-height:1.4}
+@media (max-width:1100px){.nbg{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:26px}.nb:nth-child(4){border-left:0;padding-left:0}}
+@media (max-width:600px){.nbg{grid-template-columns:repeat(2,minmax(0,1fr))}.nb:nth-child(odd){border-left:0;padding-left:0}.nb:nth-child(4){border-left:1px solid var(--line);padding-left:22px}.nb{padding:4px 14px}}
+.gauges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.gauges article{padding:24px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;align-items:flex-start}
+.gauges h3{margin:16px 0 6px;font-size:17px}.gauges p{margin:0;font-size:14px;color:var(--ink-2);line-height:1.5}
+.gauge{position:relative;width:132px;height:132px}
+.gauge.big{width:190px;height:190px}
+.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gauge>b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.gauge.big>b{font-size:30px}.gauge>b small{font-size:12px;font-weight:600;color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase}
+.gt{fill:none;stroke:#1B2533;stroke-width:11}
+.gv{fill:none;stroke-width:11;stroke-linecap:butt;stroke-dasharray:0 400;transition:stroke-dasharray 1.6s cubic-bezier(.2,.7,.2,1)}
+.gv.lt{opacity:.35}
+.in .gv{stroke-dasharray:var(--len) 400}
+.gm{fill:none;stroke:#3DD68C;stroke-width:11;opacity:.12;transition:opacity .3s}
+.in .gm{opacity:1}
+.gks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:auto;padding-top:14px;font-size:12px;color:var(--ink-3)}
+.gkey i,.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media (max-width:1000px){.gauges{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.gauges{grid-template-columns:minmax(0,1fr)}.gauges article{display:grid;grid-template-columns:110px minmax(0,1fr);column-gap:18px;align-items:center}.gauges .gauge{width:110px;height:110px;grid-row:1/4}.gauges h3{margin:0 0 4px}.gauges .gks{grid-column:1/-1}.gauge>b{font-size:20px}}
+.tline2 .tbar{display:flex;align-items:center;gap:14px;margin:4px 0 26px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.tbar i{flex:1;height:4px;border-radius:2px;background:linear-gradient(90deg,#E5484D,#FF9F43,#F2B23A,#3DD68C,#4A99E5);transform:scaleX(0);transform-origin:left;transition:transform 1.6s ease}
+.in .tbar i{transform:scaleX(1)}
+.tb0{color:#FF8A8D}.tb1{color:#9BE8C2}
+.tline2 ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;counter-reset:t}
+.tline2 li{position:relative;padding:20px 18px 22px;border-radius:16px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--c);opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.in.tline2 li,.tline2.in li{opacity:1;transform:none}
+.tline2 li:not(:last-child)::after{content:"";position:absolute;right:-12px;top:38px;width:10px;height:10px;border-top:2px solid var(--line);border-right:2px solid var(--line);transform:rotate(45deg);z-index:1}
+.tn{position:absolute;right:16px;top:14px;font-size:28px;font-weight:800;color:rgba(255,255,255,.08)}
+.ti{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);margin-bottom:14px}
+.tk{display:block;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.tline2 h3{margin:6px 0 8px;font-size:16.5px}.tline2 p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+@media (max-width:1180px){.tline2 ol{grid-template-columns:repeat(3,minmax(0,1fr))}.tline2 li:nth-child(3)::after{display:none}}
+@media (max-width:640px){.tline2 ol{grid-template-columns:minmax(0,1fr)}.tline2 li::after{display:none}.tline2 li{border-top:1px solid var(--line);border-left:3px solid var(--c)}.tline2 .tbar{flex-wrap:wrap}.tbar i{order:3;flex-basis:100%}}
+.edg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.edg article{padding:26px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.edn{font-size:clamp(40px,4vw,56px);font-weight:800;line-height:1;color:var(--c);letter-spacing:-.03em}
+.eds{font-size:14px;font-weight:600;color:var(--ink);margin-top:6px}
+.edg h3{margin:18px 0 6px;font-size:17px}.edg p{margin:0 0 18px;font-size:14px;color:var(--ink-2);line-height:1.55}
+.edv{margin-top:auto;display:grid;gap:8px}
+.edb{position:relative;display:block;font-size:12px;color:#fff;font-weight:600;padding:6px 10px;z-index:0}
+.edb::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--c);border-radius:6px;z-index:-1;opacity:.85;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.in .edb::before{width:max(var(--w),6px)}
+.edp{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600}
+.edp span{padding:6px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent);color:var(--ink)}
+.edp i{flex:1;height:2px;background:linear-gradient(90deg,var(--c),transparent);min-width:10px}
+@media (max-width:900px){.edg{grid-template-columns:minmax(0,1fr)}}
+.lsn{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:40px;align-items:center}
+.cyc{position:relative;width:100%;max-width:440px;aspect-ratio:1;margin:0 auto}
+.cyc>svg{position:absolute;inset:0;width:100%;height:100%}
+.cr{fill:none;stroke:#1B2533;stroke-width:2}
+.ca{fill:none;stroke:#4A99E5;stroke-width:2.5;stroke-dasharray:200;stroke-dashoffset:200;transition:stroke-dashoffset 1.2s ease}
+.in .ca{stroke-dashoffset:0}
+.cc{fill:rgba(74,153,229,.1);stroke:rgba(74,153,229,.5);stroke-width:1.5}
+.cmid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}
+.cmid b{display:block;font-size:17px;color:#fff}.cmid span{font-size:12px;color:var(--blue-2);letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.cn{position:absolute;width:150px;text-align:center;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 10px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.cn-top{left:50%;top:15%}.cn-right{left:85%;top:50%}.cn-bottom{left:50%;top:85%}.cn-left{left:15%;top:50%}
+.ci{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(74,153,229,.14);color:var(--blue-2);margin-bottom:4px}
+.cn b{font-size:14.5px;color:#fff}.cn>span:last-child{font-size:12px;color:var(--ink-2);line-height:1.35}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:stretch;gap:0}
+.two article{padding:22px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.two article.hl{border-color:rgba(242,178,58,.45);background:rgba(242,178,58,.05)}
+.two .k{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.two .hl .k{color:var(--amber)}
+.two h3{margin:6px 0 10px;font-size:16.5px}
+.two ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14px;color:var(--ink-2)}
+.swap{display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink-3);font-size:20px}
+.swap i{flex:1;width:1px;background:var(--line)}
+@media (max-width:1100px){.lsn{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.swap{flex-direction:row;height:36px}.swap i{height:1px;width:auto}.cn{width:118px;padding:8px}.cn>span:last-child{display:none}}
+.flow4{position:relative}
+.flow4 .rc{position:relative}
+@media (min-width:1000px){.flow4 .rc:not(:last-child)::after{content:"";position:absolute;right:-13px;top:44px;width:12px;height:12px;border-top:2px solid var(--blue);border-right:2px solid var(--blue);transform:rotate(45deg);z-index:2;background:none}}
+.dayfig{margin:0;padding:18px 20px 8px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.dayk{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:12.5px;color:var(--ink-2);margin-bottom:6px}
+.dayk em{margin-left:auto;font-style:normal;color:var(--ink-3)}
+.dayk i.pr{width:34px;background:linear-gradient(90deg,#4A99E5,#F2B23A,#E5484D)}
+.day .ps{opacity:0;transition:opacity .5s}.in .day .ps{opacity:1}
+.dayk i.rt2{background:repeating-linear-gradient(135deg,rgba(255,255,255,.18) 0 3px,transparent 3px 6px);border:1px solid rgba(255,255,255,.2)}
+.day{width:100%;height:auto;display:block;font-family:var(--f)}
+.day .gl{stroke:#1B2533;stroke-width:1}
+.day .zl{stroke:#5A6676;stroke-width:1.5}
+.day .tx{fill:var(--ink-3);font-size:12px;text-anchor:middle}
+.day .ty{fill:var(--ink-3);font-size:11px;text-anchor:end}
+.day .rt{fill:rgba(255,255,255,.035)}
+.day .rtl{fill:var(--ink-3);font-size:11px;text-anchor:middle}
+.day .cb{transform-box:fill-box;transform:scaleY(0);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.day .cb.up{transform-origin:bottom}.day .cb.dn{transform-origin:top}
+.in .day .cb{transform:scaleY(1)}
+.day .pl{fill:none;stroke:#fff;stroke-width:2.2;stroke-linejoin:round;opacity:.85;stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 2s ease .4s}
+.in .day .pl{stroke-dashoffset:0}
+.day .anl{font-size:13px;font-weight:700;text-anchor:middle}
+@media (max-width:700px){.dayk em{margin-left:0;width:100%}.dayfig{padding:14px 10px 4px}.dayscr{overflow-x:auto;-webkit-overflow-scrolling:touch}.dayscr .day{min-width:760px}.dayk em::after{content:" · Swipe to see the full day"}.didf{overflow-x:auto}.did{min-width:640px}}
+.cy2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+.didf{margin:0;border-radius:18px;background:radial-gradient(circle at 50% 50%,rgba(74,153,229,.1),transparent 60%),var(--card);border:1px solid var(--line);padding:10px}
+.did{width:100%;height:auto;display:block;font-family:var(--f)}
+.rg{fill:none;stroke-width:28;opacity:0;transition:opacity .6s}
+.in .rg{opacity:1}
+.rgt{fill:#fff;font-size:12.5px;font-weight:700;text-anchor:middle;dominant-baseline:central;letter-spacing:.02em}
+.core{fill:#3DD68C;opacity:.95}
+.cot{fill:#04140C;font-size:12px;font-weight:800;text-anchor:middle}
+.ta{stroke:#E5484D;stroke-width:2;stroke-dasharray:6 6;animation:tflow 1.2s linear infinite}
+@keyframes tflow{to{stroke-dashoffset:-24}}
+.tx2 circle{fill:#2A0F12;stroke:#E5484D;stroke-width:2}.tx2 path{stroke:#FF8A8D;stroke-width:2;stroke-linecap:round}
+.tx2{animation:tpulse 2.4s ease-in-out infinite}
+@keyframes tpulse{0%,100%{opacity:.75}50%{opacity:1}}
+.tl{fill:#FFB3B5;font-size:13px;font-weight:600}
+.pat{margin:14px 0 0;font-size:13px;color:var(--ink-3)}
+@media (max-width:1000px){.cy2{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.ta,.tx2{animation:none}}
+.budg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.dnt{display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 26px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.dl2{display:grid;gap:6px;font-size:13px;color:var(--ink-2)}
+.dl2 i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+.dl2 b{color:#fff;margin-right:4px}
+@media (max-width:800px){.budg{grid-template-columns:minmax(0,1fr)}}
 /* SYMPHONY-style explorer panel */
 #depot{align-items:start}.gxleft{display:flex;flex-direction:column;gap:14px;min-width:0}
 .prompt{margin:0 0 18px;padding:12px 16px;border-radius:12px;border:1px dashed rgba(74,153,229,.45);background:rgba(74,153,229,.06);color:var(--blue-2);font-size:15px;max-width:none}
@@ -596,6 +722,9 @@ footer.site img{height:24px;width:auto;vertical-align:middle;margin-left:6px}
 </div>
 </div>
 </section>
+<section class="numband" aria-label="CEC DRIVES in numbers" data-ig>
+<div class="wrap"><div class="nbg"><div class="nb"><span class="nbi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><b><span class="cu" data-to="5.47" data-dec="2" data-pre="$" data-suf="M">$5.47M</span></b><span class="nbl">Total investment</span><span class="nbs">$3.75M CEC + $1.72M partner match</span></div><div class="nb"><span class="nbi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg></span><b><span class="cu" data-to="30" data-dec="0" data-pre="" data-suf="">30</span></b><span class="nbl">V2G DC fast chargers</span><span class="nbs">Bidirectional, OCPP 2.0.1, ISO 15118-20</span></div><div class="nb"><span class="nbi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><b><span class="cu" data-to="250" data-dec="0" data-pre="" data-suf=" kW">250 kW</span></b><span class="nbl">On-site solar PV</span><span class="nbs">AC-coupled canopy over the bus bays</span></div><div class="nb"><span class="nbi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2M6 10v4M10 10v4M14 10v4"/></svg></span><b><span class="cu" data-to="6" data-dec="0" data-pre="1.5–" data-suf=" MWh">1.5–6 MWh</span></b><span class="nbl">Fleet storage</span><span class="nbs">150–200 kWh in every bus</span></div><div class="nb"><span class="nbi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 7 22M12 2l5 20M5 8h14M6 14h12M9 15l6 6M15 15l-6 6"/></svg></span><b><span class="cu" data-to="150" data-dec="0" data-pre="" data-suf=" MWh">150 MWh</span></b><span class="nbl">V2G capacity a year</span><span class="nbs">Dispatchable at grid scarcity</span></div><div class="nb"><span class="nbi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><b><span class="cu" data-to="4" data-dec="0" data-pre="" data-suf=" years">4 years</span></b><span class="nbl">Aug 2026 – Aug 2030</span><span class="nbs">Including 12 months of field data</span></div></div></div>
+</section>
 <section id="benefits" aria-labelledby="ben-h">
 <div class="wrap">
 <div class="head"><div><p class="kicker">Benefits for all</p><h2 id="ben-h">One depot, value for everyone it touches</h2></div><p class="sub">DRIVES is designed so the school district, the utility, ratepayers and the neighbourhood all come out ahead. With WeAccel, the community helps decide which benefits matter most.</p></div>
@@ -638,12 +767,7 @@ footer.site img{height:24px;width:auto;vertical-align:middle;margin-left:6px}
 <section id="deliver" style="background:var(--stage-2)" aria-labelledby="dl-h">
 <div class="wrap">
 <div class="head"><div><p class="kicker">What we will deliver</p><h2 id="dl-h">What the demonstration must prove</h2></div><p class="sub">The California Energy Commission set four measurable targets. Results are checked against a digital twin and a business-as-usual baseline.</p></div>
-<div class="tg">
-<article><b>30–60%</b><h3>Peak load reduction</h3><div class="meter" aria-hidden="true"><u class="lt" style="left:0;width:30%"></u><u style="left:30%;width:30%"></u><s style="left:30%"></s></div><p>Using V2G buses and on-site energy at peak times.</p></article>
-<article><b>≥25%</b><h3>On-site energy share</h3><div class="meter" aria-hidden="true"><u style="left:0;width:25%"></u><s style="left:25%"></s></div><p>Of all charging energy comes from the depot itself.</p></article>
-<article><b>&gt;95%</b><h3>Charger uptime</h3><div class="meter" aria-hidden="true"><u style="left:0;width:95%"></u><s style="left:95%"></s></div><p>Across daily school operations, so routes always run.</p></article>
-<article><b>12 months</b><h3>Field measurement</h3><div class="months" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Continuous data through every season of the school year.</p></article>
-</div>
+<div class="gauges" data-ig><article><div class="gauge"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="gt"/><circle cx="60" cy="60" r="50" class="gv lt" style="--len:94.2px;stroke-dashoffset:-94.2;stroke:#FF9F43"/><circle cx="60" cy="60" r="50" class="gv" style="--len:94.2px;stroke-dashoffset:0.0;stroke:#FF9F43"/></svg><b>30–60%</b></div><h3>Peak load reduction</h3><p>Cut in peak grid import, using V2G buses and on-site energy at peak times.</p><div class="gks"><span class="gkey"><i style="background:#FF9F43"></i>Floor 30%</span><span class="gkey"><i style="background:#FF9F43;opacity:.4"></i>Stretch to 60%</span></div></article><article><div class="gauge"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="gt"/><circle cx="60" cy="60" r="50" class="gv" style="--len:78.5px;stroke-dashoffset:0.0;stroke:#F2B23A"/></svg><b>≥25%</b></div><h3>On-site energy share</h3><p>Of all charging energy comes from the depot itself: Solar and stored energy.</p><div class="gks"><span class="gkey"><i style="background:#F2B23A"></i>At least a quarter</span></div></article><article><div class="gauge"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="gt"/><circle cx="60" cy="60" r="50" class="gv" style="--len:298.5px;stroke-dashoffset:0.0;stroke:#4A99E5"/></svg><b>&gt;95%</b></div><h3>Charger uptime</h3><p>Across daily school operations, so every route still runs.</p><div class="gks"><span class="gkey"><i style="background:#4A99E5"></i>Fewer than 1 in 20 hours down</span></div></article><article><div class="gauge"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="gt" style="stroke:transparent"/><path class="gm" style="transition-delay:0.00s" d="M61.7,10.0 A50,50 0 0 1 83.5,15.9"/><path class="gm" style="transition-delay:0.09s" d="M86.5,17.6 A50,50 0 0 1 102.4,33.5"/><path class="gm" style="transition-delay:0.18s" d="M104.1,36.5 A50,50 0 0 1 110.0,58.3"/><path class="gm" style="transition-delay:0.27s" d="M110.0,61.7 A50,50 0 0 1 104.1,83.5"/><path class="gm" style="transition-delay:0.36s" d="M102.4,86.5 A50,50 0 0 1 86.5,102.4"/><path class="gm" style="transition-delay:0.45s" d="M83.5,104.1 A50,50 0 0 1 61.7,110.0"/><path class="gm" style="transition-delay:0.54s" d="M58.3,110.0 A50,50 0 0 1 36.5,104.1"/><path class="gm" style="transition-delay:0.63s" d="M33.5,102.4 A50,50 0 0 1 17.6,86.5"/><path class="gm" style="transition-delay:0.72s" d="M15.9,83.5 A50,50 0 0 1 10.0,61.7"/><path class="gm" style="transition-delay:0.81s" d="M10.0,58.3 A50,50 0 0 1 15.9,36.5"/><path class="gm" style="transition-delay:0.90s" d="M17.6,33.5 A50,50 0 0 1 33.5,17.6"/><path class="gm" style="transition-delay:0.99s" d="M36.5,15.9 A50,50 0 0 1 58.3,10.0"/></svg><b>12</b></div><h3>Months of field data</h3><p>Continuous measurement through every season of the school year.</p><div class="gks"><span class="gkey"><i style="background:#3DD68C"></i>Sep 2028 – Aug 2029</span></div></article></div>
 <p class="sum">A secure V2G microgrid at a working depot, proven with a year of real data, and written up as a blueprint any California school district can follow.</p>
 </div>
 </section>
@@ -669,39 +793,26 @@ footer.site img{height:24px;width:auto;vertical-align:middle;margin-left:6px}
 <section class="phero" aria-labelledby="cm-h"><div class="wrap"><p class="kicker">Community</p><h1 id="cm-h">Every day, and on the worst day</h1><p class="lede">DRIVES is built for the people of Bayview-Hunters Point. On ordinary days it means cleaner air and new careers. On the worst day, the depot keeps the neighbourhood powered, connected and cared for.</p></div></section>
 <section class="worst" aria-labelledby="w-h">
 <div class="wrap">
-<div class="head"><div><p class="kicker">On the worst day</p><h2 id="w-h">How the depot serves the community in a disaster</h2></div><p class="sub">When the lights go out and phones go dark, the people who need help most are the hardest to reach. The depot is designed to reach them.</p></div>
-<div class="roles r3">
-<article class="rc"><span class="ric" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="11" rx="2"/><path d="M2 12h20"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><span class="k">Evacuation</span><h3>Moving people to safety</h3><p>Buses carry seniors, wheelchair users and families with babies to safety, keeping medical devices running on the way.</p></article>
-<article class="rc"><span class="ric" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span class="k">Power on wheels</span><h3>Buses power shelters</h3><p>Each bus carries enough energy to power a shelter for hours: Lights, fridges, medical equipment and phones.</p></article>
-<article class="rc"><span class="ric" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="k">Island of power</span><h3>Runs when the grid is down</h3><p>The depot keeps running on its own solar power and the batteries in its buses: An island of light in a dark city.</p></article>
-<article class="rc"><span class="ric" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6M10 10h4"/></svg></span><span class="k">Resilience hub</span><h3>A base for responders</h3><p>A staging base for police, fire and paramedics, a cooling centre in heat waves and wildfire smoke, and cold storage for food and medicine.</p></article>
-<article class="rc"><span class="ric" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/><path d="M2 9a14 14 0 0 1 20 0"/></svg></span><span class="k">Satellite Wi-Fi</span><h3>Connected when networks fail</h3><p>When phone and internet lines fail, Starlink keeps the depot connected, so residents can reach family and responders stay in touch.</p></article>
-<article class="rc"><span class="ric" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="10" height="18" rx="2"/><path d="M14 9h2a2 2 0 0 1 2 2v5a2 2 0 0 0 4 0V8l-3-3M8 8l-1.5 3h3L8 14"/></svg></span><span class="k">Emergency charging</span><h3>Keeping vital vehicles moving</h3><p>The chargers can put ambulances, police cars, utility crews, relief vans and residents' own EVs first.</p></article>
-</div>
+<div class="head"><div><p class="kicker">On the worst day</p><h2 id="w-h">How the depot serves the community in a disaster</h2></div><p class="sub">When the lights go out and phones go dark, the people who need help most are the hardest to reach. Here is what happens, step by step, once the grid goes down.</p></div>
+<div class="tline2" data-ig><div class="tbar" aria-hidden="true"><span class="tb0">Grid down</span><i></i><span class="tb1">Community powered, connected and cared for</span></div><ol><li style="--c:#E5484D;transition-delay:0.00s"><span class="tn">01</span><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span class="tk">The grid fails</span><h3>Island of power</h3><p>The depot disconnects and keeps running on its solar and the batteries in its buses: An island of light in a dark city.</p></li><li style="--c:#FF9F43;transition-delay:0.12s"><span class="tn">02</span><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="11" rx="2"/><path d="M2 12h20"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><span class="tk">People move</span><h3>Evacuation</h3><p>Buses carry seniors, wheelchair users and families with babies to safety, keeping medical devices running on the way.</p></li><li style="--c:#F2B23A;transition-delay:0.24s"><span class="tn">03</span><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2M11 9l-2 3h4l-2 3"/></svg></span><span class="tk">Shelters stay lit</span><h3>Power on wheels</h3><p>Each bus can power a shelter for hours: Lights, fridges, medical equipment and phones.</p></li><li style="--c:#3DD68C;transition-delay:0.36s"><span class="tn">04</span><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/></svg></span><span class="tk">Responders gather</span><h3>Resilience hub</h3><p>A base for police, fire and paramedics, a cooling centre in heat and smoke, and cold storage for food and medicine.</p></li><li style="--c:#4A99E5;transition-delay:0.48s"><span class="tn">05</span><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/><path d="M2 9a14 14 0 0 1 20 0"/></svg></span><span class="tk">Families connect</span><h3>Starlink Wi-Fi</h3><p>When phone and internet lines fail, satellite keeps the depot online so residents can reach family.</p></li><li style="--c:#8EC1F2;transition-delay:0.60s"><span class="tn">06</span><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="10" height="18" rx="2"/><path d="M14 9h2a2 2 0 0 1 2 2v5a2 2 0 0 0 4 0V8l-3-3M8 8l-1.5 3h3L8 14"/></svg></span><span class="tk">Vehicles keep moving</span><h3>Emergency charging</h3><p>Chargers put ambulances, police cars, utility crews, relief vans and residents’ EVs first.</p></li></ol></div>
 </div>
 </section>
 <section style="background:var(--stage-2)" aria-labelledby="ed-h">
 <div class="wrap">
 <div class="head"><div><p class="kicker">Every day</p><h2 id="ed-h">What the neighbourhood gains on ordinary days</h2></div><p class="sub">Bayview-Hunters Point is a disadvantaged community that has carried more than its share of pollution. DRIVES is designed to leave lasting benefits there.</p></div>
-<div class="roles r3">
-<article class="rc"><span class="ric" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11Z"/><path d="M9 10h6M12 7v6"/></svg></span><span class="k">Health</span><h3>Cleaner air</h3><p>Electric buses replace diesel, removing tailpipe emissions from the fleet in the neighbourhood where it is based.</p></article>
-<article class="rc"><span class="ric" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M24 0"/><path d="M12 3 2 8l10 5 10-5Z"/><path d="M6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 8v6"/></svg></span><span class="k">Opportunity</span><h3>Green career pathways</h3><p>Students learn on real equipment, aligned with SFUSD Career Technical Education, opening routes into clean-energy careers.</p></article>
-<article class="rc"><span class="ric" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><span class="k">Reliability</span><h3>A stronger local grid</h3><p>By lowering peak demand on local feeders, the depot eases pressure on the grid that homes and businesses nearby share.</p></article>
-</div>
+<div class="edg" data-ig><article style="--c:#3DD68C"><b class="edn">0</b><span class="eds">tailpipe emissions</span><h3>Cleaner air</h3><p>Electric buses replace diesel, removing exhaust from the fleet in the neighbourhood where it is based.</p><div class="edv"><span class="edb" style="--w:100%;--c:#5A6676">Diesel fleet</span><span class="edb" style="--w:3%;--c:#3DD68C">Electric fleet</span></div></article><article style="--c:#4A99E5"><b class="edn">30</b><span class="eds">buses as a live V2G classroom</span><h3>Green careers</h3><p>Students learn on real V2G equipment, aligned with SFUSD Career Technical Education, opening routes into clean-energy jobs.</p><div class="edp"><span>Classroom</span><i></i><span>Depot</span><i></i><span>Career</span></div></article><article style="--c:#FF9F43"><b class="edn">30–60%</b><span class="eds">lower depot peak</span><h3>A stronger local grid</h3><p>Lower peak demand eases pressure on the feeders that nearby homes and businesses share.</p><div class="edv"><span class="edb" style="--w:100%;--c:#5A6676">Peak today</span><span class="edb" style="--w:55%;--c:#FF9F43">With DRIVES</span></div></article></div>
 </div>
 </section>
 <section aria-labelledby="dc-h">
 <div class="wrap">
-<div class="head"><div><p class="kicker">Community first</p><h2 id="dc-h">We start by listening</h2></div><p class="sub">Led by WeAccel, community engagement brings residents, schools and local organizations into the project, including the Association of Ramaytush Ohlone, to understand:</p></div>
-<div class="roles">
-<article class="rc"><span class="ric" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3C14.7 3 13.5 3.5 12 5c-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg></span><h3>Priorities</h3><p>What the neighbourhood needs most from the hub.</p></article>
-<article class="rc"><span class="ric" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3M12 9v4M12 17h.01"/></svg></span><h3>Concerns</h3><p>Safety, noise, traffic, privacy and cost.</p></article>
-<article class="rc"><span class="ric" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.4-2-6.5-4-8a5 5 0 0 0-.5-8.3"/></svg></span><h3>Resources</h3><p>Local partners, shelters and networks already in place.</p></article>
-<article class="rc"><span class="ric" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v4M16.2 7.8l2.9-2.9M18 12h4M16.2 16.2l2.9 2.9M12 18v4M4.9 19.1l2.9-2.9M2 12h4M4.9 4.9l2.9 2.9"/></svg></span><h3>Aspirations</h3><p>Hopes for jobs, training and a cleaner future.</p></article>
+<div class="head"><div><p class="kicker">Community first</p><h2 id="dc-h">We start by listening</h2></div><p class="sub">Led by WeAccel, community engagement brings residents, schools and local organizations into the project, including the Association of Ramaytush Ohlone. Discovery runs as a loop, so what is heard keeps shaping what is built.</p></div>
+<div class="lsn" data-ig>
+<div class="cyc"><svg viewBox="0 0 400 400" aria-hidden="true"><defs><marker id="cah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" fill="#4A99E5"/></marker></defs><circle cx="200" cy="200" r="140" class="cr"/><path class="ca" d="M238.6,65.4 A140,140 0 0 1 334.6,161.4" marker-end="url(#cah)"/><path class="ca" d="M334.6,238.6 A140,140 0 0 1 238.6,334.6" marker-end="url(#cah)"/><path class="ca" d="M161.4,334.6 A140,140 0 0 1 65.4,238.6" marker-end="url(#cah)"/><path class="ca" d="M65.4,161.4 A140,140 0 0 1 161.4,65.4" marker-end="url(#cah)"/><circle cx="200" cy="200" r="70" class="cc"/></svg><div class="cmid"><b>WeAccel</b><span>Discovery</span></div><div class="cn cn-top"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3C14.7 3 13.5 3.5 12 5c-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg></span><b>Priorities</b><span>What the neighbourhood needs most from the hub</span></div><div class="cn cn-right"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3M12 9v4M12 17h.01"/></svg></span><b>Concerns</b><span>Safety, noise, traffic, privacy and cost</span></div><div class="cn cn-bottom"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.4-2-6.5-4-8a5 5 0 0 0-.5-8.3"/></svg></span><b>Resources</b><span>Local partners, shelters and networks</span></div><div class="cn cn-left"><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v4M16.2 7.8l2.9-2.9M18 12h4M16.2 16.2l2.9 2.9M12 18v4M4.9 19.1l2.9-2.9M2 12h4M4.9 4.9l2.9 2.9"/></svg></span><b>Aspirations</b><span>Jobs, training and a cleaner future</span></div></div>
+<div class="two">
+<article><span class="k">The project brings</span><h3>What DRIVES will demonstrate</h3><ul><li>A school bus depot that cuts its peak grid demand by 30–60%</li><li>Electric school buses working as the depot’s battery</li><li>A microgrid that keeps running, securely, when the grid goes down</li><li>Results measured over a full year and shared openly</li></ul></article>
+<div class="swap" aria-hidden="true"><i></i><span>⇄</span><i></i></div>
+<article class="hl"><span class="k">The community shapes</span><h3>What residents help decide</h3><ul><li>Which hub services matter most in an emergency</li><li>How residents learn about and reach the hub</li><li>Training and career pathways for local young people</li><li>How progress is shared and feedback gathered</li></ul></article>
 </div>
-<div class="oc2" style="margin-top:28px">
-<article><h3>What the project will demonstrate</h3><ul><li>A school bus depot that cuts its peak grid demand by 30–60%</li><li>Electric school buses working as the depot's battery</li><li>A microgrid that keeps running, securely, when the grid goes down</li><li>Results measured over a full year and shared openly</li></ul></article>
-<article class="hl"><h3>What the community will help shape</h3><ul><li>Which hub services matter most in an emergency</li><li>How residents learn about and reach the hub</li><li>Training and career pathways for local young people</li><li>How progress is shared and feedback gathered</li></ul></article>
 </div>
 </div>
 </section>
@@ -715,7 +826,7 @@ footer.site img{height:24px;width:auto;vertical-align:middle;margin-left:6px}
 <section aria-labelledby="how-h">
 <div class="wrap">
 <div class="head"><div><p class="kicker">In plain language</p><h2 id="how-h">Connect, control, protect, validate</h2></div><p class="sub">Built on open, non-proprietary standards, so the design can be repeated at any depot, with any utility.</p></div>
-<div class="roles">
+<div class="roles flow4">
 <article class="rc"><span class="ric" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4ZM2 22l3-3M7.5 13.5 10 11M10.5 16.5 13 14M18 3l-4 4h6l-4 4"/></svg></span><span class="k">Connect</span><h3>Open standards</h3><p>Buses, chargers and the utility speak open standards, so any compliant bus or charger can plug in without custom integration.</p><span class="who">OCPP · IEEE 2030.5 · ISO 15118-20</span></article>
 <article class="rc"><span class="ric" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3M12 12V8"/></svg></span><span class="k">Control</span><h3>Within the grid's limits</h3><p>A certified power control system holds the site inside PG&amp;E's dynamic import and export limits, while charging follows hourly prices.</p><span class="who">UL 3141 PCS · EVGateway CMS · Flex Connect</span></article>
 <article class="rc"><span class="ric" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="k">Protect</span><h3>Security built in</h3><p>Every message is authenticated, every charger is walled off, and the controls watch the power itself for signs of attack.</p><span class="who">SunSpec PKI · IEC 62443 · DERSec</span></article>
@@ -723,12 +834,6 @@ footer.site img{height:24px;width:auto;vertical-align:middle;margin-left:6px}
 </div>
 </div>
 </section>
-<section style="padding-top:0" aria-label="Key numbers"><div class="wrap"><p class="kicker" style="margin-bottom:14px">The project at a glance</p><div class="stats">
-<div><b>$5.47M</b><span>total project: $3.75M CEC grant plus $1.72M partner match</span></div>
-<div><b>30</b><span>V2G DC fast chargers in phase 1</span></div>
-<div><b>250 kW</b><span>of on-site solar</span></div>
-<div><b>150–200 kWh</b><span>of usable storage in each bus</span></div>
-</div></div></section>
 <section aria-labelledby="arch-h" style="padding-top:0">
 <div class="wrap">
 <div class="head"><div><p class="kicker">Solution architecture</p><h2 id="arch-h">From grid signal to bus battery</h2></div><p class="sub">Telemetry flows up, controls flow down. Every step between PG&amp;E and the buses runs on open standards and is secured by certificates.</p></div>
@@ -758,25 +863,27 @@ footer.site img{height:24px;width:auto;vertical-align:middle;margin-left:6px}
 <section style="background:var(--stage-2)" aria-labelledby="eco-h">
 <div class="wrap">
 <div class="head"><div><p class="kicker">The economic engine</p><h2 id="eco-h">Hourly prices turn buses into revenue</h2></div><p class="sub">PG&amp;E's Hourly Flex Pricing tells the depot when power is cheap and when the grid needs it. The controls schedule charging and export around school routes.</p></div>
-<div class="eco">
-<article><span class="t">10:00 – 15:00 · Midday</span><span class="a c">Charge from the sun</span><p>On-site solar goes straight into the buses between routes, cutting grid imports.</p></article>
-<article class="ex"><span class="t">17:00 – 21:00 · Evening peak</span><span class="a x">Give power back</span><p>When prices signal scarcity, charging stops and bus batteries send power back to the grid for revenue.</p></article>
-<article><span class="t">21:00 – 06:00 · Night</span><span class="a c">Charge when it's cheap</span><p>Automated charging resumes as prices fall, so every bus is full for the morning run.</p></article>
-</div>
+<figure class="dayfig" data-ig>
+<div class="dayk"><span class="lg"><i style="background:#4A99E5"></i>Grid charging</span><span class="lg"><i style="background:#F2B23A"></i>Solar charging</span><span class="lg"><i style="background:#FF9F43"></i>V2G export</span><span class="lg"><i class="pr"></i>Hourly Flex Price: Low to high</span><span class="lg"><i class="rt2"></i>Buses on route</span><em>kW at the depot meter · illustrative day</em></div>
+<div class="dayscr"><svg viewBox="0 0 960 362" class="day" role="img" aria-label="Illustrative day at the depot: Charging from the grid at night, solar charging at midday, V2G export at the evening peak, when the hourly price is highest."><text x="159.6" y="22" class="anl" fill="#4A99E5">Charge when it’s cheap</text><text x="500.0" y="22" class="anl" fill="#F2B23A">Charge from the sun</text><text x="750.8" y="22" class="anl" fill="#FF9F43">Give power back</text><rect class="ps" x="71.0" y="36" width="33.8" height="18" rx="3" fill="rgb(95,156,207)" style="transition-delay:0.00s"/><rect class="ps" x="106.8" y="36" width="33.8" height="18" rx="3" fill="rgb(86,154,216)" style="transition-delay:0.03s"/><rect class="ps" x="142.7" y="36" width="33.8" height="18" rx="3" fill="rgb(82,154,220)" style="transition-delay:0.06s"/><rect class="ps" x="178.5" y="36" width="33.8" height="18" rx="3" fill="rgb(82,154,220)" style="transition-delay:0.09s"/><rect class="ps" x="214.3" y="36" width="33.8" height="18" rx="3" fill="rgb(86,154,216)" style="transition-delay:0.12s"/><rect class="ps" x="250.2" y="36" width="33.8" height="18" rx="3" fill="rgb(103,157,199)" style="transition-delay:0.15s"/><rect class="ps" x="286.0" y="36" width="33.8" height="18" rx="3" fill="rgb(137,162,164)" style="transition-delay:0.18s"/><rect class="ps" x="321.8" y="36" width="33.8" height="18" rx="3" fill="rgb(153,164,147)" style="transition-delay:0.21s"/><rect class="ps" x="357.7" y="36" width="33.8" height="18" rx="3" fill="rgb(145,163,156)" style="transition-delay:0.24s"/><rect class="ps" x="393.5" y="36" width="33.8" height="18" rx="3" fill="rgb(128,161,173)" style="transition-delay:0.27s"/><rect class="ps" x="429.3" y="36" width="33.8" height="18" rx="3" fill="rgb(111,158,190)" style="transition-delay:0.30s"/><rect class="ps" x="465.2" y="36" width="33.8" height="18" rx="3" fill="rgb(95,156,207)" style="transition-delay:0.33s"/><rect class="ps" x="501.0" y="36" width="33.8" height="18" rx="3" fill="rgb(86,154,216)" style="transition-delay:0.36s"/><rect class="ps" x="536.8" y="36" width="33.8" height="18" rx="3" fill="rgb(90,155,211)" style="transition-delay:0.39s"/><rect class="ps" x="572.7" y="36" width="33.8" height="18" rx="3" fill="rgb(111,158,190)" style="transition-delay:0.42s"/><rect class="ps" x="608.5" y="36" width="33.8" height="18" rx="3" fill="rgb(145,163,156)" style="transition-delay:0.45s"/><rect class="ps" x="644.3" y="36" width="33.8" height="18" rx="3" fill="rgb(200,171,100)" style="transition-delay:0.48s"/><rect class="ps" x="680.2" y="36" width="33.8" height="18" rx="3" fill="rgb(236,132,66)" style="transition-delay:0.51s"/><rect class="ps" x="716.0" y="36" width="33.8" height="18" rx="3" fill="rgb(229,79,75)" style="transition-delay:0.54s"/><rect class="ps" x="751.8" y="36" width="33.8" height="18" rx="3" fill="rgb(231,90,73)" style="transition-delay:0.57s"/><rect class="ps" x="787.7" y="36" width="33.8" height="18" rx="3" fill="rgb(237,138,65)" style="transition-delay:0.60s"/><rect class="ps" x="823.5" y="36" width="33.8" height="18" rx="3" fill="rgb(200,171,100)" style="transition-delay:0.63s"/><rect class="ps" x="859.3" y="36" width="33.8" height="18" rx="3" fill="rgb(137,162,164)" style="transition-delay:0.66s"/><rect class="ps" x="895.2" y="36" width="33.8" height="18" rx="3" fill="rgb(111,158,190)" style="transition-delay:0.69s"/><text x="60" y="49" class="ty">Price</text><text x="70.0" y="350" class="tx">00:00</text><line x1="70.0" x2="70.0" y1="62" y2="330" class="gl"/><text x="285.0" y="350" class="tx">06:00</text><line x1="285.0" x2="285.0" y1="62" y2="330" class="gl"/><text x="500.0" y="350" class="tx">12:00</text><line x1="500.0" x2="500.0" y1="62" y2="330" class="gl"/><text x="715.0" y="350" class="tx">18:00</text><line x1="715.0" x2="715.0" y1="62" y2="330" class="gl"/><text x="930.0" y="350" class="tx">24:00</text><line x1="930.0" x2="930.0" y1="62" y2="330" class="gl"/><text x="60" y="116.0" class="ty">+400</text><line x1="70" x2="930" y1="112.0" y2="112.0" class="gl"/><text x="60" y="176.0" class="ty">+200</text><line x1="70" x2="930" y1="172.0" y2="172.0" class="gl"/><text x="60" y="296.0" class="ty">-200</text><line x1="70" x2="930" y1="292.0" y2="292.0" class="gl"/><rect x="294.0" y="62" width="89.6" height="262" class="rt"/><text x="338.8" y="320" class="rtl">Morning routes</text><rect x="571.7" y="62" width="98.5" height="262" class="rt"/><text x="620.9" y="320" class="rtl">Afternoon routes</text><line x1="70" x2="930" y1="232" y2="232" class="zl"/><rect class="cb up" x="74.0" y="88.0" width="27.8" height="144.0" rx="3" fill="#4A99E5" style="transition-delay:0.00s"/><rect class="cb up" x="109.8" y="91.0" width="27.8" height="141.0" rx="3" fill="#4A99E5" style="transition-delay:0.03s"/><rect class="cb up" x="145.7" y="103.0" width="27.8" height="129.0" rx="3" fill="#4A99E5" style="transition-delay:0.06s"/><rect class="cb up" x="181.5" y="118.0" width="27.8" height="114.0" rx="3" fill="#4A99E5" style="transition-delay:0.09s"/><rect class="cb up" x="217.3" y="142.0" width="27.8" height="90.0" rx="3" fill="#4A99E5" style="transition-delay:0.12s"/><rect class="cb up" x="253.2" y="172.0" width="27.8" height="60.0" rx="3" fill="#4A99E5" style="transition-delay:0.15s"/><rect class="cb up" x="289.0" y="224.5" width="27.8" height="7.5" rx="3" fill="#3A4757" style="transition-delay:0.18s"/><rect class="cb up" x="324.8" y="224.5" width="27.8" height="7.5" rx="3" fill="#3A4757" style="transition-delay:0.21s"/><rect class="cb up" x="360.7" y="224.5" width="27.8" height="7.5" rx="3" fill="#3A4757" style="transition-delay:0.24s"/><rect class="cb up" x="396.5" y="214.0" width="27.8" height="18.0" rx="3" fill="#4A99E5" style="transition-delay:0.27s"/><rect class="cb up" x="432.3" y="187.0" width="27.8" height="45.0" rx="3" fill="#F2B23A" style="transition-delay:0.30s"/><rect class="cb up" x="468.2" y="175.0" width="27.8" height="57.0" rx="3" fill="#F2B23A" style="transition-delay:0.33s"/><rect class="cb up" x="504.0" y="169.0" width="27.8" height="63.0" rx="3" fill="#F2B23A" style="transition-delay:0.36s"/><rect class="cb up" x="539.8" y="172.0" width="27.8" height="60.0" rx="3" fill="#F2B23A" style="transition-delay:0.39s"/><rect class="cb up" x="575.7" y="181.0" width="27.8" height="51.0" rx="3" fill="#F2B23A" style="transition-delay:0.42s"/><rect class="cb up" x="611.5" y="224.5" width="27.8" height="7.5" rx="3" fill="#3A4757" style="transition-delay:0.45s"/><rect class="cb up" x="647.3" y="224.5" width="27.8" height="7.5" rx="3" fill="#3A4757" style="transition-delay:0.48s"/><rect class="cb dn" x="683.2" y="232" width="27.8" height="60.0" rx="3" fill="#FF9F43" style="transition-delay:0.51s"/><rect class="cb dn" x="719.0" y="232" width="27.8" height="72.0" rx="3" fill="#FF9F43" style="transition-delay:0.54s"/><rect class="cb dn" x="754.8" y="232" width="27.8" height="69.0" rx="3" fill="#FF9F43" style="transition-delay:0.57s"/><rect class="cb dn" x="790.7" y="232" width="27.8" height="54.0" rx="3" fill="#FF9F43" style="transition-delay:0.60s"/><rect class="cb up" x="826.5" y="127.0" width="27.8" height="105.0" rx="3" fill="#4A99E5" style="transition-delay:0.63s"/><rect class="cb up" x="862.3" y="97.0" width="27.8" height="135.0" rx="3" fill="#4A99E5" style="transition-delay:0.66s"/><rect class="cb up" x="898.2" y="88.0" width="27.8" height="144.0" rx="3" fill="#4A99E5" style="transition-delay:0.69s"/><text x="60" y="236" class="ty">0 kW</text></svg></div>
+</figure>
 <div class="bigfact"><b>150 MWh / yr</b><span>Up to this much dispatchable V2G capacity is available during grid scarcity events, according to the proposal's estimate. No stationary battery is needed: The fleet holds 1.5–6.0 MWh.</span></div>
 </div>
 </section>
 <section aria-labelledby="cy-h">
 <div class="wrap">
-<div class="head"><div><p class="kicker">Cyber resilience</p><h2 id="cy-h">No resilience without cyber resilience</h2></div><p class="sub">Attackers strike during disasters. A microgrid that can be switched off remotely becomes a liability on the day it is needed most, so DRIVES is protected in four layers.</p></div>
-<div class="cy">
+<div class="head"><div><p class="kicker">Cyber resilience</p><h2 id="cy-h">No resilience without cyber resilience</h2></div><p class="sub">Attackers strike during disasters. A microgrid that can be switched off remotely becomes a liability on the day it is needed most, so DRIVES is protected in four layers, defence in depth.</p></div>
+<div class="cy2" data-ig>
+<figure class="didf"><svg viewBox="0 0 820 560" class="did" role="img" aria-label="Four defensive layers around the microgrid controls: SunSpec PKI, IEC 62443 segmentation, power-aware detection and local autonomy, stopping five kinds of attack at the edge."><circle cx="410" cy="280" r="158" class="rg" style="stroke:#1E4D80;transition-delay:0.45s"/><path id="rp0" d="M252.0,280.0 A158,158 0 0 1 568.0,280.0" fill="none"/><text class="rgt"><textPath href="#rp0" startOffset="50%">SunSpec PKI</textPath></text><circle cx="410" cy="280" r="126" class="rg" style="stroke:#1F5F9E;transition-delay:0.30s"/><path id="rp1" d="M284.0,280.0 A126,126 0 0 1 536.0,280.0" fill="none"/><text class="rgt"><textPath href="#rp1" startOffset="50%">IEC 62443 segmentation</textPath></text><circle cx="410" cy="280" r="94" class="rg" style="stroke:#2A78C2;transition-delay:0.15s"/><path id="rp2" d="M316.0,280.0 A94,94 0 0 1 504.0,280.0" fill="none"/><text class="rgt"><textPath href="#rp2" startOffset="50%">Power-aware detection</textPath></text><circle cx="410" cy="280" r="62" class="rg" style="stroke:#3D90DD;transition-delay:0.00s"/><path id="rp3" d="M348.0,280.0 A62,62 0 0 1 472.0,280.0" fill="none"/><text class="rgt"><textPath href="#rp3" startOffset="50%">Local autonomy</textPath></text><circle cx="410" cy="280" r="40" class="core"/><text x="410" y="277" class="cot">Microgrid</text><text x="410" y="293" class="cot">controls</text><line x1="410.0" y1="30.0" x2="410.0" y2="98.0" class="ta" style="animation-delay:0.0s"/><g transform="translate(410.0,106.0)" class="tx2" style="animation-delay:0.0s"><circle r="9"/><path d="M-4-4 4 4M4-4-4 4"/></g><text x="410.0" y="10.0" text-anchor="middle" class="tl">Cloud account takeover</text><line x1="647.8" y1="202.7" x2="583.1" y2="223.8" class="ta" style="animation-delay:0.3s"/><g transform="translate(575.5,226.2)" class="tx2" style="animation-delay:0.3s"><circle r="9"/><path d="M-4-4 4 4M4-4-4 4"/></g><text x="659.2" y="204.0" text-anchor="start" class="tl">Malicious setpoints</text><line x1="556.9" y1="482.3" x2="517.0" y2="427.2" class="ta" style="animation-delay:0.6s"/><g transform="translate(512.3,420.8)" class="tx2" style="animation-delay:0.6s"><circle r="9"/><path d="M-4-4 4 4M4-4-4 4"/></g><text x="564.0" y="508.0" text-anchor="start" class="tl">Firmware tampering</text><line x1="263.1" y1="482.3" x2="303.0" y2="427.2" class="ta" style="animation-delay:0.9s"/><g transform="translate(307.7,420.8)" class="tx2" style="animation-delay:0.9s"><circle r="9"/><path d="M-4-4 4 4M4-4-4 4"/></g><text x="256.0" y="508.0" text-anchor="end" class="tl">Supply-chain implants</text><line x1="172.2" y1="202.7" x2="236.9" y2="223.8" class="ta" style="animation-delay:1.2s"/><g transform="translate(244.5,226.2)" class="tx2" style="animation-delay:1.2s"><circle r="9"/><path d="M-4-4 4 4M4-4-4 4"/></g><text x="160.8" y="204.0" text-anchor="end" class="tl">Insecure APIs and apps</text></svg></figure>
+<div>
 <ol class="layers">
-<li><span class="n">1</span><div><b>SunSpec PKI</b><span>Every IEEE 2030.5 message carries a trusted certificate and is authenticated.</span></div></li>
-<li><span class="n">2</span><div><b>IEC 62443 segmentation</b><span>Every charger is walled off, so a compromised device can't spread to the controls.</span></div></li>
-<li><span class="n">3</span><div><b>Power-aware detection</b><span>Network traffic is checked against electrical measurements to catch malicious commands.</span></div></li>
-<li><span class="n">4</span><div><b>Local autonomy</b><span>The edge controller keeps the microgrid running and within limits, even if the internet is cut.</span></div></li>
+<li><span class="n" style="background:#1E4D80">1</span><div><b>SunSpec PKI</b><span>Every IEEE 2030.5 message carries a trusted certificate and is authenticated.</span></div></li>
+<li><span class="n" style="background:#1F5F9E">2</span><div><b>IEC 62443 segmentation</b><span>Every charger is walled off, so a compromised device can’t spread to the controls.</span></div></li>
+<li><span class="n" style="background:#2A78C2">3</span><div><b>Power-aware detection</b><span>Network traffic is checked against electrical measurements to catch malicious commands.</span></div></li>
+<li><span class="n" style="background:#3D90DD">4</span><div><b>Local autonomy</b><span>The edge controller keeps the microgrid running and within limits, even if the internet is cut.</span></div></li>
 </ol>
-<div class="threats"><h3>Threats it stops</h3><ul><li>Cloud account takeover</li><li>Insecure APIs and apps</li><li>Malicious setpoints</li><li>Firmware tampering</li><li>Supply-chain implants</li></ul><p>DERSec's cyber-physical detection is patented: U.S. 11,388,178 and 11,831,662.</p></div>
+<p class="pat">DERSec’s cyber-physical detection is patented: U.S. 11,388,178 and 11,831,662.</p>
+</div>
 </div>
 <ul class="pills" aria-label="Standards"><li>OCPP 1.6 / 2.0.1</li><li>IEEE 2030.5 CSIP</li><li>ISO 15118-20</li><li>UL 3141</li><li>SunSpec PKI</li><li>IEC 62443</li><li>OpenADR 3</li></ul>
 </div>
@@ -827,19 +934,13 @@ footer.site img{height:24px;width:auto;vertical-align:middle;margin-left:6px}
 <section style="background:var(--stage-2)" aria-labelledby="bd-h">
 <div class="wrap">
 <div class="head"><div><p class="kicker">Budget</p><h2 id="bd-h">$5.47M in total, with partners matching 46% of CEC funds</h2></div><p class="sub">The CEC provides $3.75M. Partners add $1.72M of their own as match. Figures from the executed grant agreement.</p></div>
-<div class="bud" role="group" aria-label="Budget by partner">
+<div class="budg" data-ig><div class="dnt"><div class="gauge big"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="gt" style="stroke-width:16"/><circle cx="60" cy="60" r="50" class="gv" style="--len:213.4px;stroke:#4A99E5;stroke-width:16"/><circle cx="60" cy="60" r="50" class="gv" style="--len:96.8px;stroke-dashoffset:-215.4;stroke:#3DD68C;stroke-width:16"/></svg><b><span class="cu" data-to="5.47" data-dec="2" data-pre="$" data-suf="M">$5.47M</span><small>total</small></b></div><div class="dl2"><span><i style="background:#4A99E5"></i><b>$3.75M</b> CEC EPIC grant · 69%</span><span><i style="background:#3DD68C"></i><b>$1.72M</b> partner match · 31%</span></div></div><div class="bud" role="group" aria-label="Budget by partner">
 <div class="br"><span>Zūm</span><div class="bar"><i class="c" style="width:67.6%"></i><i class="m" style="width:32.4%"></i></div><b>$2.62M</b></div>
 <div class="br"><span>DERSec</span><div class="bar" style="width:54.9%"><i class="c" style="width:69.7%"></i><i class="m" style="width:30.3%"></i></div><b>$1.44M</b></div>
 <div class="br"><span>EVGateway</span><div class="bar" style="width:50.5%"><i class="c" style="width:67%"></i><i class="m" style="width:33%"></i></div><b>$1.32M</b></div>
 <div class="br"><span>WeAccel</span><div class="bar" style="width:3.7%"><i class="c" style="width:100%"></i></div><b>$0.10M</b></div>
 <div class="bleg"><span class="lg"><i style="background:var(--blue)"></i>CEC funds</span><span class="lg"><i style="background:var(--green)"></i>Partner match</span></div>
-</div>
-</div>
-</section>
-<section aria-labelledby="pv-h">
-<div class="wrap">
-<div class="head"><div><p class="kicker">Partner voices</p><h2 id="pv-h">What does DRIVES mean to each partner?</h2></div><p class="sub">Short statements from each partner, in their own words. Coming soon.</p></div>
-<div class="voices"><blockquote><span class="q">“</span><p>Partner statement coming soon.</p><footer>EVGateway</footer></blockquote><blockquote><span class="q">“</span><p>Partner statement coming soon.</p><footer>Zūm</footer></blockquote><blockquote><span class="q">“</span><p>Partner statement coming soon.</p><footer>DER Security</footer></blockquote><blockquote><span class="q">“</span><p>Partner statement coming soon.</p><footer>WeAccel</footer></blockquote></div>
+</div></div>
 </div>
 </section>
 <section style="background:var(--stage-2)" aria-labelledby="team-h">
@@ -967,6 +1068,11 @@ for(const n in HS)HS[n].addEventListener('click',()=>detail(n));
 rows.addEventListener('click',e=>{const r=e.target.closest('.gxrow');if(r)detail(r.dataset.n)});
 layout();addEventListener('resize',layout);if('ResizeObserver' in window)new ResizeObserver(layout).observe(st);
 show('night');
+/* ---- infographic reveal ---- */
+function cuRun(root){root.querySelectorAll('.cu').forEach(e=>{const to=+e.dataset.to,d=+(e.dataset.dec||0),pre=e.dataset.pre||'',suf=e.dataset.suf||'';if(reduce){e.textContent=pre+to.toFixed(d)+suf;return}const t0=performance.now();(function st(t){const k=Math.min(1,(t-t0)/1200),v=to*(1-Math.pow(1-k,3));e.textContent=pre+v.toFixed(d)+suf;if(k<1)requestAnimationFrame(st)})(t0)})}
+const igs=document.querySelectorAll('[data-ig]');
+if(reduce||!('IntersectionObserver' in window))igs.forEach(e=>{e.classList.add('in')});
+else{const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');cuRun(en.target);io.unobserve(en.target)}}),{threshold:.25});igs.forEach(e=>io.observe(e))}
 /* ---- form ---- */
 $('f').addEventListener('submit',e=>{e.preventDefault();const n=$('nm').value.trim(),v=$('em').value.trim(),m=$('msg');
 if(!n){m.textContent='Please add your name.';return}
