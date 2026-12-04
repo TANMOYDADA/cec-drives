@@ -63,45 +63,40 @@ h1,h2{text-wrap:pretty}
 .vr p:nth-child(2){color:var(--ink-2)}
 .vr p:nth-child(3){color:var(--ink);background:rgba(74,153,229,.08)}
 @media (max-width:760px){.vh2{display:none}.vr{grid-template-columns:minmax(0,1fr)}.vr>*{border-bottom:0;padding:6px 18px}.vr b{padding-top:16px}.vr p:nth-child(2)::before{content:"Grid-only: ";color:var(--amber);font-weight:600}.vr p:nth-child(3)::before{content:"DRIVES: ";color:var(--blue);font-weight:600}.vr p:nth-child(3){padding-bottom:16px;border-bottom:1px solid var(--line)}}
-/* power-flow hero */
-.fl{position:relative;background:var(--stage-2);border:1px solid var(--line);border-radius:18px;padding:18px 20px 16px;display:flex;flex-direction:column}
-.fhead{display:flex;align-items:baseline;gap:12px}
-.fclk{font-size:26px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
-.fname{font-size:14px;font-weight:600;color:var(--ink-2)}
-.fhead em{margin-left:auto;font-style:normal;font-size:12px;color:var(--ink-3)}
-.fstage{position:relative;flex:1;min-height:400px;aspect-ratio:16/9.2;margin-top:6px}
-.nd{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;text-align:center;width:180px;z-index:2}
-.nd .ic{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:#0E141D;border:2px solid #2A3646;color:var(--ink-3);transition:border-color .5s,color .5s,box-shadow .5s,background .5s;margin-bottom:10px}
-.nd .ic svg{width:50px;height:50px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.nd .ic .x{stroke:#E5484D;stroke-width:3;opacity:0;transition:opacity .4s}
-.nd b{font-size:15px;font-weight:700;color:#fff;line-height:1.25}
-.nd span{font-size:13.5px;color:var(--ink-2);margin-top:3px;font-variant-numeric:tabular-nums}
-.nd.on .ic{color:#fff;border-color:var(--c);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 14%,transparent),0 0 40px color-mix(in srgb,var(--c) 35%,transparent)}
-.nd.on span{color:var(--c)}
-.nd.dead .ic{border-color:#E5484D;color:#5A6676}.nd.dead .ic .x{opacity:1}.nd.dead span{color:#FF8A8D}
-@property --p{syntax:'<number>';inherits:false;initial-value:60}
-.nd.bus .ic{width:132px;height:132px;border:0;background:radial-gradient(#0E141D 62%,transparent 63%),conic-gradient(var(--bc,#4A99E5) calc(var(--p)*1%),#243041 0);transition:--p 1.6s ease,box-shadow .5s}
-.nd.bus .ic svg{width:60px;height:60px}
-.nd.bus .ic{color:#fff}
-.plk{position:absolute;z-index:1;background:#1B2533;border-radius:99px}
-.plk.v{left:50%;top:17%;height:51%;width:6px;transform:translateX(-50%)}
-.plk.h{top:68%;height:6px;transform:translateY(-50%)}
-.plk.h.l{left:13%;width:37%}.plk.h.r{left:50%;width:37%}
-.plk i{position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .5s;--g:22px}
-.plk.h i{background:repeating-linear-gradient(90deg,var(--c) 0 12px,transparent 12px var(--g));animation:fx .6s linear infinite}
-.plk.v i{background:repeating-linear-gradient(180deg,var(--c) 0 12px,transparent 12px var(--g));animation:fy .6s linear infinite}
-.plk.rev i{animation-direction:reverse}
-.plk.on i{opacity:1;box-shadow:0 0 14px color-mix(in srgb,var(--c) 60%,transparent)}
-@keyframes fx{to{background-position:22px 0}}@keyframes fy{to{background-position:0 22px}}
-.plk .kw{position:absolute;white-space:nowrap;font-size:14px;font-weight:700;padding:5px 11px;border-radius:99px;background:#0B1119;border:1px solid var(--line);color:var(--ink-3);font-variant-numeric:tabular-nums;transition:color .4s,border-color .4s}
-.plk.h .kw{left:50%;top:-40px;transform:translateX(-50%)}
-.plk.v .kw{left:16px;top:44%}
-.plk.on .kw{color:#fff;border-color:var(--c)}
-.plk.cutl{background:repeating-linear-gradient(90deg,#E5484D 0 6px,transparent 6px 12px);opacity:.6}
-.plk.cutl .kw{color:#FF8A8D;border-color:rgba(229,72,77,.6)}
-.fcap{margin:6px 0 0;font-size:13px;color:var(--ink-3)}
-@media (max-width:640px){.fstage{min-height:0;aspect-ratio:1/1.05}.nd{width:100px}#ndGrid{--x:16%!important}#ndHub{--x:84%!important}.plk.h.l{left:16%;width:34%}.plk.h.r{width:34%}.plk .kw{display:none}.nd .ic{width:64px;height:64px;margin-bottom:6px}.nd .ic svg{width:32px;height:32px}.nd.bus .ic{width:84px;height:84px}.nd.bus .ic svg{width:40px;height:40px}.nd b{font-size:12.5px}.nd span{font-size:11.5px}.plk .kw{font-size:12px;padding:4px 8px}.plk.h .kw{top:-34px}.plk.v .kw{left:12px}.fhead em{display:none}}
-@media (prefers-reduced-motion:reduce){.plk i{animation:none}}
+/* power-flow hero (photo) */
+.fl{display:flex;flex-direction:column;justify-content:center;gap:12px;min-width:0}
+.fstage{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#05080D;border:1px solid var(--line);isolation:isolate}
+.fimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1.2s ease,transform 8s ease-out}
+.fimg.on{opacity:1;transform:scale(1)}
+.fshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 70%,rgba(0,0,0,.5) 100%);pointer-events:none}
+.fsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.fp{fill:none;stroke:var(--c,#4A99E5);stroke-width:5;stroke-linecap:round;stroke-dasharray:2 14;opacity:0;transition:opacity .6s;filter:drop-shadow(0 0 6px var(--c,#4A99E5)) drop-shadow(0 0 14px var(--c,#4A99E5));animation:fdash .7s linear infinite}
+.fp.on{opacity:1}.fp.rev{animation-direction:reverse}
+.fp.cutl{opacity:.85;--c:#E5484D;stroke-dasharray:10 10;animation:none;stroke-width:3;filter:none}
+@keyframes fdash{to{stroke-dashoffset:-16}}
+.hs{position:absolute;left:0;top:0;width:0;height:0;z-index:2}
+.hs>i{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--c,#8A97A8);border:3px solid #fff;box-shadow:0 0 0 0 var(--c,#8A97A8);transition:background .5s}
+.hs.on>i{animation:hpulse 1.8s ease-out infinite}
+@keyframes hpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 70%,transparent)}100%{box-shadow:0 0 0 22px transparent}}
+.hs.dead>i{background:#E5484D}
+.hc{position:absolute;bottom:20px;min-width:170px;padding:10px 14px;border-radius:12px;background:rgba(8,12,18,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);white-space:nowrap;transition:border-color .5s}
+.hs.dn .hc{bottom:auto;top:20px}
+.al-c .hc{left:0;transform:translateX(-50%)}.al-l .hc{left:-24px}.al-r .hc{right:-24px}
+.hc{min-width:150px}
+.hc b{display:block;font-size:13.5px;font-weight:700;color:#fff}
+.hc span{display:block;font-size:13px;color:#B8C2CF;margin-top:2px;font-variant-numeric:tabular-nums;transition:color .5s}
+.hs.on .hc{border-color:color-mix(in srgb,var(--c) 70%,transparent)}.hs.on .hc span{color:var(--c)}
+.hs.dead .hc{border-color:rgba(229,72,77,.7)}.hs.dead .hc span{color:#FF8A8D}
+.fhead{position:absolute;left:20px;top:16px;display:flex;align-items:baseline;gap:12px;z-index:3}
+.fclk{font-size:30px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.fname{font-size:15px;font-weight:600;color:#E6EBF2;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.fnote{position:absolute;right:14px;bottom:10px;font-size:11.5px;color:rgba(255,255,255,.7);z-index:3}
+.flist{display:none;list-style:none;margin:0;padding:0;grid-template-columns:1fr 1fr;gap:8px}
+.flist li{padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:12.5px}
+.flist i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c,#5A6676);margin-right:6px}
+.flist b{font-weight:700;color:#fff}.flist span{display:block;color:var(--c,#9AA6B5);margin-top:3px}
+@media (max-width:760px){.fstage{aspect-ratio:16/10.5}.hc{display:none}.flist{display:grid}.fclk{font-size:22px}.fname{font-size:13px}.fhead{left:14px;top:10px}.fnote{font-size:10px}.hs>i{width:14px;height:14px;left:-7px;top:-7px}.fp{stroke-width:3.5}}
+@media (prefers-reduced-motion:reduce){.fp,.hs.on>i{animation:none}.fimg{transition:opacity .3s}}
 /* SYMPHONY-style diagrams */
 .gx{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:20px;align-items:stretch}
 @media (max-width:980px){.gx{grid-template-columns:minmax(0,1fr)}}
@@ -530,17 +525,21 @@ footer.site img{height:24px;width:auto;vertical-align:middle;margin-left:6px}
 </div>
 <div class="gx" id="depot">
 <div class="fl" id="fl">
-<div class="fhead"><span class="fclk" id="fclk">01:00</span><span class="fname" id="fname">Night</span><em>Illustrative power flows</em></div>
-<div class="fstage">
-<div class="plk v" id="lkSol"><i></i><span class="kw" id="kwSol">0 kW</span></div>
-<div class="plk h l" id="lkGrid"><i></i><span class="kw" id="kwGrid">0 kW</span></div>
-<div class="plk h r" id="lkHub"><i></i><span class="kw" id="kwHub">0 kW</span></div>
-<div class="nd" id="ndSol" style="--x:50%;--y:17%"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="34" cy="12" r="5"/><path d="M34 2v3M34 19v3M24 12h3M41 12h3M27 5l2 2M39 17l2 2M41 5l-2 2"/><path d="M6 26h28l-5 16H1z"/><path d="M4 34h28M13 26l-4 16M22 26l-4 16"/></svg></div><b>Solar canopy</b><span id="vSol">0 kW</span></div>
-<div class="nd" id="ndGrid" style="--x:13%;--y:68%"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3 14 45M24 3l10 42M10 13h28M12 22h24M17 30l14 14M31 30 17 44M24 3v4"/><path class="x" d="M8 8l32 32M40 8 8 40"/></svg></div><b>PG&amp;E grid</b><span id="vGrid">Importing</span></div>
-<div class="nd bus" id="ndBus" style="--x:50%;--y:68%"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="12" width="40" height="20" rx="3"/><path d="M4 24h40M10 12v12M18 12v12M26 12v12M34 12v12"/><circle cx="13" cy="35" r="4"/><circle cx="35" cy="35" r="4"/></svg></div><b>30 electric school buses</b><span id="vBus">Charging · 62%</span></div>
-<div class="nd" id="ndHub" style="--x:87%;--y:68%"><div class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 22 24 6l20 16M9 18v24h30V18"/><path class="ht" d="M24 37c-5-4-8-6.5-8-10a4 4 0 0 1 8-1.5 4 4 0 0 1 8 1.5c0 3.5-3 6-8 10z"/></svg></div><b>Community hub</b><span id="vHub">Standby</span></div>
+<div class="fstage" id="fstage">
+<img class="fimg on" data-k="night" src="img/hx_night.webp" alt="Concept rendering of the depot at night, buses charging under the solar canopy">
+<img class="fimg" data-k="mid" src="img/hx_mid.webp" alt="Concept rendering of the depot at midday under the solar canopy" loading="lazy">
+<img class="fimg" data-k="eve" src="img/hx_eve.webp" alt="Concept rendering of the depot at dusk during the evening peak" loading="lazy">
+<img class="fimg" data-k="cut" src="img/hx_cut.webp" alt="Concept rendering of the depot lit during a city-wide blackout, powering the community hub" loading="lazy">
+<div class="fshade"></div>
+<svg class="fsvg" id="fsvg" aria-hidden="true"><path id="pGrid" class="fp"/><path id="pSol" class="fp"/><path id="pHub" class="fp"/></svg>
+<div class="hs al-l" id="hsGrid" data-x="330" data-y="360"><i></i><div class="hc"><b>PG&amp;E grid</b><span id="vGrid"></span></div></div>
+<div class="hs al-r" id="hsSol" data-x="960" data-y="420"><i></i><div class="hc"><b>Solar canopy · 250 kW</b><span id="vSol"></span></div></div>
+<div class="hs al-c dn" id="hsBus" data-x="905" data-y="565"><i></i><div class="hc"><b>30 electric school buses</b><span id="vBus"></span></div></div>
+<div class="hs al-r" id="hsHub" data-x="1370" data-y="400"><i></i><div class="hc"><b>Community hub</b><span id="vHub"></span></div></div>
+<div class="fhead"><span class="fclk" id="fclk">01:00</span><span class="fname" id="fname">Night</span></div>
+<span class="fnote">Concept rendering · illustrative power flows</span>
 </div>
-<p class="fcap" id="fcap">The moving lines show where power flows and how much.</p>
+<ul class="flist" aria-hidden="true"><li id="lGrid"><i></i><b>PG&amp;E grid</b><span></span></li><li id="lSol"><i></i><b>Solar canopy</b><span></span></li><li id="lBus"><i></i><b>30 school buses</b><span></span></li><li id="lHub"><i></i><b>Community hub</b><span></span></li></ul>
 </div>
 <div class="gside">
 <div class="chips" role="tablist" aria-label="Moments in a day">
@@ -875,34 +874,40 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-scroll]');
 const BL='#4A99E5',AM='#F2B23A',OR='#FF9F43',GR='#3DD68C';
 const M={
 night:{k:'Step 1 · Night · 21:00–06:00',clk:'01:00',nm:'Night',h:'Buses charge from the grid overnight, while power is cheapest',big:'30',sm:'bidirectional DC fast chargers (OCPP 2.0.1)',tx:'Managed charging at off-peak Hourly Flex Pricing. The EVGateway CMS schedules every bus to be full for the morning route, staying within the PG&E Flex Connect import limit.',
-sol:[0],grid:[480,BL,0],hub:[0],soc:62,bc:BL,v:{sol:'Dark',grid:'Supplying 480 kW',bus:'Charging · 62%',hub:'Standby'},on:{grid:BL,bus:BL}},
+sol:[0],grid:[480,BL,0],hub:[0],soc:62,bc:BL,v:{sol:'Idle at night',grid:'→ Supplying 480 kW',bus:'Charging · fleet 62%',hub:'Standby'},on:{grid:BL,bus:BL}},
 mid:{k:'Step 2 · Midday · 10:00–15:00',clk:'12:30',nm:'Midday',h:'Between routes, the solar canopy charges the buses',big:'250 kW',sm:'on-site solar PV, coupled on the AC bus',cls:'ev',tx:'Solar charges the buses directly and cuts grid import to a trickle. The CEC target is at least 25% of charging energy from on-site sources.',
-sol:[210,AM],grid:[30,BL,0],hub:[0],soc:84,bc:AM,v:{sol:'Generating 210 kW',grid:'Trickle · 30 kW',bus:'Solar charging · 84%',hub:'Standby'},on:{sol:AM,bus:AM}},
+sol:[210,AM],grid:[30,BL,0],hub:[0],soc:84,bc:AM,v:{sol:'↓ Generating 210 kW',grid:'→ Trickle · 30 kW',bus:'Solar charging · fleet 84%',hub:'Standby'},on:{sol:AM,bus:AM,grid:BL}},
 eve:{k:'Step 3 · Evening peak · 17:00–21:00',clk:'19:00',nm:'Evening peak',h:'At the evening peak, the buses send power back to the grid (V2G)',big:'30–60%',sm:'target cut in peak grid import',tx:'At scarcity prices, charging stops and 24 buses discharge through V2G, dispatched by DERSync within PG&E’s dynamic operating envelope. Up to 150 MWh a year of V2G capacity is available.',cls:'ev',
-sol:[0],grid:[240,OR,1],hub:[0],soc:58,bc:OR,v:{sol:'Dark',grid:'Receiving 240 kW',bus:'Exporting · 58%',hub:'Standby'},on:{grid:OR,bus:OR}},
+sol:[0],grid:[240,OR,1],hub:[0],soc:58,bc:OR,v:{sol:'Idle',grid:'← Receiving 240 kW',bus:'Exporting · fleet 58%',hub:'Standby'},on:{grid:OR,bus:OR}},
 cut:{k:'Step 4 · Grid outage · islanded',clk:'20:00',nm:'Grid outage',h:'When the grid goes down, the depot becomes an island of power for the neighbourhood',big:'1.5–6 MWh',sm:'of fleet storage, no stationary battery needed',tx:'The site islands and runs grid-forming on bus batteries and PV. It becomes a base for police, fire and paramedics, a cooling centre, and a place to keep oxygen machines running. Starlink keeps residents connected, its chargers keep emergency vehicles moving, and DERSync Edge keeps control local so no one can switch it off from outside.',cls:'cut',
-sol:[0],grid:null,hub:[72,GR],soc:54,bc:GR,v:{sol:'Dark',grid:'Outage',bus:'Powering hub · 54%',hub:'72 kW · responders, cooling, Wi-Fi'},on:{hub:GR,bus:GR}}};
+sol:[0],grid:null,hub:[72,GR],soc:54,bc:GR,v:{sol:'Idle at night',grid:'✕ Outage',bus:'Islanded · fleet 54%',hub:'→ 72 kW to critical loads'},on:{hub:GR,bus:GR}}};
 const ORDER=['night','mid','eve','cut'],DUR=7000;
 const chips=[...document.querySelectorAll('.chips button')],chipRow=document.querySelector('.chips'),card=document.querySelector('.gcard');
-const setLk=(id,kid,d,vert)=>{const e=$(id),k=$(kid);e.classList.remove('on','rev','cutl');
-if(d===null){e.classList.add('cutl');k.textContent='✕ Outage';return}
-const kw=d[0];if(kw>0){e.classList.add('on');e.style.setProperty('--c',d[1]);if(d[2])e.classList.add('rev')}
-k.textContent=kw>0?((vert?'↓ ':(id==='lkGrid'?(d[2]?'← ':'→ '):'→ '))+kw+' kW'):'0 kW'};
-let cur='',auto=!reduce,timer=0;
+const st=$('fstage'),svg=$('fsvg'),HS={grid:$('hsGrid'),sol:$('hsSol'),bus:$('hsBus'),hub:$('hsHub')},LI={grid:$('lGrid'),sol:$('lSol'),bus:$('lBus'),hub:$('lHub')};
+let cur='',auto=!reduce,timer=0,PT={};
+function layout(){const w=st.clientWidth,h=st.clientHeight,s=Math.max(w/1600,h/900),ox=(w-1600*s)/2,oy=(h-900*s)/2;
+svg.setAttribute('viewBox','0 0 '+w+' '+h);
+for(const k in HS){const e=HS[k],x=+e.dataset.x*s+ox,y=+e.dataset.y*s+oy;PT[k]=[x,y];e.style.left=x+'px';e.style.top=y+'px'}
+const q=(a,b,cx,cy)=>`M${a[0]},${a[1]} Q${cx},${cy} ${b[0]},${b[1]}`;
+const G=PT.grid,B=PT.bus,S=PT.sol,H=PT.hub;
+$('pGrid').setAttribute('d',q(G,B,(G[0]+B[0])/2,B[1]+(B[1]-G[1])*.35));
+$('pSol').setAttribute('d',q(S,B,S[0]-(B[0]-S[0])*.6,(S[1]+B[1])/2));
+$('pHub').setAttribute('d',q(B,H,(B[0]+H[0])/2+ (H[0]-B[0])*.1,B[1]+(B[1]-H[1])*.25))}
+const setP=(id,d)=>{const e=$(id);e.classList.remove('on','rev','cutl');if(d===null){e.style.removeProperty('--c');e.classList.add('cutl');return}if(d[0]>0){e.classList.add('on');e.style.setProperty('--c',d[1]);if(d[2])e.classList.add('rev')}};
 function show(key){cur=key;const m=M[key];
 $('fclk').textContent=m.clk;$('fname').textContent=m.nm;
+document.querySelectorAll('.fimg').forEach(i=>i.classList.toggle('on',i.dataset.k===key));
 $('gk').textContent=m.k;$('gh').textContent=m.h;$('gbig').textContent=m.big;$('gsm').textContent=m.sm;$('gtx').textContent=m.tx;
 card.className='gcard'+(m.cls?' '+m.cls:'');
 chips.forEach(c=>c.setAttribute('aria-selected',c.dataset.k===key));
-setLk('lkSol','kwSol',m.sol,1);setLk('lkGrid','kwGrid',m.grid,0);setLk('lkHub','kwHub',m.hub,0);
-const nodes={sol:'ndSol',grid:'ndGrid',bus:'ndBus',hub:'ndHub'};
-for(const n in nodes){const e=$(nodes[n]);e.classList.remove('on','dead');if(m.on[n]){e.classList.add('on');e.style.setProperty('--c',m.on[n])}}
-if(!m.grid)$('ndGrid').classList.add('dead');
-const bi=$('ndBus').querySelector('.ic');bi.style.setProperty('--p',m.soc);bi.style.setProperty('--bc',m.bc);
-$('vSol').textContent=m.v.sol;$('vGrid').textContent=m.v.grid;$('vBus').textContent=m.v.bus;$('vHub').textContent=m.v.hub;
-// restart progress animation
+setP('pSol',m.sol);setP('pGrid',m.grid);setP('pHub',m.hub);
+for(const n in HS){const e=HS[n],l=LI[n],c=m.on[n]||(n==='grid'&&!m.grid?'#E5484D':'');e.classList.remove('on','dead');e.style.setProperty('--c',c||'#8A97A8');l.style.setProperty('--c',c||'#9AA6B5');if(m.on[n])e.classList.add('on')}
+if(!m.grid)HS.grid.classList.add('dead');
+const V={sol:m.v.sol,grid:m.v.grid,bus:m.v.bus,hub:m.v.hub};
+for(const n in V){$('v'+n[0].toUpperCase()+n.slice(1)).textContent=V[n];LI[n].querySelector('span').textContent=V[n]}
 chipRow.classList.remove('auto');void chipRow.offsetWidth;if(auto)chipRow.classList.add('auto');
 clearTimeout(timer);if(auto)timer=setTimeout(()=>show(ORDER[(ORDER.indexOf(cur)+1)%ORDER.length]),DUR)}
+layout();addEventListener('resize',layout);if('ResizeObserver' in window)new ResizeObserver(layout).observe(st);
 chipRow.style.setProperty('--dur',DUR+'ms');
 const gp=$('gplay');
 function setAuto(a){auto=a;gp.textContent=a?'Pause the tour':'Play the tour';show(cur)}
