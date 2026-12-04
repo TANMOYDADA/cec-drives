@@ -1526,6 +1526,26 @@ button.nlink{background:none!important;border:0!important;padding:0!important;fo
 .lret span{position:absolute;left:50%;top:20px;transform:translateX(-50%);padding:0 12px;font-size:11.5px;color:#8EA0B4;white-space:nowrap}
 @media (max-width:1000px){.loop3{grid-template-columns:1fr;row-gap:8px}.la3{transform:rotate(90deg);height:20px}.lret{display:none}}
 @media (max-width:480px){.lt4{grid-template-columns:1fr}}
+/* ===== compact footer ===== */
+footer.site.fx{padding-block:18px 14px!important}
+.fx .wrap{display:block!important}
+.fx1{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.fxb{display:flex;align-items:center;gap:10px}
+.fxb .fem{width:30px!important;height:auto!important;margin:0!important}
+.fxb b{display:block;font-size:14px;color:#fff;font-weight:600}
+.fxb small{display:block;font-size:11.5px;color:#6F8196}
+.fxn,.fxc{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:13px}
+.fxn a,.fxc a{color:#9AA7B6;text-decoration:none}.fxn a:hover,.fxc a:hover{color:#fff}
+.fxc .ftrust{display:flex;align-items:center;gap:6px;color:#6F8196;font-size:12px}
+.fxc .ftrust img{height:16px;margin:0}
+.fx2{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:10px;font-size:11.5px;color:#6F8196}
+@media (max-width:760px){.fx1{flex-direction:column;align-items:flex-start;gap:12px}.fxn,.fxc{gap:12px}}
+/* ===== immersive section backdrops ===== */
+.imsec{position:relative;isolation:isolate;overflow:hidden}
+.imsec>.sbg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.imsec>.sbg img{width:100%;height:100%;object-fit:cover;opacity:.55;transform:scale(1.08);transition:transform 1.4s ease}
+.imsec.lit>.sbg img,.imsec.in>.sbg img{transform:scale(1)}
+.imsec>.sbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#03060A 0%,rgba(3,6,10,.35) 20%,rgba(3,6,10,.35) 75%,#03060A 100%),linear-gradient(90deg,rgba(3,6,10,.7),rgba(3,6,10,.1) 60%,rgba(3,6,10,.35))}
 </style>
 </head>
 <body>
@@ -1618,7 +1638,7 @@ button.nlink{background:none!important;border:0!important;padding:0!important;fo
 <div class="more"><a class="btn ghost" href="#community">See what it means for the community</a></div>
 </div>
 </section>
-<section id="idea" aria-labelledby="idea-h">
+<section class="imsec" id="idea" aria-labelledby="idea-h"><div class="sbg" aria-hidden="true"><img src="img/im_grid.webp" alt="" loading="lazy"></div>
 <div class="wrap">
 <div class="head" style="margin-bottom:20px">
 <div><p class="kicker">The idea</p><h2 id="idea-h">From grid burden to grid asset</h2><p class="sub">Fleet electrification is outpacing distribution upgrades. A grid-only depot waits for capacity and adds peak load. A DRIVES depot runs inside today’s hosting capacity, exports through V2G and islands in an outage.</p></div>
@@ -1630,7 +1650,7 @@ button.nlink{background:none!important;border:0!important;padding:0!important;fo
 </div>
 </div>
 </section>
-<section id="deliver" style="background:var(--stage-2)" aria-labelledby="dl-h">
+<section class="imsec" id="deliver" style="background:var(--stage-2)" aria-labelledby="dl-h"><div class="sbg" aria-hidden="true"><img src="img/im_ops.webp" alt="" loading="lazy"></div>
 <div class="wrap">
 <div class="head"><div><p class="kicker">What we will deliver</p><h2 id="dl-h">What the demonstration must prove</h2></div><p class="sub">The California Energy Commission set four measurable targets. Results are checked against a digital twin and a business-as-usual baseline.</p></div>
 <div class="gauges" data-ig><article><div class="gauge"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="gt"/><circle cx="60" cy="60" r="50" class="gv lt" style="--len:94.2px;stroke-dashoffset:-94.2;stroke:#FF9F43"/><circle cx="60" cy="60" r="50" class="gv" style="--len:94.2px;stroke-dashoffset:0.0;stroke:#FF9F43"/></svg><b>30–60%</b></div><h3>Peak load reduction</h3><p>Cut in peak grid import, using V2G buses and on-site energy at peak times.</p><div class="gks"><span class="gkey"><i style="background:#FF9F43"></i>Floor 30%</span><span class="gkey"><i style="background:#FF9F43;opacity:.4"></i>Stretch to 60%</span></div></article><article><div class="gauge"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="gt"/><circle cx="60" cy="60" r="50" class="gv" style="--len:78.5px;stroke-dashoffset:0.0;stroke:#F2B23A"/></svg><b>≥25%</b></div><h3>On-site energy share</h3><p>Of all charging energy comes from the depot itself: Solar and stored energy.</p><div class="gks"><span class="gkey"><i style="background:#F2B23A"></i>At least a quarter</span></div></article><article><div class="gauge"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="gt"/><circle cx="60" cy="60" r="50" class="gv" style="--len:298.5px;stroke-dashoffset:0.0;stroke:#4A99E5"/></svg><b>&gt;95%</b></div><h3>Charger uptime</h3><p>Across daily school operations, so every route still runs.</p><div class="gks"><span class="gkey"><i style="background:#4A99E5"></i>Fewer than 1 in 20 hours down</span></div></article><article><div class="gauge"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="gt" style="stroke:transparent"/><path class="gm" style="transition-delay:0.00s" d="M61.7,10.0 A50,50 0 0 1 83.5,15.9"/><path class="gm" style="transition-delay:0.09s" d="M86.5,17.6 A50,50 0 0 1 102.4,33.5"/><path class="gm" style="transition-delay:0.18s" d="M104.1,36.5 A50,50 0 0 1 110.0,58.3"/><path class="gm" style="transition-delay:0.27s" d="M110.0,61.7 A50,50 0 0 1 104.1,83.5"/><path class="gm" style="transition-delay:0.36s" d="M102.4,86.5 A50,50 0 0 1 86.5,102.4"/><path class="gm" style="transition-delay:0.45s" d="M83.5,104.1 A50,50 0 0 1 61.7,110.0"/><path class="gm" style="transition-delay:0.54s" d="M58.3,110.0 A50,50 0 0 1 36.5,104.1"/><path class="gm" style="transition-delay:0.63s" d="M33.5,102.4 A50,50 0 0 1 17.6,86.5"/><path class="gm" style="transition-delay:0.72s" d="M15.9,83.5 A50,50 0 0 1 10.0,61.7"/><path class="gm" style="transition-delay:0.81s" d="M10.0,58.3 A50,50 0 0 1 15.9,36.5"/><path class="gm" style="transition-delay:0.90s" d="M17.6,33.5 A50,50 0 0 1 33.5,17.6"/><path class="gm" style="transition-delay:0.99s" d="M36.5,15.9 A50,50 0 0 1 58.3,10.0"/></svg><b>12</b></div><h3>Months of field data</h3><p>Continuous measurement through every season of the school year.</p><div class="gks"><span class="gkey"><i style="background:#3DD68C"></i>Sep 2028 – Aug 2029</span></div></article></div>
@@ -1784,7 +1804,7 @@ button.nlink{background:none!important;border:0!important;padding:0!important;fo
 </div></div>
 </div>
 </section>
-<section style="background:var(--stage-2)" aria-labelledby="team-h">
+<section class="imsec" style="background:var(--stage-2)" aria-labelledby="team-h"><div class="sbg" aria-hidden="true"><img src="img/im_people.webp" alt="" loading="lazy"></div>
 <div class="wrap">
 <div class="head"><div><p class="kicker">Project team</p><h2 id="team-h">Who to contact</h2></div><p class="sub">More of the team across EVGateway, Zūm and WeAccel will be introduced here.</p></div>
 <div class="team">
@@ -1807,7 +1827,7 @@ button.nlink{background:none!important;border:0!important;padding:0!important;fo
 </div>
 </div>
 </section>
-<section id="roadmap" aria-labelledby="rd-h">
+<section class="imsec" id="roadmap" aria-labelledby="rd-h"><div class="sbg" aria-hidden="true"><img src="img/im_build.webp" alt="" loading="lazy"></div>
 <div class="wrap">
 <div class="head"><div><p class="kicker">The road ahead</p><h2 id="rd-h">From simulation to a year of field data</h2></div><p class="sub">Three overlapping phases, each checked by the California Energy Commission at a Critical Project Review before funding continues.</p></div>
 <div class="gantt" role="group" aria-label="Delivery phases over 36 months">
@@ -1857,15 +1877,14 @@ button.nlink{background:none!important;border:0!important;padding:0!important;fo
 </section>
 </div>
 </main>
-<footer class="site big">
+<footer class="site big fx">
 <div class="wrap">
-<div class="fgrid">
-<div class="fbrand"><img src="img/emblem.webp" alt="" class="fem"><p class="fword">CEC DRIVES</p><p class="ftag">A school bus depot that powers its community, every day and on the worst day.</p></div>
-<nav class="fcol" aria-label="Footer"><h3>Explore</h3><a href="#home">Home</a><a href="#community">Community</a><a href="#technology">Technology</a><a href="#partners">Partners and Team</a><a href="#newsroom">Newsroom</a><a href="#get-involved">Get involved</a></nav>
-<div class="fcol"><h3>The project</h3><span>CEC EPIC agreement EPC-26-004</span><span>Solicitation GFO-25-301</span><span>August 2026 – August 2030</span><span>Davidson Avenue depot, Bayview-Hunters Point, San Francisco</span></div>
-<div class="fcol"><h3>Contact</h3><a href="mailto:vish@dersec.io">vish@dersec.io</a><a href="mailto:tom@dersec.io">tom@dersec.io</a><span class="ftrust">Trust layer by <img src="img/dersec.webp" alt="DER Security"></span></div>
+<div class="fx1">
+<div class="fxb"><img src="img/emblem.webp" alt="" class="fem"><span><b>CEC DRIVES</b><small>Every day, and on the worst day</small></span></div>
+<nav class="fxn" aria-label="Footer"><a href="#community">Community</a><a href="#technology">Technology</a><a href="#partners">Partners and Team</a><a href="#newsroom">Newsroom</a><a href="#get-involved">Get involved</a></nav>
+<div class="fxc"><a href="mailto:vish@dersec.io">vish@dersec.io</a><a href="mailto:tom@dersec.io">tom@dersec.io</a><span class="ftrust">Trust layer by <img src="img/dersec.webp" alt="DER Security"></span></div>
 </div>
-<div class="legal"><p>Images are illustrative. © 2026 DER Security Corp. All Rights Reserved.</p></div>
+<div class="fx2"><span>CEC EPIC agreement EPC-26-004 · Solicitation GFO-25-301 · August 2026 – August 2030 · Davidson Avenue depot, Bayview-Hunters Point, San Francisco</span><span>Images are illustrative. © 2026 DER Security Corp. All Rights Reserved.</span></div>
 </div>
 </footer>
 <script>
@@ -2106,5 +2125,6 @@ radios.forEach(function(b){new MutationObserver(sync).observe(b,{attributes:true
 document.getElementById('dchart').querySelector('.dplot').addEventListener('click',function(e){var r=this.getBoundingClientRect(),h=(e.clientX-r.left)/r.width*24;var best='night',bd=99;for(var k in MOM){var d=Math.abs(MOM[k].h-h);if(d<bd){bd=d;best=k}}var b=radios.filter(function(x){return x.dataset.k===best})[0];if(b)b.click()});
 })();</script>
 <script>(function(){var t=[].slice.call(document.querySelectorAll('.pxtabs [role=tab]'));t.forEach(function(b,i){b.addEventListener('click',function(){t.forEach(function(x,j){x.setAttribute('aria-selected',j===i);document.getElementById('pxp'+j).hidden=j!==i})});b.addEventListener('keydown',function(e){var k=e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0;if(k){e.preventDefault();var n=t[(i+k+t.length)%t.length];n.focus();n.click()}})})})();</script>
+<script>(function(){var ss=document.querySelectorAll('.imsec');if(!('IntersectionObserver' in window)){ss.forEach(function(x){x.classList.add('lit')});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('lit')})},{threshold:.15});ss.forEach(function(x){io.observe(x)})})();</script>
 </body>
 </html>
