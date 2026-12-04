@@ -53,6 +53,16 @@ h1,h2{text-wrap:pretty}
 .cfgrid>div{max-width:none}
 #idea .toggle{display:inline-flex}
 .ctarow{flex-direction:row}
+.vs{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.vh2,.vr{display:grid;grid-template-columns:minmax(140px,.55fr) minmax(0,1fr) minmax(0,1fr)}
+.vh2 span{padding:16px 22px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.vh2 .old{color:var(--amber)}.vh2 .new{color:var(--blue);background:rgba(74,153,229,.08)}
+.vr>*{padding:18px 22px;margin:0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.55}
+.vr:last-child>*{border-bottom:0}
+.vr b{font-weight:600}
+.vr p:nth-child(2){color:var(--ink-2)}
+.vr p:nth-child(3){color:var(--ink);background:rgba(74,153,229,.08)}
+@media (max-width:760px){.vh2{display:none}.vr{grid-template-columns:minmax(0,1fr)}.vr>*{border-bottom:0;padding:6px 18px}.vr b{padding-top:16px}.vr p:nth-child(2)::before{content:"Grid-only: ";color:var(--amber);font-weight:600}.vr p:nth-child(3)::before{content:"DRIVES: ";color:var(--blue);font-weight:600}.vr p:nth-child(3){padding-bottom:16px;border-bottom:1px solid var(--line)}}
 /* SYMPHONY-style diagrams */
 .gx{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:20px;align-items:stretch}
 @media (max-width:980px){.gx{grid-template-columns:minmax(0,1fr)}}
@@ -514,10 +524,12 @@ footer.site img{height:24px;width:auto;vertical-align:middle;margin-left:6px}
 <div class="head" style="margin-bottom:20px">
 <div><p class="kicker">The idea</p><h2 id="idea-h">From grid burden to grid asset</h2><p class="sub">Fleet electrification is outpacing distribution upgrades. A grid-only depot waits for capacity and adds peak load. A DRIVES depot runs inside today’s hosting capacity, exports through V2G and islands in an outage.</p></div>
 </div>
-<div class="toggle" role="group" aria-label="Compare" style="margin-bottom:24px"><button type="button" id="bT" aria-pressed="true">Grid-only depot</button><button type="button" id="bD" aria-pressed="false">DRIVES V2G microgrid</button></div>
-<div class="sync2">
-<div class="dgm"><svg id="isvg" viewBox="0 0 820 460" role="img" aria-label="Diagram comparing a depot today with a DRIVES depot"></svg></div>
-<ol class="pts" id="pts"></ol>
+<div class="vs" role="table" aria-label="Grid-only depot compared with a DRIVES V2G microgrid">
+<div class="vh2" role="row"><span role="columnheader"></span><span role="columnheader" class="old">Grid-only depot</span><span role="columnheader" class="new">DRIVES V2G microgrid</span></div>
+<div class="vr" role="row"><b role="rowheader">Interconnection</b><p role="cell">Waits 18–36 months for transformer and feeder upgrades, paid for by ratepayers.</p><p role="cell">Energized in months: UL 3141 power control keeps the site inside Flex Connect dynamic operating envelopes.</p></div>
+<div class="vr" role="row"><b role="rowheader">Grid impact</b><p role="cell">One-way, unmanaged charging adds to peak load on local feeders.</p><p role="cell">Bidirectional V2G (ISO 15118-20) exports at peak, targeting a 30–60% cut in site import.</p></div>
+<div class="vr" role="row"><b role="rowheader">Clean energy</b><p role="cell">No on-site generation or storage.</p><p role="cell">250 kW of solar PV and 1.5–6.0 MWh of fleet storage, with ≥25% of charging energy on site.</p></div>
+<div class="vr" role="row"><b role="rowheader">Outage and security</b><p role="cell">Goes dark with the grid; chargers and controls are unmonitored.</p><p role="cell">Islands as a resilience hub, secured by SunSpec PKI, IEC 62443 segmentation and local autonomy.</p></div>
 </div>
 </div>
 </section>
@@ -842,17 +854,6 @@ $('gplay').setAttribute('aria-pressed',on);$('gpt').textContent=on?'Pause the da
 chips.forEach(c=>c.addEventListener('click',()=>{setAuto(false);show(c.dataset.k)}));
 $('gplay').addEventListener('click',()=>setAuto(!auto));
 show('night');setAuto(auto);
-/* ---- today vs with DRIVES ---- */
-const isvg=$('isvg'),pts=$('pts'),bT=$('bT'),bD=$('bD');
-const TODAY={v:{sun:false,sunSub:'no on-site generation',grid:'go',gridLab:'18–36 months of upgrades',gridSub:'feeder constrained',bus:'go',busLab:'unidirectional',busSub:'unmanaged load',hub:false,hubSub:'dark in an outage',st:'Grid-only depot'},
-p:[['Waits for capacity','Transformer and feeder upgrades take 18–36 months and are paid for by ratepayers.'],['One-way load','Unmanaged charging adds to peak demand on local feeders.'],['No resilience, no security','The depot fails with the grid, and chargers and controls go unmonitored.']]};
-const WITH={v:{sun:true,sunSub:'250 kW on site',grid:'go',gridLab:'IEEE 2030.5',gridSub:'Flex Connect envelopes',bus:'go',busLab:'V2G · ISO 15118-20',busSub:'1.5–6.0 MWh fleet',hub:true,hubLab:'islanded supply',hubSub:'critical loads',st:'Secure V2G microgrid'},
-p:[['Energized in months','UL 3141 power control keeps the site inside dynamic operating envelopes, so it connects without waiting for upgrades.'],['Bidirectional and dispatchable','V2G export at peak cuts site import by a targeted 30–60%.'],['Resilient and cyber-secure','Islands as a resilience hub, with SunSpec PKI, IEC 62443 segmentation and local autonomy.']]};
-function setC(d){const x=d?WITH:TODAY;draw(isvg,x.v);bT.setAttribute('aria-pressed',!d);bD.setAttribute('aria-pressed',d);pts.className='pts'+(d?' on':'');
-pts.innerHTML=x.p.map((p,i)=>`<li><span class="dot">${i+1}</span><div><b>${p[0]}</b><span>${p[1]}</span></div></li>`).join('')}
-bT.onclick=()=>{setC(false);stopC()};bD.onclick=()=>{setC(true);stopC()};setC(false);
-let ct=null;const stopC=()=>{if(ct){clearTimeout(ct);ct=null}};
-if(!reduce&&'IntersectionObserver' in window){let seen=false;const io1=new IntersectionObserver(e=>{if(e[0].isIntersecting&&!seen){seen=true;ct=setTimeout(()=>setC(true),2600)}},{threshold:.4});io1.observe(isvg)}
 /* ---- form ---- */
 $('f').addEventListener('submit',e=>{e.preventDefault();const n=$('nm').value.trim(),v=$('em').value.trim(),m=$('msg');
 if(!n){m.textContent='Please add your name.';return}
